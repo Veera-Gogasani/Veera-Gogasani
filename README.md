@@ -5,8 +5,6 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/veeranjaneyulugogasani/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://veeranjaneyulugogasani.blogspot.com/"><img src="https://img.shields.io/badge/Blog-Read-FF5722?style=for-the-badge&logo=blogger&logoColor=white" alt="Blog"></a>
-  <a href="https://www.fintaxbookkeeping.com"><img src="https://img.shields.io/badge/FinTax_Bookkeeping-Website-E91E7A?style=for-the-badge" alt="FinTax Bookkeeping"></a>
-  <a href="https://calendly.com/fintaxbookkeeping/15min"><img src="https://img.shields.io/badge/Book-15--min_Call-0B2A4A?style=for-the-badge&logo=calendly&logoColor=white" alt="Book a call"></a>
 </p>
 <p align="center">
   <a href="https://www.youtube.com/user/gogasani2009"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube"></a>
@@ -22,7 +20,6 @@
 I'm a **finance and accounting professional** with **14 years** across **India and USA** operations — accounting, payroll, taxation, compliance and financial reporting. I enjoy understanding how things work, **simplifying complex subjects** and sharing **practical knowledge people can actually use**.
 
 - 🏢 **Finance & Accounting Manager** at **Technovert Solutions (Tezo)**, Hyderabad — 10 years with the company
-- 🌐 I run **[FinTax Bookkeeping](https://www.fintaxbookkeeping.com)** (Gogasani & Associates) — outsourced cloud bookkeeping, payroll and tax support for small businesses in the USA and India
 - ✍️ I write about finance, tax, technology and independent thinking on my **[blog](https://veeranjaneyulugogasani.blogspot.com/)**
 - 📍 Hyderabad / Narasaraopet, Andhra Pradesh, India
 
@@ -93,11 +90,9 @@ QuickBooks Advanced Certified ProAdvisor · Zoho Books Partner · Zoho Payroll �
 - **MBA (Finance)** — JNTU Kakinada, 2010–2012
 - **B.Com (Computers)** — Acharya Nagarjuna University, 2007–2010
 
-### 🚀 Websites I've built
+### ✍️ My blog
 
-- **[FinTax Bookkeeping](https://www.fintaxbookkeeping.com)** — cloud accounting & bookkeeping practice site
-- **[BOBBY AC Services](https://www.bobbyacservices.com)** — AC & home appliance repair, Narasaraopet (English, Telugu, Hindi)
-- **[My blog](https://veeranjaneyulugogasani.blogspot.com/)** — with free SIP, EMI and GST due-date tools
+- **[veeranjaneyulugogasani.blogspot.com](https://veeranjaneyulugogasani.blogspot.com/)** — with free SIP, EMI and GST due-date tools
 
 ### 💭 My philosophy
 
