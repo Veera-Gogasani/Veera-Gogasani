@@ -85,6 +85,12 @@ QuickBooks Advanced Certified ProAdvisor · Zoho Books Partner · Zoho Payroll �
 ![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black)
 ![Excel](https://img.shields.io/badge/Advanced_Excel_%26_Macros-217346?style=flat-square&logo=microsoftexcel&logoColor=white)
 
+### 🛠️ Projects
+
+| Project | What it does | Try it |
+|---|---|---|
+| **[🏦 Bank Reconciliation Tool](https://github.com/Veera-Gogasani/bank-reconciliation-tool)** | Matches a bank statement CSV against your books, lists unmatched items on each side and prepares a BRS — all in the browser, no data uploaded | [Live demo](https://veera-gogasani.github.io/bank-reconciliation-tool/) |
+
 ### 🎓 Education
 
 - **MBA (Finance)** — JNTU Kakinada, 2010–2012
