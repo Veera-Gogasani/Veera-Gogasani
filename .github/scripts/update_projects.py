@@ -6,7 +6,7 @@
   description and website.
 - Repositories that are deleted or made private drop out of the table on the next run.
 """
-import json, os, re, textwrap, urllib.request
+import hashlib, json, os, re, textwrap, urllib.request
 from xml.sax.saxutils import escape
 
 OWNER = os.environ.get("OWNER", "Veera-Gogasani")
@@ -116,7 +116,8 @@ cells = []
 for r in popular:
     n = r["name"]
     alt = escape(f'{n}: {r.get("description") or ""}', {'"': "&quot;"})
-    cells.append(f'<a href="{r["html_url"]}"><img src="cards/{n}.svg" width="48%" alt="{alt}"></a>')
+    ver = hashlib.sha1(open(f"cards/{n}.svg", "rb").read()).hexdigest()[:8]  # changes the URL when the card changes, so GitHub's image cache refreshes
+    cells.append(f'<a href="{r["html_url"]}"><img src="cards/{n}.svg?v={ver}" width="48%" alt="{alt}"></a>')
 grid = "&nbsp;".join(cells)
 popular_md = (f'### 📌 Popular repositories\n\n<p align="center">\n{grid}\n</p>\n\n'
               f'<p align="center"><a href="https://github.com/{OWNER}?tab=repositories">See all repositories →</a></p>')
