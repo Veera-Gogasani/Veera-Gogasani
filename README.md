@@ -73,7 +73,7 @@ QuickBooks Advanced Certified ProAdvisor · Zoho Books Partner · Zoho Payroll �
 
 ### 🎯 Core skills
 
-`Accounts Payable` `Accounts Receivable` `Payroll (India & USA)` `GST & TDS` `US Payroll Tax (W-2, 1099, 940/941)` `Statutory Compliance` `Financial Reporting` `Year-end Finalisation` `Bank & GL Reconciliations` `Budgeting & Forecasting` `Cloud Accounting` `Data Analytics & Dashboards` `Team Leadership`
+`Accounts Payable` &nbsp; `Accounts Receivable` &nbsp; `Payroll (India & USA)` &nbsp; `GST & TDS` &nbsp; `Income Tax (India & USA)` &nbsp; `Tax Preparation (1120 / 1120-S & individual returns)` &nbsp; `US Payroll Tax (W-2, 1099, 940/941)` &nbsp; `Statutory Compliance (PF · ESI · PT · MCA)` &nbsp; `Financial Reporting` &nbsp; `MIS Reporting` &nbsp; `Year-end Finalisation` &nbsp; `Audit Support` &nbsp; `Bank & GL Reconciliations` &nbsp; `Budgeting & Forecasting (FP&A)` &nbsp; `Cash Flow Management` &nbsp; `Cloud Accounting` &nbsp; `Data Analytics & Dashboards` &nbsp; `Team Leadership`
 
 ### 🧰 Toolkit
 
