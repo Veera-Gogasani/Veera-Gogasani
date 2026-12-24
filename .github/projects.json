@@ -1,0 +1,21 @@
+{
+  "_note": "Optional wording per public repository. Any public repo not listed here is added automatically using its GitHub About description and website.",
+  "bank-reconciliation-tool": {
+    "emoji": "🏦",
+    "title": "Bank Reconciliation Tool",
+    "text": "Matches a bank statement CSV against your books, lists unmatched items on each side and prepares a BRS — all in the browser, no data uploaded",
+    "try": "Live demo"
+  },
+  "ai-photo-finder": {
+    "emoji": "📸",
+    "title": "AI Photo Finder",
+    "text": "Finds every event photo you're in from a selfie: AI face matching across a shared OneDrive / SharePoint folder, including group photos, with ZIP download — the selfie never leaves the browser",
+    "try": "Live app"
+  },
+  "friends-connect": {
+    "emoji": "🤝",
+    "title": "Friends Connect",
+    "text": "Mobile-friendly form to collect friends' contact details through one WhatsApp link — Google sign-in pre-fill, birthday and wedding reminders, Excel / CSV / phone-contacts export",
+    "try": "Live form"
+  }
+}
