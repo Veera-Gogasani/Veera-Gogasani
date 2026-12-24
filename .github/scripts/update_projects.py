@@ -102,8 +102,9 @@ for f in os.listdir("cards"):
 cells = []
 for r in popular:
     n = r["name"]
-    cells.append(f'<a href="{r["html_url"]}"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/{n}-dark.svg">'
-                 f'<img src="cards/{n}-light.svg" width="410" alt="{escape(n)}: {escape(r.get("description") or "")}"></picture></a>')
+    alt = escape(f'{n}: {r.get("description") or ""}', {'"': "&quot;"})
+    cells.append(f'<a href="{r["html_url"]}"><img src="cards/{n}-light.svg#gh-light-mode-only" width="360" alt="{alt}">'
+                 f'<img src="cards/{n}-dark.svg#gh-dark-mode-only" width="360" alt="{alt}"></a>')
 grid = "\n".join(cells)
 popular_md = (f'### 📌 Popular repositories\n\n<p align="center">\n{grid}\n</p>\n\n'
               f'<p align="center"><a href="https://github.com/{OWNER}?tab=repositories">See all repositories →</a></p>')
