@@ -55,36 +55,59 @@ for e in over.get("_extra", []):
     rows.append(f"| **[{e.get('emoji', '🔗')} {cell(e['title'])}]({e['url']})** | {cell(e.get('text'))} | [{e.get('try', 'Open')}]({e.get('try_url', e['url'])}) |")
 table = "\n".join(rows)
 
-# ---- Popular repositories: one SVG card per repo (light + dark), shown at the top of the README ----
+# ---- Popular repositories: one modern SVG card per public repo, shown at the top of the README ----
 LANG = {"HTML": "#e34c26", "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "Python": "#3572A5",
-        "CSS": "#663399", "Jupyter Notebook": "#DA5B0B", "Shell": "#89e051", "PowerShell": "#012456",
+        "CSS": "#663399", "Jupyter Notebook": "#DA5B0B", "Shell": "#89e051", "PowerShell": "#5391FE",
         "VBA": "#867db1", "Java": "#b07219", "C#": "#178600", "Go": "#00ADD8"}
-THEME = {"light": dict(bg="#ffffff", border="#d0d7de", title="#0969da", text="#59636e", badge="#59636e"),
-         "dark": dict(bg="#0d1117", border="#3d444d", title="#4493f8", text="#9198a1", badge="#9198a1")}
+# accent gradients, picked in order so neighbouring cards differ
+ACCENTS = [("#6366f1", "#06b6d4"), ("#ec4899", "#f59e0b"), ("#10b981", "#3b82f6"),
+           ("#f97316", "#ef4444"), ("#8b5cf6", "#ec4899"), ("#14b8a6", "#84cc16")]
+FONT = "-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif"
 
-def card(r, t):
-    c = THEME[t]
+def card(r, o, k):
+    a1, a2 = ACCENTS[k % len(ACCENTS)]
+    title = o.get("title") or r["name"].replace("-", " ").replace("_", " ").title()
+    emoji = o.get("emoji", "📦")
     desc = (r.get("description") or "").strip() or "No description yet."
-    allw = textwrap.wrap(desc, 56)
+    allw = textwrap.wrap(desc, 54)
     lines = allw[:3]
     if len(allw) > 3:
-        lines[-1] = textwrap.shorten(lines[-1] + " " + allw[3], 54, placeholder=" …")
-    name = escape(r["name"])
-    body = "".join(f'<text x="20" y="{70 + i * 20}" class="d">{escape(l)}</text>' for i, l in enumerate(lines))
+        lines[-1] = textwrap.shorten(lines[-1] + " " + allw[3], 52, placeholder=" …")
+    body = "".join(f'<text x="24" y="{98 + i * 19}" class="d">{escape(l)}</text>' for i, l in enumerate(lines))
     lang = r.get("language") or ""
+    x = 24
     foot = ""
     if lang:
-        foot += f'<circle cx="26" cy="138" r="6" fill="{LANG.get(lang, "#8b949e")}"/><text x="38" y="142" class="d">{escape(lang)}</text>'
+        w = 30 + len(lang) * 7.6
+        foot += (f'<rect x="{x}" y="166" width="{w}" height="22" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>'
+                 f'<circle cx="{x + 12}" cy="177" r="4.5" fill="{LANG.get(lang, "#8b949e")}"/>'
+                 f'<text x="{x + 21}" y="181.5" class="f">{escape(lang)}</text>')
+        x += w + 8
     stars = r.get("stargazers_count", 0)
-    sx = 38 + len(lang) * 6.8 + 20 if lang else 20
-    foot += (f'<path transform="translate({sx},130) scale(0.85)" fill="{c["text"]}" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>'
-             f'<text x="{sx + 18}" y="142" class="d">{stars}</text>')
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="420" height="160" viewBox="0 0 420 160">
-<style>.n{{font:600 15px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:{c['title']}}}.d{{font:400 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:{c['text']}}}.b{{font:500 11px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:{c['badge']}}}</style>
-<rect x="0.5" y="0.5" width="419" height="159" rx="8" fill="{c['bg']}" stroke="{c['border']}"/>
-<path transform="translate(20,23)" fill="{c['text']}" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/>
-<text x="44" y="36" class="n">{name}</text>
-<rect x="354" y="20" width="46" height="19" rx="9.5" fill="none" stroke="{c['border']}"/><text x="377" y="33.5" class="b" text-anchor="middle">Public</text>
+    w = 30 + len(str(stars)) * 7
+    foot += (f'<rect x="{x}" y="166" width="{w}" height="22" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>'
+             f'<text x="{x + 10}" y="181.5" class="f">★ {stars}</text>')
+    if (r.get("homepage") or "").strip():
+        foot += (f'<rect x="338" y="164" width="88" height="26" rx="13" fill="url(#a)"/>'
+                 f'<text x="382" y="181.5" class="l" text-anchor="middle">Live ↗</text>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="450" height="210" viewBox="0 0 450 210">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{a1}"/><stop offset="1" stop-color="{a2}"/></linearGradient>
+<radialGradient id="g" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="{a2}" stop-opacity="0.28"/><stop offset="1" stop-color="{a2}" stop-opacity="0"/></radialGradient>
+<clipPath id="c"><rect width="450" height="210" rx="16"/></clipPath>
+<style>.t{{font:700 18px {FONT};fill:#f9fafb}}.s{{font:500 12px {FONT};fill:#a5b4fc}}.d{{font:400 13.5px {FONT};fill:#cbd5e1}}.f{{font:500 12px {FONT};fill:#e5e7eb}}.l{{font:700 12.5px {FONT};fill:#ffffff}}.e{{font:24px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}}</style>
+</defs>
+<g clip-path="url(#c)">
+<rect width="450" height="210" fill="url(#bg)"/>
+<rect width="450" height="210" fill="url(#g)"/>
+<rect width="450" height="5" fill="url(#a)"/>
+</g>
+<rect x="0.5" y="0.5" width="449" height="209" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
+<rect x="24" y="24" width="44" height="44" rx="12" fill="url(#a)" fill-opacity="0.22" stroke="url(#a)" stroke-opacity="0.6"/>
+<text x="46" y="55" class="e" text-anchor="middle">{emoji}</text>
+<text x="82" y="43" class="t">{escape(title)}</text>
+<text x="82" y="62" class="s">{escape(OWNER)}/{escape(r["name"])}</text>
 {body}
 {foot}
 </svg>"""
@@ -92,13 +115,13 @@ def card(r, t):
 popular = sorted(repos, key=lambda r: (-r.get("stargazers_count", 0), r["created_at"]))[:MAX_CARDS]
 os.makedirs("cards", exist_ok=True)
 keep = set()
-for r in popular:
-    for t in THEME:
-        fn = f"cards/{r['name']}-{t}.svg"
-        keep.add(fn)
-        svg = card(r, t)
-        if not os.path.exists(fn) or open(fn, encoding="utf-8").read() != svg:
-            open(fn, "w", encoding="utf-8").write(svg)
+for k, r in enumerate(popular):
+    o = over.get(r["name"], {}) if isinstance(over.get(r["name"]), dict) else {}
+    fn = f"cards/{r['name']}.svg"
+    keep.add(fn)
+    svg = card(r, o, k)
+    if not os.path.exists(fn) or open(fn, encoding="utf-8").read() != svg:
+        open(fn, "w", encoding="utf-8").write(svg)
 for f in os.listdir("cards"):
     if f"cards/{f}" not in keep:
         os.remove(f"cards/{f}")
@@ -106,7 +129,7 @@ cells = []
 for r in popular:
     n = r["name"]
     alt = escape(f'{n}: {r.get("description") or ""}', {'"': "&quot;"})
-    cells.append(f'<a href="{r["html_url"]}"><img src="cards/{n}-light.svg" width="48%" alt="{alt}"></a>')
+    cells.append(f'<a href="{r["html_url"]}"><img src="cards/{n}.svg" width="48%" alt="{alt}"></a>')
 grid = "&nbsp;".join(cells)
 popular_md = (f'### 📌 Popular repositories\n\n<p align="center">\n{grid}\n</p>\n\n'
               f'<p align="center"><a href="https://github.com/{OWNER}?tab=repositories">See all repositories →</a></p>')
