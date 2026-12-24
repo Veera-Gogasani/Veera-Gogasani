@@ -102,12 +102,15 @@ def card(r, o, k):
 popular = sorted(repos, key=lambda r: (-r.get("stargazers_count", 0), r["created_at"]))[:MAX_CARDS]
 os.makedirs("cards", exist_ok=True)
 keep = set()
+files = {}
 for k, r in enumerate(popular):
     o = over.get(r["name"], {}) if isinstance(over.get(r["name"]), dict) else {}
-    fn = f"cards/{r['name']}.svg"
-    keep.add(fn)
     svg = card(r, o, k)
-    if not os.path.exists(fn) or open(fn, encoding="utf-8").read() != svg:
+    # the content hash is part of the file name, so GitHub's image cache always shows the latest card
+    fn = f"cards/{r['name']}-{hashlib.sha1(svg.encode('utf-8')).hexdigest()[:8]}.svg"
+    files[r["name"]] = fn
+    keep.add(fn)
+    if not os.path.exists(fn):
         open(fn, "w", encoding="utf-8").write(svg)
 for f in os.listdir("cards"):
     if f"cards/{f}" not in keep:
@@ -116,8 +119,7 @@ cells = []
 for r in popular:
     n = r["name"]
     alt = escape(f'{n}: {r.get("description") or ""}', {'"': "&quot;"})
-    ver = hashlib.sha1(open(f"cards/{n}.svg", "rb").read()).hexdigest()[:8]  # changes the URL when the card changes, so GitHub's image cache refreshes
-    cells.append(f'<a href="{r["html_url"]}"><img src="cards/{n}.svg?v={ver}" width="48%" alt="{alt}"></a>')
+    cells.append(f'<a href="{r["html_url"]}"><img src="{files[n]}" width="48%" alt="{alt}"></a>')
 grid = "&nbsp;".join(cells)
 popular_md = (f'### 📌 Popular repositories\n\n<p align="center">\n{grid}\n</p>\n\n'
               f'<p align="center"><a href="https://github.com/{OWNER}?tab=repositories">See all repositories →</a></p>')
