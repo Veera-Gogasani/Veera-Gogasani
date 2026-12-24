@@ -102,9 +102,9 @@ QuickBooks Advanced Certified ProAdvisor · Zoho Books Partner · Zoho Payroll �
 <!-- PROJECTS:START -->
 | Project | What it does | Try it |
 |---|---|---|
-| **[🏦 Bank Reconciliation Tool](https://github.com/Veera-Gogasani/bank-reconciliation-tool)** | Matches a bank statement CSV against your books, lists unmatched items on each side and prepares a BRS — all in the browser, no data uploaded | [Live demo](x) |
-| **[📸 AI Photo Finder](https://github.com/Veera-Gogasani/ai-photo-finder)** | Finds every event photo you're in from a selfie: AI face matching across a shared OneDrive / SharePoint folder, including group photos, with ZIP download — the selfie never leaves the browser | [Live app](x) |
-| **[🤝 Friends Connect](https://github.com/Veera-Gogasani/friends-connect)** | Mobile-friendly form to collect friends' contact details through one WhatsApp link — Google sign-in pre-fill, birthday and wedding reminders, Excel / CSV / phone-contacts export | [Live form](x) |
+| **[🏦 Bank Reconciliation Tool](https://github.com/Veera-Gogasani/bank-reconciliation-tool)** | Matches a bank statement CSV against your books, lists unmatched items on each side and prepares a BRS — all in the browser, no data uploaded | [Live demo](https://veera-gogasani.github.io/bank-reconciliation-tool/) |
+| **[📸 AI Photo Finder](https://github.com/Veera-Gogasani/ai-photo-finder)** | Finds every event photo you're in from a selfie: AI face matching across a shared OneDrive / SharePoint folder, including group photos, with ZIP download — the selfie never leaves the browser | [Live app](https://veera-gogasani.github.io/ai-photo-finder/) |
+| **[🤝 Friends Connect](https://github.com/Veera-Gogasani/friends-connect)** | Mobile-friendly form to collect friends' contact details through one WhatsApp link — Google sign-in pre-fill, birthday and wedding reminders, Excel / CSV / phone-contacts export | [Live form](https://veera-gogasani.github.io/friends-connect/) |
 <!-- PROJECTS:END -->
 
 ### 🎓 Education
