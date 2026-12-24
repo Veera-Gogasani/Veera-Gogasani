@@ -59,55 +59,42 @@ table = "\n".join(rows)
 LANG = {"HTML": "#e34c26", "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "Python": "#3572A5",
         "CSS": "#663399", "Jupyter Notebook": "#DA5B0B", "Shell": "#89e051", "PowerShell": "#5391FE",
         "VBA": "#867db1", "Java": "#b07219", "C#": "#178600", "Go": "#00ADD8"}
-# accent gradients, picked in order so neighbouring cards differ
-ACCENTS = [("#6366f1", "#06b6d4"), ("#ec4899", "#f59e0b"), ("#10b981", "#3b82f6"),
-           ("#f97316", "#ef4444"), ("#8b5cf6", "#ec4899"), ("#14b8a6", "#84cc16")]
+ACCENT = "#3b82f6"   # one calm accent for every card
 FONT = "-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif"
 
+def initials(title):
+    words = [w for w in re.split(r"[\s\-_]+", title) if w and w[0].isalnum()]
+    return "".join(w[0] for w in words[:2]).upper() or title[:2].upper()
+
 def card(r, o, k):
-    a1, a2 = ACCENTS[k % len(ACCENTS)]
     title = o.get("title") or r["name"].replace("-", " ").replace("_", " ").title()
-    emoji = o.get("emoji", "📦")
     desc = (r.get("description") or "").strip() or "No description yet."
-    allw = textwrap.wrap(desc, 54)
+    allw = textwrap.wrap(desc, 50)
     lines = allw[:3]
     if len(allw) > 3:
-        lines[-1] = textwrap.shorten(lines[-1] + " " + allw[3], 52, placeholder=" …")
-    body = "".join(f'<text x="24" y="{98 + i * 19}" class="d">{escape(l)}</text>' for i, l in enumerate(lines))
+        lines[-1] = textwrap.shorten(lines[-1] + " " + allw[3], 48, placeholder=" …")
+    body = "".join(f'<text x="28" y="{108 + i * 21}" class="d">{escape(l)}</text>' for i, l in enumerate(lines))
     lang = r.get("language") or ""
-    x = 24
     foot = ""
+    x = 28
     if lang:
-        w = 30 + len(lang) * 7.6
-        foot += (f'<rect x="{x}" y="166" width="{w}" height="22" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>'
-                 f'<circle cx="{x + 12}" cy="177" r="4.5" fill="{LANG.get(lang, "#8b949e")}"/>'
-                 f'<text x="{x + 21}" y="181.5" class="f">{escape(lang)}</text>')
-        x += w + 8
-    stars = r.get("stargazers_count", 0)
-    w = 30 + len(str(stars)) * 7
-    foot += (f'<rect x="{x}" y="166" width="{w}" height="22" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>'
-             f'<text x="{x + 10}" y="181.5" class="f">★ {stars}</text>')
+        foot += (f'<circle cx="{x + 5}" cy="186" r="5" fill="{LANG.get(lang, "#8b949e")}"/>'
+                 f'<text x="{x + 16}" y="190.5" class="f">{escape(lang)}</text>')
+        x += 16 + len(lang) * 8 + 22
+    foot += f'<text x="{x}" y="190.5" class="f">★ {r.get("stargazers_count", 0)}</text>'
     if (r.get("homepage") or "").strip():
-        foot += (f'<rect x="338" y="164" width="88" height="26" rx="13" fill="url(#a)"/>'
-                 f'<text x="382" y="181.5" class="l" text-anchor="middle">Live ↗</text>')
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="450" height="210" viewBox="0 0 450 210">
-<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient>
-<linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{a1}"/><stop offset="1" stop-color="{a2}"/></linearGradient>
-<radialGradient id="g" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="{a2}" stop-opacity="0.28"/><stop offset="1" stop-color="{a2}" stop-opacity="0"/></radialGradient>
-<clipPath id="c"><rect width="450" height="210" rx="16"/></clipPath>
-<style>.t{{font:700 18px {FONT};fill:#f9fafb}}.s{{font:500 12px {FONT};fill:#a5b4fc}}.d{{font:400 13.5px {FONT};fill:#cbd5e1}}.f{{font:500 12px {FONT};fill:#e5e7eb}}.l{{font:700 12.5px {FONT};fill:#ffffff}}.e{{font:24px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}}</style>
-</defs>
-<g clip-path="url(#c)">
-<rect width="450" height="210" fill="url(#bg)"/>
-<rect width="450" height="210" fill="url(#g)"/>
-<rect width="450" height="5" fill="url(#a)"/>
-</g>
-<rect x="0.5" y="0.5" width="449" height="209" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
-<rect x="24" y="24" width="44" height="44" rx="12" fill="url(#a)" fill-opacity="0.22" stroke="url(#a)" stroke-opacity="0.6"/>
-<text x="46" y="55" class="e" text-anchor="middle">{emoji}</text>
-<text x="82" y="43" class="t">{escape(title)}</text>
-<text x="82" y="62" class="s">{escape(OWNER)}/{escape(r["name"])}</text>
+        foot += (f'<rect x="330" y="170" width="92" height="30" rx="6" fill="none" stroke="{ACCENT}" stroke-opacity="0.9"/>'
+                 f'<text x="376" y="190" class="l" text-anchor="middle">Live demo</text>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="450" height="220" viewBox="0 0 450 220">
+<style>.t{{font:600 19px {FONT};fill:#f1f5f9}}.s{{font:400 12.5px {FONT};fill:#94a3b8}}.d{{font:400 14.5px {FONT};fill:#cbd5e1}}.f{{font:500 13px {FONT};fill:#94a3b8}}.l{{font:600 13px {FONT};fill:#93c5fd}}.i{{font:700 16px {FONT};fill:#93c5fd}}</style>
+<defs><clipPath id="c"><rect width="450" height="220" rx="12"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="450" height="220" fill="#0f172a"/><rect width="4" height="220" fill="{ACCENT}"/></g>
+<rect x="0.5" y="0.5" width="449" height="219" rx="12" fill="none" stroke="#334155"/>
+<rect x="28" y="26" width="44" height="44" rx="10" fill="#1e293b" stroke="#334155"/>
+<text x="50" y="54" class="i" text-anchor="middle">{escape(initials(title))}</text>
+<text x="86" y="44" class="t">{escape(title)}</text>
+<text x="86" y="64" class="s">{escape(OWNER)}/{escape(r["name"])}</text>
+<line x1="28" y1="84" x2="422" y2="84" stroke="#1e293b"/>
 {body}
 {foot}
 </svg>"""
