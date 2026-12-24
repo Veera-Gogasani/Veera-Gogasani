@@ -1,4 +1,5 @@
-<div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjpGkVXwYpfrmNN8_3pyYcukG4gYTz9dxk_hcRNAgpI9xlKgani65Re86PbV-r3mdC3aPJ1kif8cgzPpbYNudRNAsyYQ2SY6kfW9pr1Tx_qlUATBny5KjMVCea_QyH9z3U8NuvVXJuproQNgd3AwB9nEJp-gOUEcwgZ-iFxsE6WF7myN1qp06-neCRmULea/s1600/decoding-indian-business-ids.jpg" style="margin-left: 1em; margin-right: 1em;"><img alt="Compliance analyst examining a business registration code split into coloured segments on holographic panels" title="Compliance analyst examining a business registration code split into coloured segments on holographic panels" border="0" data-original-height="720" data-original-width="1280" width="640" height="360" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjpGkVXwYpfrmNN8_3pyYcukG4gYTz9dxk_hcRNAgpI9xlKgani65Re86PbV-r3mdC3aPJ1kif8cgzPpbYNudRNAsyYQ2SY6kfW9pr1Tx_qlUATBny5KjMVCea_QyH9z3U8NuvVXJuproQNgd3AwB9nEJp-gOUEcwgZ-iFxsE6WF7myN1qp06-neCRmULea/w1280-h720/decoding-indian-business-ids.jpg" style="max-width:100%;height:auto" /></a></div>
+<style>#toc ol{columns:2;column-gap:32px}#toc li{break-inside:avoid}@media (max-width:640px){#toc ol{columns:1}}</style>
+<div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgndoNj5xNlhZ5CThJZkbuhZiqiRdSB6qxE0i6e9J8TUgUMcyigumGQvOZVZssvLPluKInZfdDsW-OveiSBM9RoUhxrTuOsTMRaHziAejLZfm8flw01V2Bl0k73fMPMB40GTTll8dl-bGShB7N6gGqCX7cEZW0RYpx6mNI8dDXYYPfMCS6kzRU-YH5bIQI-/s1600/how-indian-business-ids-connect.png" style="margin-left: 1em; margin-right: 1em;"><img alt="How India's 12 business IDs connect: PAN at the centre linked to GSTIN, IEC, TAN, Udyam, CIN, LLPIN, LEI, DIN/DPIN, EPFO and ESIC codes" title="How India's 12 business IDs connect" border="0" data-original-height="900" data-original-width="1600" width="640" height="360" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgndoNj5xNlhZ5CThJZkbuhZiqiRdSB6qxE0i6e9J8TUgUMcyigumGQvOZVZssvLPluKInZfdDsW-OveiSBM9RoUhxrTuOsTMRaHziAejLZfm8flw01V2Bl0k73fMPMB40GTTll8dl-bGShB7N6gGqCX7cEZW0RYpx6mNI8dDXYYPfMCS6kzRU-YH5bIQI-/s1600/how-indian-business-ids-connect.png" style="max-width:100%;height:auto" /></a></div>
 <p>Every vendor master, payroll file and compliance return in India carries a string of codes: a GSTIN on the invoice, a PAN for TDS, a TAN on the challan, a CIN on the letterhead, a DIN against each director and an LLPIN for the LLP on the other side of the contract. In my work across Indian companies, LLPs and US entities, a surprising number of reconciliation problems trace back to one mistyped character in one of these numbers.</p>
 <p>Most articles stop at "GSTIN has 15 digits". This guide goes further. For each of the twelve main <b>Indian business identification numbers</b> it explains what every character means, how the number is allotted, whether a checksum can be calculated, what you can and cannot read from the number, and where to confirm it officially. It also includes a free tool that decodes and checks a single ID or a whole Excel column in your browser.</p>
 
@@ -79,27 +80,6 @@
 </tbody></table></div>
 <p>Sum S = <b>177</b>. 177 mod 36 = <b>33</b>. Check value = (36 − 33) mod 36 = <b>3</b>, which is the character <b>3</b>. The full fictional GSTIN is therefore <b>37ABCFV1234K1Z3</b>. Using the same method, the commonly quoted sample 27AAPFU0939F1Z gives S = 221, remainder 5 and check value 31, which is the letter <b>V</b>.</p>
 <p>An interesting test: the classic textbook sample <b>22AAAAA0000A1Z5</b>, used in many GST infographics, fails twice. The calculated check character is <b>C</b>, not 5, and its embedded PAN uses the serial 0000, which PANs never use. It is a format illustration, not a valid number.</p>
-<h3>JavaScript implementation</h3>
-<pre style="background:#0B2545;color:#E8EEF7;padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.5"><code>const CH = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-
-function gstinCheckChar(first14) {
-  let sum = 0;
-  for (let i = 0; i &lt; 14; i++) {
-    const product = CH.indexOf(first14[i]) * ((i % 2) + 1);
-    sum += Math.floor(product / 36) + (product % 36);
-  }
-  return CH[(36 - (sum % 36)) % 36];
-}
-
-function isValidGSTIN(g) {
-  g = g.trim().toUpperCase();
-  const pattern = /^(0[1-9]|[12][0-9]|3[0-8]|97|99)[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z][A-Z][0-9A-Z]$/;
-  return pattern.test(g) &amp;&amp; gstinCheckChar(g.slice(0, 14)) === g[14];
-}
-
-isValidGSTIN('37ABCFV1234K1Z3'); // true  (fictional)
-isValidGSTIN('37ABCFV1234K1Z4'); // false (wrong check character)
-isValidGSTIN('22AAAAA0000A1Z5'); // false (check character should be C)</code></pre>
 <p><b>What a GSTIN tells you:</b> the state of registration, the PAN (and from it the holder type), and how many registrations precede it in that state. <b>What it cannot tell you:</b> the legal or trade name, the address, whether the registration is active, cancelled or suspended, the type of business, or the filing status. For those, use <b>Search Taxpayer</b> on the GST portal.</p>
 
 <h2>2. PAN: Permanent Account Number</h2>
@@ -233,7 +213,7 @@ isValidGSTIN('22AAAAA0000A1Z5'); // false (check character should be C)</code></
 <p>This is the one ID in this article that I deliberately do not break into segments. Various websites assign meanings to digit groups (region, sub-region and so on), but they do not agree with each other and ESIC has not published an official breakdown. Labelling digits without a primary source would be guesswork, so the diagram shows only what is documented: the length, how the code is allotted, and how to check it. The only reliable offline test is "exactly 17 digits". Do not confuse it with the employee's <b>Insurance Number (IP number)</b>, which is 10 digits. Confirm an employer code through the ESIC employer portal or the C-11 letter itself.</p>
 
 <h2>How the twelve numbers connect</h2>
-<div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgndoNj5xNlhZ5CThJZkbuhZiqiRdSB6qxE0i6e9J8TUgUMcyigumGQvOZVZssvLPluKInZfdDsW-OveiSBM9RoUhxrTuOsTMRaHziAejLZfm8flw01V2Bl0k73fMPMB40GTTll8dl-bGShB7N6gGqCX7cEZW0RYpx6mNI8dDXYYPfMCS6kzRU-YH5bIQI-/s1600/how-indian-business-ids-connect.png" style="margin-left: 1em; margin-right: 1em;"><img alt="How GSTIN, PAN, TAN, CIN, DIN and LLPIN relate to one another" title="How GSTIN, PAN, TAN, CIN, DIN and LLPIN relate to one another" border="0" data-original-height="900" data-original-width="1600" width="640" height="360" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgndoNj5xNlhZ5CThJZkbuhZiqiRdSB6qxE0i6e9J8TUgUMcyigumGQvOZVZssvLPluKInZfdDsW-OveiSBM9RoUhxrTuOsTMRaHziAejLZfm8flw01V2Bl0k73fMPMB40GTTll8dl-bGShB7N6gGqCX7cEZW0RYpx6mNI8dDXYYPfMCS6kzRU-YH5bIQI-/s1600/how-indian-business-ids-connect.png" style="max-width:100%;height:auto" /></a></div>
+<p>The diagram at the top of this article maps all twelve numbers around the PAN.</p>
 <p>The relationships matter when you build a vendor master or reconcile records:</p>
 <ul>
 <li><b>PAN inside GSTIN:</b> the only true "embedded" relationship. Characters 3–12 of every regular GSTIN are the holder's PAN. If they do not match the PAN on the vendor's documents, something is wrong.</li>
@@ -334,46 +314,29 @@ window.__vid={udy:udy,iec:iec,lei:lei,epf:epf,esi:esi,gst:gst,pan:pan,tan:tan,ci
 </ul>
 
 <h2>Frequently asked questions</h2>
-<h3>Can I verify a GSTIN without the GST portal?</h3>
-<p>You can check its format and its check character offline. That confirms the number is well formed, not that it was issued or is active. Only Search Taxpayer on the GST portal confirms the registration and its status.</p>
-<h3>Is the PAN check digit calculated with the Luhn algorithm?</h3>
-<p>There is no official basis for that claim. The Income Tax Department calls the 10th character an alphabetic check digit but has not published the formula, so a PAN cannot be validated mathematically by outsiders.</p>
-<h3>What can I learn from a company's CIN?</h3>
-<p>Whether it is listed, its declared industry code, its state, its year of incorporation, its company type and its registration number. The CIN changes if the listing status, state or company type changes.</p>
-<h3>Is DPIN different from DIN?</h3>
-<p>No longer in practice. The definition of DIN includes the DPIN, so the same eight-digit number identifies a person as a company director or as an LLP designated partner.</p>
-<h3>Does an LLPIN contain the state or year of registration?</h3>
-<p>No. An LLPIN is three letters, a hyphen and four digits, with no embedded state, year or industry. Use MCA's master data to find those details.</p>
-
+<style>
+.faq-list{margin:16px 0}
+.faq-item{border:1px solid #D5DDEA;border-radius:12px;margin:10px 0;background:#fff;overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;padding:14px 52px 14px 16px;font-weight:700;color:#0B2545;position:relative;line-height:1.4}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:#0B2545;color:#F2C14E;font-size:20px;line-height:26px;text-align:center;font-weight:700}
+.faq-item[open] summary::after{content:"\2212"}
+.faq-item[open] summary{border-bottom:1px solid #E2E8F3}
+.faq-item p{margin:0;padding:12px 16px 16px}
+</style>
+<div class="faq-list">
+<details class="faq-item"><summary>Can I verify a GSTIN without the GST portal?</summary><p>You can check its format and its check character offline. That confirms the number is well formed, not that it was issued or is active. Only Search Taxpayer on the GST portal confirms the registration and its status.</p></details>
+<details class="faq-item"><summary>Is the PAN check digit calculated with the Luhn algorithm?</summary><p>There is no official basis for that claim. The Income Tax Department calls the 10th character an alphabetic check digit but has not published the formula, so a PAN cannot be validated mathematically by outsiders.</p></details>
+<details class="faq-item"><summary>What can I learn from a company's CIN?</summary><p>Whether it is listed, its declared industry code, its state, its year of incorporation, its company type and its registration number. The CIN changes if the listing status, state or company type changes.</p></details>
+<details class="faq-item"><summary>Is DPIN different from DIN?</summary><p>No longer in practice. The definition of DIN includes the DPIN, so the same eight-digit number identifies a person as a company director or as an LLP designated partner.</p></details>
+<details class="faq-item"><summary>Does an LLPIN contain the state or year of registration?</summary><p>No. An LLPIN is three letters, a hyphen and four digits, with no embedded state, year or industry. Use MCA's master data to find those details.</p></details>
+<details class="faq-item"><summary>Is the IEC different from the PAN?</summary><p>For entities with a PAN, no. Since the introduction of GST, DGFT issues the PAN as the IEC. The PAN still has to be registered with DGFT as an IEC; a valid PAN on its own is not an IEC.</p></details>
+<details class="faq-item"><summary>Can I check an LEI without visiting GLEIF?</summary><p>You can check its format and its MOD 97-10 check digits offline. That catches typing errors but not lapsed or retired LEIs. GLEIF LEI Search shows whether the LEI is issued and when it is due for renewal.</p></details>
+<details class="faq-item"><summary>What does a Udyam Registration Number tell me about the supplier?</summary><p>Its pattern shows the state and district of registration, but not whether the enterprise is micro, small or medium. That category is on the certificate and can change each year, so verify it on the Udyam portal before applying MSME payment rules.</p></details>
+<details class="faq-item"><summary>Is the EPFO establishment code the same as the UAN?</summary><p>No. The 15-character establishment ID identifies the employer. The 12-digit UAN identifies the employee and stays the same when the employee changes jobs.</p></details>
+</div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I verify a GSTIN without the GST portal?", "acceptedAnswer": {"@type": "Answer", "text": "You can check its format and its check character offline. That confirms the number is well formed, not that it was issued or is active. Only Search Taxpayer on the GST portal confirms the registration and its status."}}, {"@type": "Question", "name": "Is the PAN check digit calculated with the Luhn algorithm?", "acceptedAnswer": {"@type": "Answer", "text": "There is no official basis for that claim. The Income Tax Department calls the 10th character an alphabetic check digit but has not published the formula, so a PAN cannot be validated mathematically by outsiders."}}, {"@type": "Question", "name": "What can I learn from a company's CIN?", "acceptedAnswer": {"@type": "Answer", "text": "Whether it is listed, its declared industry code, its state, its year of incorporation, its company type and its registration number. The CIN changes if the listing status, state or company type changes."}}, {"@type": "Question", "name": "Is DPIN different from DIN?", "acceptedAnswer": {"@type": "Answer", "text": "No longer in practice. The definition of DIN includes the DPIN, so the same eight-digit number identifies a person as a company director or as an LLP designated partner."}}, {"@type": "Question", "name": "Does an LLPIN contain the state or year of registration?", "acceptedAnswer": {"@type": "Answer", "text": "No. An LLPIN is three letters, a hyphen and four digits, with no embedded state, year or industry. Use MCA's master data to find those details."}}, {"@type": "Question", "name": "Is the IEC different from the PAN?", "acceptedAnswer": {"@type": "Answer", "text": "For entities with a PAN, no. Since the introduction of GST, DGFT issues the PAN as the IEC. The PAN still has to be registered with DGFT as an IEC; a valid PAN on its own is not an IEC."}}, {"@type": "Question", "name": "Can I check an LEI without visiting GLEIF?", "acceptedAnswer": {"@type": "Answer", "text": "You can check its format and its MOD 97-10 check digits offline. That catches typing errors but not lapsed or retired LEIs. GLEIF LEI Search shows whether the LEI is issued and when it is due for renewal."}}, {"@type": "Question", "name": "What does a Udyam Registration Number tell me about the supplier?", "acceptedAnswer": {"@type": "Answer", "text": "Its pattern shows the state and district of registration, but not whether the enterprise is micro, small or medium. That category is on the certificate and can change each year, so verify it on the Udyam portal before applying MSME payment rules."}}, {"@type": "Question", "name": "Is the EPFO establishment code the same as the UAN?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 15-character establishment ID identifies the employer. The 12-digit UAN identifies the employee and stays the same when the employee changes jobs."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Decoding India's Business IDs: GSTIN, PAN, TAN, CIN, DIN, LLPIN, Udyam, IEC, LEI, EPFO and ESIC Explained", "description": "Decode 12 Indian business IDs, from GSTIN, PAN and CIN to Udyam, IEC, LEI, EPFO and ESIC, with checksums, a free validator and 3 levels of checks.", "image": ["https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjpGkVXwYpfrmNN8_3pyYcukG4gYTz9dxk_hcRNAgpI9xlKgani65Re86PbV-r3mdC3aPJ1kif8cgzPpbYNudRNAsyYQ2SY6kfW9pr1Tx_qlUATBny5KjMVCea_QyH9z3U8NuvVXJuproQNgd3AwB9nEJp-gOUEcwgZ-iFxsE6WF7myN1qp06-neCRmULea/s1600/decoding-indian-business-ids.jpg", "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgmfj9CB6FTbrzOXXB1uxTywqVv9CTatpkVCdayrpAX7E6iU2hm8nKYapcuVdrxDr3rRhdlNJxPBEJDlcuGZhTNKsMy9fQaKFVaLafAEdiozsOO8jbkOnC-oe4_eShiB-Hg0R9-nwxcxbips-oU_2fGJpPtWntaHcZw8nCqpMCOANVirNKmYHRJRrHwbiQV/s1600/gstin-format-decoded.png"], "author": {"@type": "Person", "name": "Veeranjaneyulu Gogasani", "url": "https://veeranjaneyulugogasani.blogspot.com/p/portfolio.html"}, "publisher": {"@type": "Person", "name": "Veeranjaneyulu Gogasani"}, "datePublished": "2026-12-25", "inLanguage": "en-IN"}</script>
-
-<h3>Is the IEC different from the PAN?</h3>
-<p>For entities with a PAN, no. Since the introduction of GST, DGFT issues the PAN as the IEC. The PAN still has to be registered with DGFT as an IEC; a valid PAN on its own is not an IEC.</p>
-<h3>Can I check an LEI without visiting GLEIF?</h3>
-<p>You can check its format and its MOD 97-10 check digits offline. That catches typing errors but not lapsed or retired LEIs. GLEIF LEI Search shows whether the LEI is issued and when it is due for renewal.</p>
-<h3>What does a Udyam Registration Number tell me about the supplier?</h3>
-<p>Its pattern shows the state and district of registration, but not whether the enterprise is micro, small or medium. That category is on the certificate and can change each year, so verify it on the Udyam portal before applying MSME payment rules.</p>
-<h3>Is the EPFO establishment code the same as the UAN?</h3>
-<p>No. The 15-character establishment ID identifies the employer. The 12-digit UAN identifies the employee and stays the same when the employee changes jobs.</p>
-
-<h2>Official sources for verification</h2>
-<ul>
-<li>GST portal, Search Taxpayer: <a href="https://services.gst.gov.in/services/searchtp" target="_blank" rel="noopener">services.gst.gov.in</a></li>
-<li>Income Tax Department, How PAN is formed: <a href="https://www.incometaxindia.gov.in/w/how-pan-is-formed-and-how-it-gets-its-unique-identity-" target="_blank" rel="noopener">incometaxindia.gov.in</a></li>
-<li>Income Tax Department, Tax Deduction Account Number: <a href="https://www.incometaxindia.gov.in/w/tax-deduction-account-number" target="_blank" rel="noopener">incometaxindia.gov.in</a></li>
-<li>e-Filing portal, Verify Your PAN: <a href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/verify-your-pan" target="_blank" rel="noopener">incometax.gov.in</a></li>
-<li>e-Filing portal, Verify Bulk PAN/TAN FAQs: <a href="https://www.incometax.gov.in/iec/foportal/help/verify-bulk-pan-tan-faq" target="_blank" rel="noopener">incometax.gov.in</a></li>
-<li>MCA, Verify DIN/DPIN-PAN Details: <a href="https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/verify-din-pan-details-of-director.html" target="_blank" rel="noopener">mca.gov.in</a></li>
-<li>MCA, Company/LLP Master Data (sign in with a free MCA account): <a href="https://www.mca.gov.in/content/mca/global/en/mca/master-data/MDS.html" target="_blank" rel="noopener">mca.gov.in</a></li>
-<li>e-Filing portal home (Know TAN Details is under Quick Links): <a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener">incometax.gov.in</a></li>
-<li>Udyam Registration portal, Verify Udyam Registration: <a href="https://udyamregistration.gov.in/Udyam_Verify.aspx" target="_blank" rel="noopener">udyamregistration.gov.in</a></li>
-<li>DGFT, IEC services and FAQs: <a href="https://www.dgft.gov.in/CP/" target="_blank" rel="noopener">dgft.gov.in</a></li>
-<li>GLEIF, LEI Search and the ISO 17442 LEI standard: <a href="https://search.gleif.org/" target="_blank" rel="noopener">search.gleif.org</a></li>
-<li>EPFO Unified Portal, Establishment Search: <a href="https://unifiedportal-emp.epfindia.gov.in/publicPortal/no-auth/misReport/home/loadEstSearchHome" target="_blank" rel="noopener">epfindia.gov.in</a></li>
-<li>ESIC, employer services: <a href="https://www.esic.gov.in/" target="_blank" rel="noopener">esic.gov.in</a></li>
-<li>python-stdnum, PAN and GSTIN modules (open-source validation reference): <a href="https://github.com/arthurdejong/python-stdnum" target="_blank" rel="noopener">github.com</a></li>
-</ul>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Decoding India's Business IDs: GSTIN, PAN, TAN, CIN, DIN, LLPIN, Udyam, IEC, LEI, EPFO and ESIC Explained", "description": "Decode 12 Indian business IDs, from GSTIN, PAN and CIN to Udyam, IEC, LEI, EPFO and ESIC, with checksums, a free validator and 3 levels of checks.", "image": ["https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgndoNj5xNlhZ5CThJZkbuhZiqiRdSB6qxE0i6e9J8TUgUMcyigumGQvOZVZssvLPluKInZfdDsW-OveiSBM9RoUhxrTuOsTMRaHziAejLZfm8flw01V2Bl0k73fMPMB40GTTll8dl-bGShB7N6gGqCX7cEZW0RYpx6mNI8dDXYYPfMCS6kzRU-YH5bIQI-/s1600/how-indian-business-ids-connect.png"], "author": {"@type": "Person", "name": "Veeranjaneyulu Gogasani", "url": "https://veeranjaneyulugogasani.blogspot.com/p/portfolio.html"}, "publisher": {"@type": "Person", "name": "Veeranjaneyulu Gogasani"}, "datePublished": "2026-12-25", "inLanguage": "en-IN"}</script>
 
 <h2>Conclusion: independent perspective</h2>
 <p>These numbers are more than paperwork. Read carefully, a GSTIN tells you the state and the PAN behind an invoice, a CIN tells you the age and type of the company you are about to pay, and an EPFO establishment ID tells you which PF office holds an employer's records. But the most important lesson is the limit of decoding. A number that looks right, and even one that passes a checksum, is only a well-formed string until the issuing authority confirms it. In my view, every finance team should automate levels 1 and 2 to catch typing errors early, and keep level 3 as a non-negotiable step before a vendor is approved or a credit is claimed.</p>
