@@ -42,7 +42,7 @@ with open(".github/projects.json", encoding="utf-8") as f:
 cell = lambda s: (s or "").replace("|", "\\|").replace("\n", " ").strip()
 rows = ["| Project | What it does | Try it |", "|---|---|---|"]
 for r in repos:
-    o = over.get(r["name"], {})
+    o = over.get(r["name"], {}) if isinstance(over.get(r["name"]), dict) else {}
     title = o.get("title") or r["name"].replace("-", " ").replace("_", " ").title()
     emoji = o.get("emoji", "📦")
     text = o.get("text") or r.get("description") or "—"
@@ -50,6 +50,9 @@ for r in repos:
     trycell = f"[{o.get('try', 'Live demo')}]({home})" if home else f"[Code]({r['html_url']})"
     rows.append(f"| **[{emoji} {cell(title)}]({r['html_url']})** | {cell(text)} | {trycell} |")
 
+# Projects that are not public GitHub repositories (e.g. a Chrome Web Store listing), kept in projects.json -> _extra
+for e in over.get("_extra", []):
+    rows.append(f"| **[{e.get('emoji', '🔗')} {cell(e['title'])}]({e['url']})** | {cell(e.get('text'))} | [{e.get('try', 'Open')}]({e.get('try_url', e['url'])}) |")
 table = "\n".join(rows)
 
 # ---- Popular repositories: one SVG card per repo (light + dark), shown at the top of the README ----
