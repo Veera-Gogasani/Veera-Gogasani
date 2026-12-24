@@ -103,7 +103,7 @@ cells = []
 for r in popular:
     n = r["name"]
     alt = escape(f'{n}: {r.get("description") or ""}', {'"': "&quot;"})
-    cells.append(f'<a href="{r["html_url"]}"><img src="cards/{n}-light.svg" width="340" alt="{alt}"></a>')
+    cells.append(f'<a href="{r["html_url"]}"><img src="cards/{n}-light.svg" width="320" alt="{alt}"></a>')
 grid = "&nbsp;".join(cells)
 popular_md = (f'### 📌 Popular repositories\n\n<p align="center">\n{grid}\n</p>\n\n'
               f'<p align="center"><a href="https://github.com/{OWNER}?tab=repositories">See all repositories →</a></p>')
