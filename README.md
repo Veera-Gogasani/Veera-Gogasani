@@ -73,7 +73,26 @@ QuickBooks Advanced Certified ProAdvisor · Zoho Books Partner · Zoho Payroll �
 
 ### 🎯 Core skills
 
-`Accounts Payable` &nbsp; `Accounts Receivable` &nbsp; `Payroll (India & USA)` &nbsp; `GST & TDS` &nbsp; `Income Tax (India & USA)` &nbsp; `Tax Preparation (1120 / 1120-S & individual returns)` &nbsp; `US Payroll Tax (W-2, 1099, 940/941)` &nbsp; `Statutory Compliance (PF · ESI · PT · MCA)` &nbsp; `Financial Reporting` &nbsp; `MIS Reporting` &nbsp; `Year-end Finalisation` &nbsp; `Audit Support` &nbsp; `Bank & GL Reconciliations` &nbsp; `Budgeting & Forecasting (FP&A)` &nbsp; `Cash Flow Management` &nbsp; `Cloud Accounting` &nbsp; `Data Analytics & Dashboards` &nbsp; `Team Leadership`
+<p>
+<img src="https://img.shields.io/badge/Accounts%20Payable-1f6feb?style=flat-square" alt="Accounts Payable">
+<img src="https://img.shields.io/badge/Accounts%20Receivable-1f6feb?style=flat-square" alt="Accounts Receivable">
+<img src="https://img.shields.io/badge/Payroll%20%28India%20%26%20USA%29-1f6feb?style=flat-square" alt="Payroll (India & USA)">
+<img src="https://img.shields.io/badge/GST%20%26%20TDS-1f6feb?style=flat-square" alt="GST & TDS">
+<img src="https://img.shields.io/badge/Income%20Tax%20%28India%20%26%20USA%29-1f6feb?style=flat-square" alt="Income Tax (India & USA)">
+<img src="https://img.shields.io/badge/Tax%20Preparation%20%281120%20%2F%201120--S%20%26%20individual%29-1f6feb?style=flat-square" alt="Tax Preparation (1120 / 1120-S & individual)">
+<img src="https://img.shields.io/badge/US%20Payroll%20Tax%20%28W--2%2C%201099%2C%20940%2F941%29-1f6feb?style=flat-square" alt="US Payroll Tax (W-2, 1099, 940/941)">
+<img src="https://img.shields.io/badge/Statutory%20Compliance%20%28PF%20%C2%B7%20ESI%20%C2%B7%20PT%20%C2%B7%20MCA%29-1f6feb?style=flat-square" alt="Statutory Compliance (PF · ESI · PT · MCA)">
+<img src="https://img.shields.io/badge/Financial%20Reporting-1f6feb?style=flat-square" alt="Financial Reporting">
+<img src="https://img.shields.io/badge/MIS%20Reporting-1f6feb?style=flat-square" alt="MIS Reporting">
+<img src="https://img.shields.io/badge/Year--end%20Finalisation-1f6feb?style=flat-square" alt="Year-end Finalisation">
+<img src="https://img.shields.io/badge/Audit%20Support-1f6feb?style=flat-square" alt="Audit Support">
+<img src="https://img.shields.io/badge/Bank%20%26%20GL%20Reconciliations-1f6feb?style=flat-square" alt="Bank & GL Reconciliations">
+<img src="https://img.shields.io/badge/Budgeting%20%26%20Forecasting%20%28FP%26A%29-1f6feb?style=flat-square" alt="Budgeting & Forecasting (FP&A)">
+<img src="https://img.shields.io/badge/Cash%20Flow%20Management-1f6feb?style=flat-square" alt="Cash Flow Management">
+<img src="https://img.shields.io/badge/Cloud%20Accounting-1f6feb?style=flat-square" alt="Cloud Accounting">
+<img src="https://img.shields.io/badge/Data%20Analytics%20%26%20Dashboards-1f6feb?style=flat-square" alt="Data Analytics & Dashboards">
+<img src="https://img.shields.io/badge/Team%20Leadership-1f6feb?style=flat-square" alt="Team Leadership">
+</p>
 
 ### 🧰 Toolkit
 
