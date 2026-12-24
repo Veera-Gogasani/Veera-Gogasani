@@ -11,16 +11,6 @@
   <a href="https://www.facebook.com/gogasaniveerAnjaneyulu"><img src="https://img.shields.io/badge/Facebook-1877F2?style=flat-square&logo=facebook&logoColor=white" alt="Facebook"></a>
 </p>
 
-<!-- POPULAR:START -->
-### 📌 Popular repositories
-
-<p align="center">
-<a href="https://github.com/Veera-Gogasani/bank-reconciliation-tool"><img src="cards/bank-reconciliation-tool-56bda1ad.svg" width="48%" alt="bank-reconciliation-tool: Free browser-based Bank Reconciliation (BRS) tool - match bank statement vs books CSV, find unmatched items, data never leaves your browser."></a>&nbsp;<a href="https://github.com/Veera-Gogasani/ai-photo-finder"><img src="cards/ai-photo-finder-20cdddda.svg" width="48%" alt="ai-photo-finder: Find every event photo you're in from a selfie. AI face matching across a shared OneDrive / SharePoint folder, instant cloud search, group photos, ZIP download. Selfie never leaves the browser."></a>&nbsp;<a href="https://github.com/Veera-Gogasani/friends-connect"><img src="cards/friends-connect-a90c2183.svg" width="48%" alt="friends-connect: Mobile-friendly form to collect friends' contact details again through one WhatsApp link. Google sign-in pre-fill, birthday and wedding reminders, Excel / CSV / phone-contacts export."></a>
-</p>
-
-<p align="center"><a href="https://github.com/Veera-Gogasani?tab=repositories">See all repositories →</a></p>
-<!-- POPULAR:END -->
-
 ---
 
 ### 💼 About me

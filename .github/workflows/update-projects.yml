@@ -28,9 +28,9 @@ jobs:
         run: python3 .github/scripts/update_projects.py
       - name: Commit if changed
         run: |
-          if [ -n "$(git status --porcelain README.md cards)" ]; then
+          if [ -n "$(git status --porcelain README.md)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md cards && git commit -m "Update Projects table and repository cards"
+            git add README.md && git commit -m "Update Projects table"
             git push
           fi
