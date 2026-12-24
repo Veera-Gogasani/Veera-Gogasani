@@ -13,6 +13,18 @@
   <a href="https://www.facebook.com/gogasaniveerAnjaneyulu"><img src="https://img.shields.io/badge/Facebook-1877F2?style=flat-square&logo=facebook&logoColor=white" alt="Facebook"></a>
 </p>
 
+<!-- POPULAR:START -->
+### 📌 Popular repositories
+
+<p align="center">
+<a href="https://github.com/Veera-Gogasani/bank-reconciliation-tool"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/bank-reconciliation-tool-dark.svg"><img src="cards/bank-reconciliation-tool-light.svg" width="410" alt="bank-reconciliation-tool: Free browser-based Bank Reconciliation (BRS) tool - match bank statement vs books CSV, find unmatched items, data never leaves your browser."></picture></a>
+<a href="https://github.com/Veera-Gogasani/ai-photo-finder"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/ai-photo-finder-dark.svg"><img src="cards/ai-photo-finder-light.svg" width="410" alt="ai-photo-finder: Find every event photo you're in from a selfie. AI face matching across a shared OneDrive / SharePoint folder, instant cloud search, group photos, ZIP download. Selfie never leaves the browser."></picture></a>
+<a href="https://github.com/Veera-Gogasani/friends-connect"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/friends-connect-dark.svg"><img src="cards/friends-connect-light.svg" width="410" alt="friends-connect: Mobile-friendly form to collect friends' contact details again through one WhatsApp link. Google sign-in pre-fill, birthday and wedding reminders, Excel / CSV / phone-contacts export."></picture></a>
+</p>
+
+<p align="center"><a href="https://github.com/Veera-Gogasani?tab=repositories">See all repositories →</a></p>
+<!-- POPULAR:END -->
+
 ---
 
 ### 💼 About me
@@ -90,9 +102,9 @@ QuickBooks Advanced Certified ProAdvisor · Zoho Books Partner · Zoho Payroll �
 <!-- PROJECTS:START -->
 | Project | What it does | Try it |
 |---|---|---|
-| **[🏦 Bank Reconciliation Tool](https://github.com/Veera-Gogasani/bank-reconciliation-tool)** | Matches a bank statement CSV against your books, lists unmatched items on each side and prepares a BRS — all in the browser, no data uploaded | [Live demo](https://veera-gogasani.github.io/bank-reconciliation-tool/) |
-| **[📸 AI Photo Finder](https://github.com/Veera-Gogasani/ai-photo-finder)** | Finds every event photo you're in from a selfie: AI face matching across a shared OneDrive / SharePoint folder, including group photos, with ZIP download — the selfie never leaves the browser | [Live app](https://veera-gogasani.github.io/ai-photo-finder/) |
-| **[🤝 Friends Connect](https://github.com/Veera-Gogasani/friends-connect)** | Mobile-friendly form to collect friends' contact details through one WhatsApp link — Google sign-in pre-fill, birthday and wedding reminders, Excel / CSV / phone-contacts export | [Live form](https://veera-gogasani.github.io/friends-connect/) |
+| **[🏦 Bank Reconciliation Tool](https://github.com/Veera-Gogasani/bank-reconciliation-tool)** | Matches a bank statement CSV against your books, lists unmatched items on each side and prepares a BRS — all in the browser, no data uploaded | [Live demo](x) |
+| **[📸 AI Photo Finder](https://github.com/Veera-Gogasani/ai-photo-finder)** | Finds every event photo you're in from a selfie: AI face matching across a shared OneDrive / SharePoint folder, including group photos, with ZIP download — the selfie never leaves the browser | [Live app](x) |
+| **[🤝 Friends Connect](https://github.com/Veera-Gogasani/friends-connect)** | Mobile-friendly form to collect friends' contact details through one WhatsApp link — Google sign-in pre-fill, birthday and wedding reminders, Excel / CSV / phone-contacts export | [Live form](x) |
 <!-- PROJECTS:END -->
 
 ### 🎓 Education
