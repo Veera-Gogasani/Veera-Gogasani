@@ -63,26 +63,7 @@ QuickBooks Advanced Certified ProAdvisor · Zoho Books Partner · Zoho Payroll �
 
 ### 🎯 Core skills
 
-<p>
-<img src="https://img.shields.io/badge/Accounts%20Payable-57606a?style=flat-square" alt="Accounts Payable"> &nbsp;
-<img src="https://img.shields.io/badge/Accounts%20Receivable-57606a?style=flat-square" alt="Accounts Receivable"> &nbsp;
-<img src="https://img.shields.io/badge/Payroll%20%28India%20%26%20USA%29-57606a?style=flat-square" alt="Payroll (India &amp; USA)"> &nbsp;
-<img src="https://img.shields.io/badge/GST%20%26%20TDS-57606a?style=flat-square" alt="GST &amp; TDS"> &nbsp;
-<img src="https://img.shields.io/badge/Income%20Tax%20%28India%20%26%20USA%29-57606a?style=flat-square" alt="Income Tax (India &amp; USA)"> &nbsp;
-<img src="https://img.shields.io/badge/Tax%20Preparation%20%281120%20%2F%201120--S%20%26%20individual%29-57606a?style=flat-square" alt="Tax Preparation (1120 / 1120-S &amp; individual)"> &nbsp;
-<img src="https://img.shields.io/badge/US%20Payroll%20Tax%20%28W--2%2C%201099%2C%20940%2F941%29-57606a?style=flat-square" alt="US Payroll Tax (W-2, 1099, 940/941)"> &nbsp;
-<img src="https://img.shields.io/badge/Statutory%20Compliance%20%28PF%20%C2%B7%20ESI%20%C2%B7%20PT%20%C2%B7%20MCA%29-57606a?style=flat-square" alt="Statutory Compliance (PF · ESI · PT · MCA)"> &nbsp;
-<img src="https://img.shields.io/badge/Financial%20Reporting-57606a?style=flat-square" alt="Financial Reporting"> &nbsp;
-<img src="https://img.shields.io/badge/MIS%20Reporting-57606a?style=flat-square" alt="MIS Reporting"> &nbsp;
-<img src="https://img.shields.io/badge/Year--end%20Finalisation-57606a?style=flat-square" alt="Year-end Finalisation"> &nbsp;
-<img src="https://img.shields.io/badge/Audit%20Support-57606a?style=flat-square" alt="Audit Support"> &nbsp;
-<img src="https://img.shields.io/badge/Bank%20%26%20GL%20Reconciliations-57606a?style=flat-square" alt="Bank &amp; GL Reconciliations"> &nbsp;
-<img src="https://img.shields.io/badge/Budgeting%20%26%20Forecasting%20%28FP%26A%29-57606a?style=flat-square" alt="Budgeting &amp; Forecasting (FP&amp;A)"> &nbsp;
-<img src="https://img.shields.io/badge/Cash%20Flow%20Management-57606a?style=flat-square" alt="Cash Flow Management"> &nbsp;
-<img src="https://img.shields.io/badge/Cloud%20Accounting-57606a?style=flat-square" alt="Cloud Accounting"> &nbsp;
-<img src="https://img.shields.io/badge/Data%20Analytics%20%26%20Dashboards-57606a?style=flat-square" alt="Data Analytics &amp; Dashboards"> &nbsp;
-<img src="https://img.shields.io/badge/Team%20Leadership-57606a?style=flat-square" alt="Team Leadership">
-</p>
+<code>&nbsp;Accounts&nbsp;Payable&nbsp;</code> &nbsp; <code>&nbsp;Accounts&nbsp;Receivable&nbsp;</code> &nbsp; <code>&nbsp;Payroll&nbsp;(India&nbsp;&amp;&nbsp;USA)&nbsp;</code> &nbsp; <code>&nbsp;GST&nbsp;&amp;&nbsp;TDS&nbsp;</code> &nbsp; <code>&nbsp;Income&nbsp;Tax&nbsp;(India&nbsp;&amp;&nbsp;USA)&nbsp;</code> &nbsp; <code>&nbsp;Tax&nbsp;Preparation&nbsp;(1120&nbsp;/&nbsp;1120-S&nbsp;&amp;&nbsp;individual)&nbsp;</code> &nbsp; <code>&nbsp;US&nbsp;Payroll&nbsp;Tax&nbsp;(W-2,&nbsp;1099,&nbsp;940/941)&nbsp;</code> &nbsp; <code>&nbsp;Statutory&nbsp;Compliance&nbsp;(PF&nbsp;·&nbsp;ESI&nbsp;·&nbsp;PT&nbsp;·&nbsp;MCA)&nbsp;</code> &nbsp; <code>&nbsp;Financial&nbsp;Reporting&nbsp;</code> &nbsp; <code>&nbsp;MIS&nbsp;Reporting&nbsp;</code> &nbsp; <code>&nbsp;Year-end&nbsp;Finalisation&nbsp;</code> &nbsp; <code>&nbsp;Audit&nbsp;Support&nbsp;</code> &nbsp; <code>&nbsp;Bank&nbsp;&amp;&nbsp;GL&nbsp;Reconciliations&nbsp;</code> &nbsp; <code>&nbsp;Budgeting&nbsp;&amp;&nbsp;Forecasting&nbsp;(FP&amp;A)&nbsp;</code> &nbsp; <code>&nbsp;Cash&nbsp;Flow&nbsp;Management&nbsp;</code> &nbsp; <code>&nbsp;Cloud&nbsp;Accounting&nbsp;</code> &nbsp; <code>&nbsp;Data&nbsp;Analytics&nbsp;&amp;&nbsp;Dashboards&nbsp;</code> &nbsp; <code>&nbsp;Team&nbsp;Leadership&nbsp;</code>
 
 ### 🧰 Toolkit
 
