@@ -164,10 +164,9 @@ else if(/^140/.test(d))h='<b>140-series:</b> registered promotional / telemarket
 else if(d.length<4)h='Enter at least the first four digits.';
 else if(!/^[6-9]/.test(d))h='Indian mobile numbers start with 6, 7, 8 or 9. This does not look like a mobile number.';
 else{var r=get(d.slice(0,4));var p=d.slice(0,4);
- if(!r||!r.o)h='<b>'+p+'xx</b>: '+NA+'. The block may be unallotted, used for landline STD codes, or missing from the compilation.';
- else h='<b>'+p+'xx</b> is listed against <b>'+esc(opN(r.o))+'</b>'+(r.c?' for the <b>'+esc(ciN(r.c))+'</b> circle':'')+'.';
- if(d.length>=10&&d.length!==10)h+='<br>Note: a mobile number should have exactly 10 digits.';
- h+='<br><small>This is the original allotment. With number portability the person may now use any operator.</small>';}
+ if(!r||!r.o)h='Block <b>'+p+'</b>: '+NA+'. It may be unallotted, used for landline STD codes, or missing from the compilation.';
+ else h='Block <b>'+p+'</b> is listed against <b>'+esc(opN(r.o))+'</b>'+(r.c?' for the <b>'+esc(ciN(r.c))+'</b> circle':'')+'.<br><small>This shows who holds the block, not the person\'s current network: with number portability they may now use any operator.</small>';
+ if(d.length>10)h+='<br>Note: a mobile number has exactly 10 digits.';}
 out.innerHTML=h;}
 document.getElementById('mnsBtn').onclick=check;inp.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
 var all=document.getElementById('mnsAll'),keys=Object.keys(DATA).sort().reverse(),html='';
