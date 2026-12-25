@@ -1,0 +1,425 @@
+{{IMG:what-indian-personal-ids-reveal|Map of India&#x27;s everyday ID numbers: Aadhaar, passport MRZ and card numbers carry check digits; voter ID, driving licence, PIN, IFSC, vehicle, train and flight numbers have readable structure; UAN, PRAN, ABHA and others are reference numbers only|What your everyday Indian IDs really reveal}}
+
+<p>Every Indian carries a small library of numbers: Aadhaar, PAN, voter ID, driving licence, a bank IFSC, a PIN code, a vehicle number, a train ticket PNR. Most of us copy them into forms without a second thought. Yet some of these numbers have real mathematics inside, some follow a readable pattern, and some are simply reference numbers with nothing to decode.</p>
+
+<p>In my earlier article I decoded the <a href="https://veeranjaneyulugogasani.blogspot.com/2026/12/decoding-indian-business-ids.html">business IDs</a> we handle in finance and compliance work. This one does the same for the personal and day-to-day IDs. For each number you will see what it actually reveals, what it does not, which ones have a check digit you can recalculate, and where to confirm it officially. A free validator lets you test a single number or a whole Excel column in your browser.</p>
+
+<!--more-->
+<div class="key-takeaways" style="border-left:4px solid #F2C14E;padding:12px 16px;margin:16px 0;background:rgba(242,193,78,.08)"><p><b>Key takeaways</b></p><ul>
+<li>Only three everyday IDs carry a check digit you can recalculate yourself: <b>Aadhaar</b> (Verhoeff), the <b>passport MRZ</b> (ICAO 7-3-1) and <b>debit and credit cards</b> (Luhn).</li>
+<li>Your <b>Aadhaar number is random</b>. It does not hide your date of birth, state or gender, so nobody can "decode" personal details from it.</li>
+<li>Voter ID, driving licence, UDID, IFSC, PIN code, mobile and landline numbers, vehicle numbers, train numbers, PNRs and flight numbers follow <b>readable structures</b>, but they have no public checksum (the voter ID and UDID check digits are not published).</li>
+<li>UAN, PRAN, ABHA, APAAR, the 17-digit LPG ID, bank account numbers and most certificate numbers are <b>reference numbers only</b>. You verify them on the issuing portal; you cannot decode them.</li>
+<li>Passing a format or checksum test proves a number is well formed, never that it was issued or is still valid.</li>
+</ul>
+</div>
+
+<h2>Free validator: one number or a whole column</h2>
+<div class="vid" id="vid">
+
+<style>
+.vid{border:0;border-radius:18px;padding:24px;margin:24px 0;background:linear-gradient(135deg,#0B2545 0%,#13315C 55%,#1D4E89 100%);color:#fff;font-family:inherit;box-shadow:0 10px 28px rgba(11,37,69,.28);border-top:6px solid #F2C14E}
+.vid h3{margin:0 0 8px;color:#F2C14E}
+.vid p.vid-note{font-size:14px;color:#D6E2F5;margin:0 0 16px}
+.vid label{color:#fff}
+.vid-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.vid select,.vid textarea{font:inherit;border:2px solid #F2C14E;border-radius:10px;padding:10px 12px;background:#fff;color:#0B2545}
+.vid textarea{width:100%;box-sizing:border-box;min-height:110px;font-family:'DejaVu Sans Mono',Consolas,monospace;font-size:15px;text-transform:uppercase}
+.vid textarea:focus,.vid select:focus{outline:3px solid #00B894;outline-offset:1px}
+.vid button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 22px;cursor:pointer;background:#F2C14E;color:#0B2545;box-shadow:0 3px 0 #C99A22}
+.vid button:hover{background:#FFD166}
+.vid button.vid-alt{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
+.vid button.vid-alt:hover{background:rgba(255,255,255,.12)}
+.vid-out{overflow-x:auto;margin-top:14px;border-radius:12px}
+.vid-out>p,.vid-out p{color:#fff}
+.vid table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;color:#14233D;border-radius:12px;overflow:hidden}
+.vid th,.vid td{border:1px solid #D5DDEA;padding:9px 10px;text-align:left;vertical-align:top}
+.vid th{background:#C2185B;color:#fff}
+.vid tr:nth-child(even) td{background:#F3F6FB}
+.vid th:nth-child(1),.vid td:nth-child(1),.vid th:nth-child(3),.vid td:nth-child(3),.vid th:nth-child(6),.vid td:nth-child(6){white-space:nowrap}
+.vid table{min-width:720px}
+.vid td:nth-child(4){min-width:170px;word-break:normal;overflow-wrap:normal}
+.vid td:nth-child(5){min-width:200px}
+.vid td.mono{font-family:'DejaVu Sans Mono',Consolas,monospace;white-space:nowrap}
+.vid td.ok{background:#DDF5EA!important;color:#00663F;font-weight:700;border-left:5px solid #00875A}
+.vid td.bad{background:#FDE3E6!important;color:#B0172B;font-weight:700;border-left:5px solid #D7263D}
+.vid span.warn{color:#0B2545;background:#F2C14E;font-weight:700;border-radius:6px;padding:1px 7px}
+.vid a{color:#1565C0;font-weight:600}
+</style>
+<h3>Try it: decode and check your everyday Indian IDs</h3>
+<p class="vid-note">Paste one number, or a whole column from Excel (one per line). Everything runs only in your browser; nothing is uploaded or stored. For privacy, prefer test or masked numbers, and never paste a full card number on a website you do not trust.</p>
+<div class="vid-row">
+<label for="vid-type" style="align-self:center;font-weight:600">ID type</label>
+<select id="vid-type"><option value="auto">Auto-detect</option><option value="AADHAAR">Aadhaar</option><option value="PASSPORT">Passport number</option><option value="MRZ">Passport MRZ line</option><option value="EPIC">Voter ID (EPIC)</option><option value="DL">Driving licence</option><option value="UDID">UDID</option><option value="IFSC">IFSC</option><option value="CARD">Debit / credit card</option><option value="PIN">PIN code</option><option value="MOBILE">Mobile number</option><option value="LANDLINE">Landline</option><option value="VEHICLE">Vehicle registration</option><option value="TRAIN">Train number</option><option value="PNR">Train PNR</option><option value="FLIGHT">Flight number</option><option value="UAN">UAN</option><option value="PRAN">PRAN</option><option value="ABHA">ABHA number</option><option value="APAAR">APAAR / ABC ID</option><option value="LPG">LPG ID</option></select>
+</div>
+<label for="vid-in" style="position:absolute;left:-9999px">Numbers to check</label>
+<textarea id="vid-in" spellcheck="false" placeholder="2341 2341 2346&#10;AP07 20190012345&#10;110001&#10;12138"></textarea>
+<div class="vid-row" style="margin-top:10px"><button type="button" id="vid-go">Check</button><button type="button" class="vid-alt" id="vid-csv" hidden>Download results (CSV)</button><button type="button" class="vid-alt" id="vid-clear">Clear</button></div>
+<div class="vid-out" id="vid-out" aria-live="polite"></div>
+<script>
+(function(){
+var V=(function(){
+var D=[[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]];
+var P=[[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]];
+function verhoeff(n){var c=0,a=n.split('').reverse();for(var i=0;i<a.length;i++)c=D[c][P[i%8][+a[i]]];return c===0}
+function mrzc(s){var w=[7,3,1],t=0;for(var i=0;i<s.length;i++){var ch=s[i],v=ch==='<'?0:(/\d/.test(ch)?+ch:ch.charCodeAt(0)-55);t+=v*w[i%3]}return String(t%10)}
+function luhn(n){var s=0,dbl=false;for(var i=n.length-1;i>=0;i--){var x=+n[i];if(dbl){x*=2;if(x>9)x-=9}s+=x;dbl=!dbl}return s%10===0}
+var ST={AN:'Andaman and Nicobar Islands',AP:'Andhra Pradesh',AR:'Arunachal Pradesh',AS:'Assam',BR:'Bihar',CG:'Chhattisgarh',CH:'Chandigarh',DD:'Dadra and Nagar Haveli and Daman and Diu',DL:'Delhi',GA:'Goa',GJ:'Gujarat',HP:'Himachal Pradesh',HR:'Haryana',JH:'Jharkhand',JK:'Jammu and Kashmir',KA:'Karnataka',KL:'Kerala',LA:'Ladakh',LD:'Lakshadweep',MH:'Maharashtra',ML:'Meghalaya',MN:'Manipur',MP:'Madhya Pradesh',MZ:'Mizoram',NL:'Nagaland',OD:'Odisha',PB:'Punjab',PY:'Puducherry',RJ:'Rajasthan',SK:'Sikkim',TG:'Telangana',TN:'Tamil Nadu',TR:'Tripura',UK:'Uttarakhand',UP:'Uttar Pradesh',WB:'West Bengal',TS:'Telangana (old code TS)',OR:'Odisha (old code OR)',UA:'Uttarakhand (old code UA)',DN:'Dadra and Nagar Haveli (old code DN)'};
+var PINZ={1:'North: Delhi, Haryana, Himachal Pradesh, Punjab, Chandigarh, J&K, Ladakh',2:'North: Uttar Pradesh, Uttarakhand',3:'West: Gujarat, Rajasthan, Dadra and Nagar Haveli and Daman and Diu',4:'West: Maharashtra, Goa, Madhya Pradesh, Chhattisgarh',5:'South: Andhra Pradesh, Telangana, Karnataka',6:'South: Tamil Nadu, Kerala, Puducherry, Lakshadweep',7:'East: West Bengal, Odisha, North-East, Sikkim, Andaman and Nicobar',8:'East: Bihar, Jharkhand',9:'Army Postal Service'};
+function pinState(p){var t=+p.slice(0,3),d=+p.slice(0,2);
+ if(t===396)return'Gujarat or Dadra and Nagar Haveli and Daman and Diu (396 is shared)';if(t===403)return'Goa';if(t===605)return'Puducherry or Tamil Nadu (605 is shared)';if(t===682)return /^6825[5-9]/.test(p)?'Lakshadweep':'Kerala (Lakshadweep uses 682555–682559)';if(t===737)return'Sikkim';if(t===744)return'Andaman and Nicobar Islands';
+ if(t>=790&&t<=792)return'Arunachal Pradesh';if(t>=793&&t<=794)return'Meghalaya';if(t===795)return'Manipur';if(t===796)return'Mizoram';if(t>=797&&t<=798)return'Nagaland';if(t===799)return'Tripura';
+ var m=[[11,11,'Delhi'],[12,13,'Haryana'],[14,15,'Punjab'],[16,16,'Chandigarh'],[17,17,'Himachal Pradesh'],[18,19,'Jammu and Kashmir / Ladakh'],[20,28,'Uttar Pradesh / Uttarakhand'],[30,34,'Rajasthan'],[36,39,'Gujarat'],[40,44,'Maharashtra'],[45,48,'Madhya Pradesh'],[49,49,'Chhattisgarh'],[50,50,'Telangana'],[51,53,'Andhra Pradesh'],[56,59,'Karnataka'],[60,66,'Tamil Nadu'],[67,69,'Kerala'],[70,74,'West Bengal'],[75,77,'Odisha'],[78,78,'Assam'],[80,85,'Bihar / Jharkhand'],[90,99,'Army Postal Service']];
+ for(var i=0;i<m.length;i++)if(d>=m[i][0]&&d<=m[i][1])return m[i][2];return''}
+var BANK={SBIN:'State Bank of India',HDFC:'HDFC Bank',ICIC:'ICICI Bank',UTIB:'Axis Bank',PUNB:'Punjab National Bank',BARB:'Bank of Baroda',CNRB:'Canara Bank',UBIN:'Union Bank of India',KKBK:'Kotak Mahindra Bank',IDIB:'Indian Bank',BKID:'Bank of India',IOBA:'Indian Overseas Bank',YESB:'Yes Bank',INDB:'IndusInd Bank',IDFB:'IDFC First Bank',CBIN:'Central Bank of India',MAHB:'Bank of Maharashtra',UCBA:'UCO Bank',PSIB:'Punjab & Sind Bank',FDRL:'Federal Bank',KARB:'Karnataka Bank',KVBL:'Karur Vysya Bank',SIBL:'South Indian Bank',TMBL:'Tamilnad Mercantile Bank',RATN:'RBL Bank'};
+var TZ={'0':'Konkan Railway','1':'CR, WCR, NCR','3':'ER, ECR','4':'NR, NCR, NWR','5':'NER, NFR','6':'SR, SWR','7':'SCR, SWR','8':'SER, ECoR','9':'WR, NWR, WCR'};
+var TF={'0':'Special train (holiday, festival or extra-load special)','1':'Long-distance train','2':'Long-distance train (used after the 1-series fills up)','3':'Kolkata suburban EMU','4':'Other suburban EMU (Chennai, Delhi, Secunderabad)','5':'Passenger train with conventional coaches','6':'MEMU train','7':'DMU / DEMU or railcar','8':'Suvidha train','9':'Mumbai suburban EMU'};
+var PNRZ={'1':'Secunderabad PRS (SCR)','2':'New Delhi PRS (NR, NCR, NWR, NER)','3':'New Delhi PRS (NR, NCR, NWR, NER)','4':'Chennai PRS (SR, SWR, SCR)','5':'Chennai PRS (SR, SWR, SCR)','6':'Kolkata PRS (ER, ECR, NFR, ECoR, SER, SECR)','7':'Kolkata PRS (ER, ECR, NFR, ECoR, SER, SECR)','8':'Mumbai PRS (CR, WR, WCR)','9':'Mumbai PRS (CR, WR, WCR)'};
+var AIR={'AI':'Air India','6E':'IndiGo','IX':'Air India Express','SG':'SpiceJet','QP':'Akasa Air','9I':'Alliance Air'};
+var STD={'11':'Delhi','22':'Mumbai','33':'Kolkata','44':'Chennai','80':'Bengaluru','40':'Hyderabad','20':'Pune','79':'Ahmedabad'};
+var LINK={AADHAAR:['UIDAI','https://myaadhaar.uidai.gov.in/check-aadhaar-validity'],PASSPORT:['Passport Seva','https://www.passportindia.gov.in'],MRZ:['Passport Seva','https://www.passportindia.gov.in'],EPIC:['ECI electoral search','https://electoralsearch.eci.gov.in'],DL:['Parivahan','https://parivahan.gov.in/rcdlstatus/'],UDID:['Swavlamban card portal','https://swavlambancard.gov.in'],IFSC:['RBI IFSC list','https://www.rbi.org.in/Scripts/IFSCMICRDetails.aspx'],CARD:['Your bank',''],PIN:['India Post','https://www.indiapost.gov.in'],MOBILE:['Your operator',''],LANDLINE:['Your operator',''],VEHICLE:['Parivahan','https://parivahan.gov.in'],TRAIN:['NTES','https://enquiry.indianrail.gov.in/ntes/'],PNR:['Indian Railways PNR enquiry','https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html'],FLIGHT:['The airline',''],UAN:['EPFO member portal','https://unifiedportal-mem.epfindia.gov.in'],PRAN:['NPS CRA portal',''],ABHA:['ABHA portal','https://abha.abdm.gov.in'],APAAR:['APAAR portal','https://apaar.education.gov.in'],LPG:['Your LPG company',''] };
+var NAME={AADHAAR:'Aadhaar',PASSPORT:'Passport number',MRZ:'Passport MRZ line',EPIC:'Voter ID (EPIC)',DL:'Driving licence',UDID:'UDID',IFSC:'IFSC',CARD:'Card number',PIN:'PIN code',MOBILE:'Mobile number',LANDLINE:'Landline',VEHICLE:'Vehicle registration',TRAIN:'Train number',PNR:'Train PNR',FLIGHT:'Flight number',UAN:'UAN',PRAN:'PRAN',ABHA:'ABHA number',APAAR:'APAAR / ABC ID',LPG:'LPG ID'};
+function r(ok,msg,dec){return {ok:ok,msg:msg,dec:dec||''}}
+function yy(s){var y=+s;var now=new Date().getFullYear()%100;return (y>now?1900:2000)+y}
+var C={
+AADHAAR:function(x){var n=x.replace(/\D/g,'');if(n.length!==12)return r(false,'Must be 12 digits');if(/^[01]/.test(n))return r(false,'Aadhaar never starts with 0 or 1');if(!verhoeff(n))return r(false,'Verhoeff check digit does not match: likely a typo');return r(true,'Format and Verhoeff check digit OK','Random 12-digit number. It does not contain your birth date, state or gender. Share only the masked form (XXXX XXXX '+n.slice(8)+').')},
+PASSPORT:function(x){var n=x.replace(/\s/g,'');if(!/^[A-Z]\d{7}$/.test(n))return r(false,'Indian passport numbers are 1 letter followed by 7 digits');return r(true,'Format OK (no check digit in the printed number)','Series letter '+n[0]+' + 7-digit serial. The check digit for this number appears only in the MRZ.')},
+MRZ:function(x){var n=x.replace(/\s/g,'').toUpperCase();if(n.length===88)n=n.slice(44);if(n.length!==44)return r(false,'Paste line 2 of the MRZ (44 characters) or both lines (88)');if(!/^[A-Z0-9<]{44}$/.test(n))return r(false,'Only A–Z, 0–9 and < are allowed');
+ var f=[['Document number',n.slice(0,9),n[9]],['Birth date',n.slice(13,19),n[19]],['Expiry date',n.slice(21,27),n[27]],['Optional data',n.slice(28,42),n[42]]],bad=[];
+ f.forEach(function(a){if(mrzc(a[1])!==a[2]&&!(a[0]==='Optional data'&&a[2]==='<'&&/^<+$/.test(a[1])))bad.push(a[0])});
+ var comp=mrzc(n.slice(0,10)+n.slice(13,20)+n.slice(21,43));if(comp!==n[43])bad.push('Composite');
+ var dob=n.slice(13,19),exp=n.slice(21,27);var dec='Passport '+n.slice(0,9).replace(/</g,'')+' · nationality '+n.slice(10,13)+' · born '+dob.slice(4)+'/'+dob.slice(2,4)+'/'+yy(dob.slice(0,2))+' · sex '+(n[20]==='<'?'unspecified':n[20])+' · expires '+exp.slice(4)+'/'+exp.slice(2,4)+'/20'+exp.slice(0,2);
+ return bad.length?r(false,'Check digit mismatch: '+bad.join(', '),dec):r(true,'All 5 MRZ check digits OK',dec)},
+EPIC:function(x){var n=x.replace(/\s/g,'');if(!/^[A-Z]{3}\d{7}$/.test(n))return r(false,'Standard EPIC is 3 letters + 7 digits');return r(true,'Format OK (checksum formula not published)','FUSN '+n.slice(0,3)+' (Assembly Constituency code) · serial '+n.slice(3,9)+' · check digit '+n[9])},
+DL:function(x){var n=x.replace(/[\s\-]/g,'');var m=n.match(/^([A-Z]{2})(\d{2})((?:19|20)\d{2})(\d{7})$/);if(!m)return r(false,'Expected SS RR YYYY NNNNNNN (15 characters)');var st=ST[m[1]];if(!st)return r(false,'Unknown state code '+m[1]);if(+m[3]>new Date().getFullYear())return r(false,'Year of issue is in the future');return r(true,'Format OK (no check digit)',st+' · RTO '+m[2]+' · first issued '+m[3]+' · serial '+m[4])},
+UDID:function(x){var n=x.replace(/[\s\-]/g,'');var m=n.match(/^([A-Z]{2})(\d{2})(\d)(\d{2})(\d{4})(\d{6})(\d)$/);if(!m)return r(false,'Expected 2 letters + 16 digits (18 characters)');var st=ST[m[1]];if(!st)return r(false,'Unknown state code '+m[1]);return r(true,'Format OK (checksum formula not published)',st+' · district '+m[2]+' · medical authority '+m[3]+' · disability type code '+m[4]+' · birth year '+m[5]+' · running no. '+m[6])},
+IFSC:function(x){var n=x.replace(/\s/g,'');if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(n))return r(false,'Expected 4 letters + 0 + 6 characters');return r(true,'Format OK (no check digit)',(BANK[n.slice(0,4)]||'Bank code '+n.slice(0,4))+' · branch '+n.slice(5))},
+CARD:function(x){var n=x.replace(/[\s\-]/g,'');if(!/^\d{12,19}$/.test(n))return r(false,'Card numbers are 12–19 digits');var net='Unknown network',p2=+n.slice(0,2),p3=+n.slice(0,3),p4=+n.slice(0,4);
+ if(/^4/.test(n))net='Visa';else if(p2>=51&&p2<=55||p4>=2221&&p4<=2720)net='Mastercard';else if(p2===34||p2===37)net='American Express';else if(p2===60||p4===6521||p4===6522||p2===81||p2===82||p3===508)net='RuPay';else if(p3===353||p3===356)net='RuPay-JCB co-branded';else if(p4===6011||p3>=644&&p3<=649||p2===65)net='Discover';else if(p2===36)net='Diners Club';
+ return luhn(n)?r(true,'Luhn check digit OK',net+' · issuer prefix '+n.slice(0,6)+' · last 4 '+n.slice(-4)):r(false,'Luhn check digit does not match',net)},
+PIN:function(x){var n=x.replace(/\s/g,'');if(!/^[1-9]\d{5}$/.test(n))return r(false,'PIN codes are 6 digits and never start with 0');return r(true,'Format OK (no check digit)','Zone '+n[0]+' ('+PINZ[n[0]]+') · '+(pinState(n)||'sub-zone '+n.slice(0,2))+' · sorting district '+n.slice(0,3)+' · delivery office '+n.slice(3))},
+MOBILE:function(x){var n=x.replace(/[\s\-\(\)]/g,'').replace(/^\+?91(?=\d{10}$)/,'').replace(/^0(?=\d{10}$)/,'');if(!/^\d{10}$/.test(n))return r(false,'Mobile numbers are 10 digits');if(!/^[6-9]/.test(n))return r(false,'Indian mobile numbers start with 6, 7, 8 or 9');return r(true,'Format OK (no check digit)','Prefix '+n.slice(0,5)+' · subscriber '+n.slice(5)+'. Because of number portability the prefix does not prove the current operator or circle.')},
+LANDLINE:function(x){var n=x.replace(/[\s\-\(\)]/g,'').replace(/^\+?91/,'').replace(/^0/,'');if(!/^\d{10}$/.test(n))return r(false,'STD code + number should total 10 digits (without the leading 0)');if(/^[6-9]/.test(n))return r(false,'This looks like a mobile number');if(/^140/.test(n))return r(true,'Format OK','140-series: telemarketing number allotted by DoT');var c=STD[n.slice(0,2)];return r(true,'Format OK (no check digit)',c?'STD code '+n.slice(0,2)+' = '+c+' · subscriber '+n.slice(2):'STD code is the first 2–4 digits; the rest is the subscriber number')},
+VEHICLE:function(x){var n=x.replace(/[\s\-]/g,'');var b=n.match(/^(\d{2})BH(\d{4})([A-Z]{1,2})$/);if(b){if(/[IO]/.test(b[3]))return r(false,'Letters I and O are not used');return r(true,'Format OK (no check digit)','Bharat series · first registered 20'+b[1]+' · number '+b[2]+' · letters '+b[3])}
+ var m=n.match(/^([A-Z]{2})(\d{1,2})([A-Z]{0,3})(\d{1,4})$/);if(!m)return r(false,'Expected e.g. AP07AB1234 or 25BH1234AA');var st=ST[m[1]];if(!st)return r(false,'Unknown state code '+m[1]);var w=/[IO]/.test(m[3])?' (warning: series letters I and O are not normally used)':'';return r(true,'Format OK (no check digit)'+w,st+' · RTO '+m[2]+(m[3]?' · series '+m[3]:'')+' · number '+m[4].padStart(4,'0'))},
+TRAIN:function(x){var n=x.replace(/\s/g,'');if(!/^\d{5}$/.test(n))return r(false,'Train numbers are 5 digits');var d=TF[n[0]];if('012'.indexOf(n[0])>-1){if(n[1]==='2')d+=' · 2 = superfast / Shatabdi class'+(TZ[n[2]]?' · zone '+TZ[n[2]]:'');else d+=TZ[n[1]]?' · zone '+TZ[n[1]]:''}else if('567'.indexOf(n[0])>-1&&TZ[n[1]])d+=' · zone '+TZ[n[1]]+' · division digit '+n[2];return r(true,'Format OK (no check digit)',d+'. Confirm the exact train on NTES.')},
+PNR:function(x){var n=x.replace(/\s/g,'');if(!/^\d{10}$/.test(n))return r(false,'PNR is 10 digits');if(n[0]==='0')return r(false,'PNR does not start with 0');return r(true,'Format OK (no check digit)','First digit '+n[0]+': commonly read as '+PNRZ[n[0]]+' (not officially published) · next 2 digits: PRS location · rest: running number with no passenger data')},
+FLIGHT:function(x){var n=x.replace(/\s/g,'');var m=n.match(/^([A-Z0-9]{2})(\d{1,4})([A-Z]?)$/);if(!m||/^\d\d$/.test(m[1]))return r(false,'Expected airline code + 1–4 digits, e.g. 6E2045');return r(true,'Format OK (no check digit)',(AIR[m[1]]||'Airline code '+m[1])+' · flight '+m[2]+(m[3]?' · suffix '+m[3]:''))},
+UAN:function(x){var n=x.replace(/\D/g,'');return /^\d{12}$/.test(n)?r(true,'Length OK (no public structure or checksum)','EPFO member number. Verify on the EPFO portal.'):r(false,'UAN is 12 digits')},
+PRAN:function(x){var n=x.replace(/\D/g,'');return /^\d{12}$/.test(n)?r(true,'Length OK (no public structure or checksum)','NPS account number. Verify with the CRA.'):r(false,'PRAN is 12 digits')},
+ABHA:function(x){var n=x.replace(/[\s\-]/g,'');return /^\d{14}$/.test(n)?r(true,'Length OK (no public structure or checksum)','Random 14-digit health ID, shown as '+n.slice(0,2)+'-'+n.slice(2,6)+'-'+n.slice(6,10)+'-'+n.slice(10)):r(false,'ABHA number is 14 digits')},
+APAAR:function(x){var n=x.replace(/\D/g,'');return /^\d{12}$/.test(n)?r(true,'Length OK (no public structure or checksum)','Student ID under APAAR / Academic Bank of Credits'):r(false,'APAAR / ABC ID is 12 digits')},
+LPG:function(x){var n=x.replace(/\D/g,'');return /^\d{17}$/.test(n)?r(true,'Length OK (no public structure or checksum)','17-digit LPG ID, common to Indane, HP Gas and Bharat Gas'):r(false,'LPG ID is 17 digits')}
+};
+function detect(x){var s=x.replace(/[\s\-]/g,'').toUpperCase();
+ if(/^[A-Z0-9<]{44}$/.test(s)&&s.indexOf('<')>-1||s.length===88)return'MRZ';
+ if(/^\d{2}BH\d{4}[A-Z]{1,2}$/.test(s))return'VEHICLE';
+ if(/^[A-Z]{4}0[A-Z0-9]{6}$/.test(s))return'IFSC';
+ if(/^[A-Z]{2}\d{2}(19|20)\d{9}$/.test(s))return'DL';
+ if(/^[A-Z]{2}\d{16}$/.test(s))return'UDID';
+ if(/^[A-Z]{3}\d{7}$/.test(s))return'EPIC';
+ if(/^[A-Z]\d{7}$/.test(s))return'PASSPORT';
+ if(/^[A-Z]{2}\d{1,2}[A-Z]{0,3}\d{1,4}$/.test(s)&&ST[s.slice(0,2)])return'VEHICLE';
+ if(/^([A-Z]\d|\d[A-Z]|[A-Z]{2})\d{1,4}[A-Z]?$/.test(s))return'FLIGHT';
+ var d=s.replace(/^\+91/,'');
+ if(/^\d{17}$/.test(d))return'LPG';
+ if(/^\d{14}$/.test(d))return'ABHA';
+ if(/^\d{13,19}$/.test(d))return'CARD';
+ if(/^\d{12}$/.test(d))return /^[2-9]/.test(d)&&verhoeff(d)?'AADHAAR':(luhn(d)?'CARD':'UAN');
+ if(/^0\d{10}$/.test(d))return /^0[6-9]/.test(d)?'MOBILE':'LANDLINE';
+ if(/^\d{10}$/.test(d))return /^[6-9]/.test(d)?'MOBILE':'PNR';
+ if(/^\d{6}$/.test(d))return'PIN';
+ if(/^\d{5}$/.test(d))return'TRAIN';
+ return''}
+function check(x,type){var t=type==='auto'?detect(x):type;if(!t)return {t:'',res:r(false,'Could not recognise this format. Pick the ID type from the list.')};var res=C[t](x.toUpperCase());if(type==='auto'&&t==='UAN')res={ok:false,msg:'Not a valid Aadhaar (first digit or Verhoeff check fails). If this is a UAN, PRAN or APAAR ID, choose that type: they have no public checksum.',dec:''};if(type==='auto'&&t==='MOBILE'&&/^\d{10}$/.test(x.replace(/\s/g,'')))res.msg+=' · if this is a train PNR, pick PNR';return {t:t,res:res}}
+return {check:check,detect:detect,NAME:NAME,LINK:LINK,verhoeff:verhoeff,mrzc:mrzc,luhn:luhn}
+})();
+
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var last=[];
+document.getElementById('vid-go').onclick=function(){
+ var type=document.getElementById('vid-type').value,lines=document.getElementById('vid-in').value.split(/\n/).map(function(s){return s.trim()}).filter(Boolean).slice(0,500);
+ var out=document.getElementById('vid-out');if(!lines.length){out.innerHTML='<p>Paste at least one number.</p>';return}
+ last=[];var h='<table><thead><tr><th>#</th><th>Input</th><th>Read as</th><th>Result</th><th>What the number tells you</th><th>Confirm at</th></tr></thead><tbody>';
+ lines.forEach(function(x,i){var o=V.check(x,type),nm=o.t?V.NAME[o.t]:'Unknown';var L=o.t&&V.LINK[o.t]?V.LINK[o.t]:['',''];if(type==='auto'&&o.t==='UAN'&&!o.res.ok){nm='12-digit number';L=['','']}
+  last.push([i+1,x,nm,(o.res.ok?'OK: ':'Check: ')+o.res.msg,o.res.dec,L[0]]);
+  h+='<tr><td>'+(i+1)+'</td><td class="mono">'+esc(x)+'</td><td>'+esc(nm)+'</td><td class="'+(o.res.ok?'ok':'bad')+'">'+(o.res.ok?'&#10003; ':'&#10007; ')+esc(o.res.msg)+'</td><td>'+esc(o.res.dec)+'</td><td>'+(L[1]?'<a href="'+L[1]+'" target="_blank" rel="noopener">'+esc(L[0])+'</a>':esc(L[0]))+'</td></tr>'});
+ out.innerHTML=h+'</tbody></table>';document.getElementById('vid-csv').hidden=false};
+document.getElementById('vid-csv').onclick=function(){var csv='No,Input,Read as,Result,Decoded,Confirm at\n'+last.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='indian-personal-id-check.csv';document.body.appendChild(a);a.click();a.remove()};
+document.getElementById('vid-clear').onclick=function(){document.getElementById('vid-in').value='';document.getElementById('vid-out').innerHTML='';document.getElementById('vid-csv').hidden=true};
+})();
+</script>
+</div>
+
+<h2>All the IDs at a glance</h2>
+<p>The table groups each identifier by how much logic it carries. <b>Checksum</b> means you can recalculate a check digit. <b>Structure</b> means the parts of the number mean something. <b>Reference</b> means it is an allotted number with no public decoding scheme.</p>
+
+<div style="overflow-x:auto"><table class="id-table" style="width:100%;border-collapse:collapse;font-size:15px">
+<thead><tr style="background:#0B2545;color:#fff"><th style="padding:8px;text-align:left">Identifier</th><th style="padding:8px;text-align:left">Length and pattern</th><th style="padding:8px;text-align:left">Issued or governed by</th><th style="padding:8px;text-align:left">What you can do with it</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Aadhaar</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">12 digits, starts 2–9</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">UIDAI</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Checksum (Verhoeff)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Passport number</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">1 letter + 7 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Ministry of External Affairs</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Structure (check digit only in the MRZ)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Passport MRZ</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">2 lines × 44 characters</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">ICAO Doc 9303 standard</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Checksum (7-3-1)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Voter ID / EPIC</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">3 letters + 7 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Election Commission of India</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Structure (checksum not published)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Driving licence</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">15 characters</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">State transport department (Sarathi)</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Structure</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>UDID</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">18 characters</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">DEPwD, Ministry of Social Justice</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Structure (checksum not published)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>IFSC</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">11 characters</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Reserve Bank of India</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Structure</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Debit / credit card</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">usually 16 digits (8–19)</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Card network and issuing bank</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Checksum (Luhn)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>PIN code</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">6 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">India Post</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Structure</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Mobile number</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">10 digits, starts 6–9</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">DoT numbering plan</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Structure</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Landline + STD code</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">0 + 10 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">DoT numbering plan</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Structure</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Vehicle registration</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">e.g. AP 07 AB 1234 / 25 BH 1234 AA</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">State RTO, MoRTH rules</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Structure</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Train number</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">5 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Indian Railways</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Structure</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Train PNR</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">10 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Indian Railways PRS</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Structure (partly)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Flight number</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">2-character airline code + 1–4 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Airline (IATA designator)</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Structure</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>UAN</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">12 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">EPFO</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Reference</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>PRAN</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">12 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">PFRDA / NPS CRA</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Reference</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>ABHA number</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">14 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">National Health Authority</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Reference</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>APAAR / ABC ID</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">12 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Ministry of Education</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Reference</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>LPG ID</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">17 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Oil marketing companies</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Reference</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Bank account, ration card, electricity and LPG consumer numbers</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">vary</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Bank / state / utility</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Reference</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Birth, death and marriage registration, OCI, visa, PCC references</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">vary</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Issuing authority</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Reference</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>RC record, station code, train name, airline PNR</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">vary</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Transport authority / railways / airline</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Reference</td></tr>
+</tbody></table></div>
+
+<h2>1. Aadhaar: 12 random digits and a Verhoeff check digit</h2>
+{{IMG:aadhaar-number-verhoeff-decoded|Aadhaar number decoded: first digit 2 to 9, ten random digits, and a final Verhoeff check digit|Aadhaar number structure}}
+
+<p>UIDAI describes Aadhaar as a random number. There is no date of birth, state, PIN or gender hidden in it, so any website claiming to "read" your details from the digits is wrong. What the number does carry is a self-check:</p>
+
+<ul>
+<li><b>First digit:</b> always 2 to 9. An Aadhaar never starts with 0 or 1.</li>
+<li><b>Digits 2 to 11:</b> generated at random when the number is allotted.</li>
+<li><b>Digit 12:</b> a check digit calculated with the <b>Verhoeff algorithm</b>.</li>
+</ul>
+
+<h3>Why Verhoeff and not a simple sum?</h3>
+<p>Verhoeff works with three small tables (a multiplication table from the dihedral group D5, a permutation table and an inverse table). Unlike a plain modulo-10 sum, it catches every single wrong digit and every swap of two neighbouring digits, which are the two most common typing errors. When you mistype one digit of your Aadhaar on a form, this is what makes the portal reject it instantly.</p>
+
+<p><b>Practical tip:</b> share a masked Aadhaar (only the last four digits visible) wherever the full number is not legally required. A masked Aadhaar can be downloaded from the UIDAI portal.</p>
+
+<h2>2. Passport number and the passport MRZ</h2>
+<p>An Indian passport number is one letter followed by seven digits, for example <code>A1234567</code>. The printed number itself has no check digit, and the letter is a series letter, not a code for your city or passport office.</p>
+
+<p>The real logic sits in the two lines of characters at the bottom of the photo page, the <b>machine-readable zone (MRZ)</b>. Every passport in the world follows the same ICAO Doc 9303 layout for this zone: two lines of 44 characters.</p>
+
+{{IMG:passport-mrz-check-digits|Passport MRZ line 2 decoded: passport number, check digit, nationality IND, birth date, sex, expiry date and check digits|Passport MRZ line 2 decoded}}
+
+<div style="overflow-x:auto"><table class="id-table" style="width:100%;border-collapse:collapse;font-size:15px">
+<thead><tr style="background:#0B2545;color:#fff"><th style="padding:8px;text-align:left">Positions (line 2)</th><th style="padding:8px;text-align:left">Field</th><th style="padding:8px;text-align:left">Example</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">1–9</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Passport number, padded with &lt;</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">A1234567&lt;</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">10</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Check digit for the passport number</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">6</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">11–13</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Nationality</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">IND</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">14–19</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Date of birth (YYMMDD)</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">900815</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">20</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Check digit for birth date</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">7</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">21</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Sex (M, F or &lt;)</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">M</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">22–27</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Expiry date (YYMMDD)</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">340814</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">28</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Check digit for expiry</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">6</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">29–42</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Optional data</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">&lt;&lt;&lt;&lt;…</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">43</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Check digit for optional data</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">0</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">44</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Composite check digit over the whole line</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">0</td></tr>
+</tbody></table></div>
+
+<h3>Worked example: the 7-3-1 check digit</h3>
+<p>Each character gets a value: digits keep their value, A = 10 up to Z = 35, and the filler &lt; = 0. Multiply the values by the repeating weights 7, 3, 1, add them up, and the check digit is the remainder after dividing by 10.</p>
+
+<div style="overflow-x:auto"><table class="id-table" style="width:100%;border-collapse:collapse;font-size:15px">
+<thead><tr style="background:#0B2545;color:#fff"><th style="padding:8px;text-align:left">Character</th><th style="padding:8px;text-align:left">A</th><th style="padding:8px;text-align:left">1</th><th style="padding:8px;text-align:left">2</th><th style="padding:8px;text-align:left">3</th><th style="padding:8px;text-align:left">4</th><th style="padding:8px;text-align:left">5</th><th style="padding:8px;text-align:left">6</th><th style="padding:8px;text-align:left">7</th><th style="padding:8px;text-align:left">&lt;</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Value</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">10</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">1</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">2</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">3</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">4</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">5</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">6</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">7</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">0</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Weight</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">7</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">3</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">1</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">7</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">3</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">1</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">7</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">3</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">1</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Product</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">70</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">3</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">2</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">21</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">12</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">5</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">42</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">21</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">0</td></tr>
+</tbody></table></div>
+
+<p>Total = 176. The remainder of 176 ÷ 10 is <b>6</b>, which is exactly the check digit printed after the passport number. Airport e-gates and airline scanners run this check on every line, which is how a smudged MRZ gets rejected in seconds. The validator above recalculates all five check digits for any MRZ line you paste.</p>
+
+<h2>3. Voter ID (EPIC): constituency code, serial and a check digit</h2>
+{{IMG:voter-id-epic-number-format|Voter ID EPIC number decoded: three-letter FUSN code, six-digit running serial and a check digit|Voter ID EPIC number structure}}
+
+<p>The Election Commission's Manual on Electoral Rolls defines the standard EPIC number as ten characters:</p>
+
+<ul>
+<li><b>First 3 letters:</b> the Functional Unique Serial Number (FUSN) code, unique to an Assembly Constituency.</li>
+<li><b>Next 6 digits:</b> a running serial number.</li>
+<li><b>Last digit:</b> a checksum. The Commission has not published how it is calculated, so it cannot be recomputed outside its systems.</li>
+</ul>
+
+<p>Some older cards carry different series because, from 2005, states allotted series in a decentralised way, which led to duplicate numbers in different states. In 2025 the Election Commission announced that it had resolved this and issued new numbers to the electors affected. So if your card shows an unusual pattern, check it on the ECI electoral search portal rather than assuming it is wrong.</p>
+
+<h2>4. Driving licence: state, RTO, year and serial</h2>
+{{IMG:driving-licence-number-format|Driving licence number decoded: state code, RTO code, four-digit year of issue and seven-digit serial|Driving licence number structure}}
+
+<p>The Sarathi system used by transport departments reads a licence number as <code>SS-RRYYYYNNNNNNN</code>: two letters for the state, two digits for the RTO, four digits for the year the licence was first issued, and a seven-digit serial. That is 15 characters, or 16 with the hyphen. Licences issued under older state formats are converted to this pattern when you enter them online; Sarathi's own instructions ask you to turn a two-digit year such as 99 into 1999. There is no check digit.</p>
+
+<h2>5. UDID: the most information-rich personal ID</h2>
+{{IMG:udid-disability-id-format|UDID number decoded: state, district, medical authority, disability type, year of birth, running number and check digit|UDID structure}}
+
+<p>The Unique Disability ID is unusual because its 18 characters are fully structured. As published for the UDID project, they are: a 2-letter state code, a 2-digit district code, a 1-digit code for the medical authority (CMO), a 2-digit disability type code, the person's 4-digit year of birth, a 6-digit running number and a final check digit kept for security. The colour of the card itself also signals the assessed disability percentage. Because the number reveals a birth year and a disability type, treat a UDID as sensitive and share it only where a benefit requires it.</p>
+
+<h2>6. IFSC: bank, a reserved zero, branch</h2>
+{{IMG:ifsc-code-format-decoded|IFSC decoded: four-letter bank code, reserved zero and six-character branch code|IFSC structure}}
+
+<p>The Reserve Bank of India defines IFSC as 11 characters: the first four identify the bank, the fifth is kept as 0 for future use, and the last six identify the branch. Branch codes are usually numeric but can contain letters. There is no check digit, so a single wrong character can still point to a real branch of another bank or city. After bank mergers, old IFSCs are often remapped, so confirm the code against the RBI list or your bank before setting up a payee.</p>
+
+<h2>7. Debit and credit card numbers: issuer prefix and the Luhn digit</h2>
+{{IMG:debit-credit-card-number-luhn|Card number decoded: network prefix, rest of issuer identification number, account number and Luhn check digit|Card number structure}}
+
+<p>Card numbers follow ISO/IEC 7812. The first six or eight digits are the issuer identification number (IIN, often called the BIN), which tells you the network and the issuing bank. The middle digits are the account, and the last digit is the <b>Luhn check digit</b>. Common prefixes: Visa starts with 4, Mastercard with 51–55 or 2221–2720, and RuPay ranges include 60, 6521–6522, 81, 82 and 508.</p>
+
+<p>Luhn works from the right: double every second digit, subtract 9 from any result above 9, add everything up, and the total must end in 0. It is why a payment page can tell you a card number is invalid before contacting the bank. A Luhn pass says nothing about whether the card exists, so never share a full card number, CVV or OTP with anyone.</p>
+
+<h2>8. PIN code: zone, sub-zone, sorting district, post office</h2>
+{{IMG:pin-code-format-decoded|PIN code 110001 decoded: zone, sub-zone, sorting district and delivery post office|PIN code structure}}
+
+<p>India Post introduced the six-digit PIN on 15 August 1972. The first digit is one of eight regional zones (9 is the Army Postal Service); the second narrows it to a sub-zone; the first three together give the sorting district; the fourth is the delivery route (0 for the core area); and the last two identify the delivery post office.</p>
+
+<div style="overflow-x:auto"><table class="id-table" style="width:100%;border-collapse:collapse;font-size:15px">
+<thead><tr style="background:#0B2545;color:#fff"><th style="padding:8px;text-align:left">First digit</th><th style="padding:8px;text-align:left">Zone</th><th style="padding:8px;text-align:left">States and UTs</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">1</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">North</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">2</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">North</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Uttar Pradesh, Uttarakhand</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">3</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">West</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Gujarat, Rajasthan, Dadra and Nagar Haveli and Daman and Diu</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">4</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">West</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Maharashtra, Goa, Madhya Pradesh, Chhattisgarh</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">5</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">South</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Andhra Pradesh, Telangana, Karnataka</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">6</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">South</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Tamil Nadu, Kerala, Puducherry, Lakshadweep</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">7</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">East</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">West Bengal, Odisha, North-Eastern states, Sikkim, Andaman and Nicobar</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">8</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">East</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Bihar, Jharkhand</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">9</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Army Postal Service</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Field post offices</td></tr>
+</tbody></table></div>
+
+<p>A few three-digit prefixes are shared across a state border (for example 396 covers parts of Gujarat and Dadra and Nagar Haveli and Daman and Diu), so always read the full PIN against the India Post search.</p>
+
+<h2>9. Mobile numbers: 10 digits, but the prefix no longer tells the operator</h2>
+{{IMG:indian-mobile-number-format|Indian mobile number decoded: first digit 6 to 9, operator prefix and subscriber number|Mobile number structure}}
+
+<p>Under the National Numbering Plan 2003, an Indian mobile number is 10 digits, written as XXXXX-NNNNN, and starts with 6, 7, 8 or 9. The first block was originally allotted to an operator for a particular telecom circle. Since full mobile number portability, people keep their number when they change operator or state, so the prefix only tells you who first received that block. My earlier posts on the <a href="https://veeranjaneyulugogasani.blogspot.com/2016/04/indian-mobile-number-series.html">first five digits of mobile numbers</a> and <a href="https://veeranjaneyulugogasani.blogspot.com/2015/01/why-do-we-have-10-digit-mobile-numbers.html">why they have 10 digits</a> cover the history.</p>
+
+<h2>10. Landline and STD codes: always 10 digits together</h2>
+{{IMG:landline-std-code-format|Landline number decoded: trunk prefix 0, STD code 40 for Hyderabad and subscriber number|Landline number structure}}
+
+<p>A landline number is an STD (area) code of two to four digits plus a subscriber number of six to eight digits, and the two together always make 10 digits. Large cities get short codes and long subscriber numbers: 11 Delhi, 22 Mumbai, 33 Kolkata, 44 Chennai, 80 Bengaluru, 40 Hyderabad. The 0 in front is the trunk prefix you dial from outside the area. Numbers starting with 140 are allotted to telemarketers. In February 2025 TRAI recommended moving fixed lines to a closed 10-digit scheme at the licence-area level, so this layout may change.</p>
+
+<h2>11. Vehicle registration numbers, including the BH series</h2>
+{{IMG:vehicle-registration-number-format|Vehicle registration decoded: state code, RTO code, series letters and four-digit number|Vehicle registration number structure}}
+
+<p>A standard registration mark has four parts: the two-letter state or UT code, the RTO number, a series of one to three letters and a number from 0001 to 9999. The letters I and O are not used in the series because they look like 1 and 0. This state-code scheme came into force on 1 July 1989 under the Motor Vehicles Act, 1988.</p>
+
+<p>Codes change when states change: Telangana moved from TS to TG in 2024, Odisha from OR to OD, Uttarakhand from UA to UK, and Dadra and Nagar Haveli's DN gave way to DD after its merger with Daman and Diu. Older plates with the previous code stay valid.</p>
+
+<p>The <b>Bharat (BH) series</b>, notified by MoRTH on 26 August 2021, uses <code>YY BH #### XX</code>: the year of first registration, BH, a four-digit number and two letters. A BH-series vehicle does not need re-registration when its owner moves to another state. Neither format has a check digit; confirm details on the Parivahan portal.</p>
+
+<h2>12. Train numbers: five digits with real meaning</h2>
+{{IMG:train-number-format-decoded|Train number 12138 decoded: long-distance category, superfast class, Central Railway zone and serial|Train number structure}}
+
+<p>Indian Railways moved from four-digit to five-digit train numbers on 20 December 2010. The first digit gives the category:</p>
+
+<div style="overflow-x:auto"><table class="id-table" style="width:100%;border-collapse:collapse;font-size:15px">
+<thead><tr style="background:#0B2545;color:#fff"><th style="padding:8px;text-align:left">First digit</th><th style="padding:8px;text-align:left">Type of train</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">0</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Special trains (holiday, festival or extra-load specials)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">1</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Long-distance trains</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">2</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Long-distance trains, used when the 1-series fills up</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">3</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Kolkata suburban</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">4</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Other suburban (Chennai, Delhi, Secunderabad)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">5</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Passenger trains with conventional coaches</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">6</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">MEMU</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">7</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">DMU / DEMU and railcars</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">8</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Suvidha trains</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">9</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Mumbai suburban</td></tr>
+</tbody></table></div>
+
+<p>For 0, 1 and 2 trains, the second digit is the zone (for example 1 = CR, WCR or NCR; 4 = NR, NCR or NWR; 6 = SR or SWR). A second digit of 2 marks a superfast, Shatabdi or similar train, and then the third digit usually gives the zone. Take 12138, the Punjab Mail: 1 = long distance, 2 = superfast class, 1 = Central Railway, 38 = serial. Trains in a pair usually differ by one, with odd and even numbers for the two directions. These are numbering conventions, not a guaranteed route code, so confirm a train on NTES.</p>
+
+<h2>13. Train PNR: only the first three digits mean something</h2>
+{{IMG:train-pnr-number-format|Train PNR decoded: PRS cluster digit, PRS location and running number|Train PNR structure}}
+
+<p>A PNR is 10 digits. The first three are widely reported to identify the Passenger Reservation System (PRS) location: the first digit for the region of the train's starting zone, and the next two for the PRS location within it. The remaining seven digits are a running number that carries no passenger information.</p>
+
+<div style="overflow-x:auto"><table class="id-table" style="width:100%;border-collapse:collapse;font-size:15px">
+<thead><tr style="background:#0B2545;color:#fff"><th style="padding:8px;text-align:left">First digit</th><th style="padding:8px;text-align:left">Commonly cited PRS region</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">1</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Secunderabad PRS (SCR)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">2, 3</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">New Delhi PRS (NR, NCR, NWR, NER)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">4, 5</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Chennai PRS (SR, SWR, SCR)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">6, 7</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Kolkata PRS (ER, ECR, NFR, ECoR, SER, SECR)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">8, 9</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Mumbai PRS (CR, WR, WCR)</td></tr>
+</tbody></table></div>
+
+<p>Indian Railways has not published this mapping formally, and published lists do not fully agree, so treat it as a strong hint rather than a rule. More practically: anyone with your PNR can see your journey and booking status on public enquiry pages, so avoid posting ticket photos online.</p>
+
+<h2>14. Flight numbers: airline code plus up to four digits</h2>
+{{IMG:flight-number-format-decoded|Flight number decoded: two-character IATA airline code, one to four digit flight number and optional suffix|Flight number structure}}
+
+<p>A flight designator is the airline's two-character IATA code, a flight number of one to four digits and an optional one-letter operational suffix. Indian examples: AI (Air India), 6E (IndiGo), IX (Air India Express), SG (SpiceJet), QP (Akasa Air) and 9I (Alliance Air). The number itself is chosen by the airline and has no check digit. The six-character airline booking reference (airline PNR) is a different code and has no public structure.</p>
+
+<h2>Reference numbers you cannot decode, and why</h2>
+<p>I checked each of these against official and public sources. None has a published internal structure or checksum, so the only meaningful check is length plus a lookup on the issuer's portal.</p>
+
+<div style="overflow-x:auto"><table class="id-table" style="width:100%;border-collapse:collapse;font-size:15px">
+<thead><tr style="background:#0B2545;color:#fff"><th style="padding:8px;text-align:left">Number</th><th style="padding:8px;text-align:left">Length</th><th style="padding:8px;text-align:left">What it is</th><th style="padding:8px;text-align:left">Where to confirm</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>UAN</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">12 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">EPFO member number that stays with you across jobs</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">EPFO member portal</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>PRAN</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">12 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">NPS account number for life</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">NPS CRA (Protean or KFintech)</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>ABHA number</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">14 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Randomly generated health ID under ABDM</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">abha.abdm.gov.in</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>APAAR / ABC ID</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">12 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Lifelong student and academic credit ID</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">apaar.education.gov.in, abc.gov.in</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>LPG ID</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">17 digits</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Common ID across Indane, HP Gas and Bharat Gas</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Your LPG company portal</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Bank account number</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">varies by bank</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Internal to each bank</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Your bank, or penny-drop verification</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Ration card number</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">varies by state</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">State-specific household reference</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">State food department portal</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Electricity / LPG consumer number</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">varies by utility</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Service account at your distributor</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Your DISCOM or distributor</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Birth, death and marriage registration numbers</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">varies by authority</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Registration reference of the local registrar</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Issuing municipality or registrar</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>OCI, visa and police clearance (PCC) references</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">varies</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Application or certificate reference</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">OCI services, visa or Passport Seva portal</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>RC record</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">follows the vehicle number</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Vehicle registration record</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Parivahan / VAHAN</td></tr>
+<tr><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top"><b>Station code, train name, airline PNR</b></td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">short codes or names</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Labels and booking locators, not calculated numbers</td><td style="padding:8px;border:1px solid #E2E8F3;vertical-align:top">Railways or airline websites</td></tr>
+</tbody></table></div>
+
+<p>Account-number formats by bank are covered in my older post on <a href="https://veeranjaneyulugogasani.blogspot.com/2016/06/account-number-structure-in-indian.html">account number structure in Indian banks</a>.</p>
+
+<h2>Privacy: what to share and what to protect</h2>
+<ul>
+<li><b>Aadhaar:</b> use the masked version wherever possible. The number is random, but it is the key to many services.</li>
+<li><b>Card numbers:</b> the Luhn digit only catches typos. Never share the full number, expiry, CVV or OTP.</li>
+<li><b>UDID:</b> reveals your birth year and a disability type code, so share it only for a benefit that needs it.</li>
+<li><b>PNR and boarding passes:</b> they expose journey details, and an MRZ or boarding-pass barcode contains personal data, so do not post them on social media.</li>
+<li><b>Validators:</b> a format or checksum pass is level 1 or 2 of verification. Level 3, the official portal, is the only proof a number is genuine and active.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+<details class="faq-item"><summary>Does my Aadhaar number contain my date of birth or location?</summary><p>No. UIDAI allots Aadhaar as a random 12-digit number. The first digit is 2 to 9 and the last digit is a Verhoeff check digit; nothing else in the number encodes personal details.</p></details>
+<details class="faq-item"><summary>Can I check whether an Aadhaar number is valid without the internet?</summary><p>You can check its format and its Verhoeff check digit offline, which catches most typing errors. To confirm that the number exists and is active, use the Verify Aadhaar service on the UIDAI portal.</p></details>
+<details class="faq-item"><summary>What are the two lines at the bottom of my passport?</summary><p>They are the machine-readable zone (MRZ) defined by ICAO Doc 9303. Line 2 holds the passport number, nationality, birth date, sex and expiry date, each protected by a 7-3-1 check digit, plus a composite check digit for the whole line.</p></details>
+<details class="faq-item"><summary>Is there a check digit in my voter ID number?</summary><p>Yes. The last of the seven digits in a standard EPIC is a checksum, but the Election Commission has not published the formula, so it cannot be recalculated outside its systems.</p></details>
+<details class="faq-item"><summary>What does the year in my driving licence number mean?</summary><p>In the Sarathi format SS-RRYYYYNNNNNNN, the four digits after the RTO code are the year in which the licence was first issued.</p></details>
+<details class="faq-item"><summary>Does the first digit of a PIN code identify the state?</summary><p>It identifies the postal zone, which covers several states. The first two or three digits narrow it to a sub-zone and sorting district, and the full six digits identify the delivery post office.</p></details>
+<details class="faq-item"><summary>Can I find the mobile operator from the number?</summary><p>Not reliably. The prefix shows which operator first received that number block, but with mobile number portability the number may now be with any operator.</p></details>
+<details class="faq-item"><summary>Why can't UAN, PRAN or ABHA numbers be decoded?</summary><p>They are reference numbers allotted by EPFO, the NPS record-keeping agency and the National Health Authority. No internal structure or checksum has been published for them, so they can only be verified on the issuing portal.</p></details>
+<details class="faq-item"><summary>Is it safe to use the validator on this page?</summary><p>Yes. The checks run entirely in your browser and nothing is uploaded or stored. Even so, prefer masked or test numbers, and never enter a full card number on a site you do not trust.</p></details>
+</div>
+
+<h2>Conclusion: an independent perspective</h2>
+<p>Once you know what sits inside each number, forms stop feeling arbitrary. A portal rejecting your Aadhaar is the Verhoeff digit at work; an airline scanner reading your passport is the 7-3-1 check; your licence quietly records the year you first learnt to drive. Equally useful is knowing the limits: most personal IDs carry no hidden personal data, and none of these checks replaces confirmation on the official portal. In my day-to-day finance work, the same three questions apply to every number: is it well formed, does its check digit agree, and does the issuer confirm it?</p>
+
+<h2>Related reading on this blog</h2>
+<ul>
+<li><a href="https://veeranjaneyulugogasani.blogspot.com/2026/12/decoding-indian-business-ids.html">Decoding India's Business IDs: GSTIN, PAN, TAN, CIN, DIN, LLPIN, Udyam, IEC, LEI, EPFO and ESIC Explained</a></li>
+<li><a href="https://veeranjaneyulugogasani.blogspot.com/2026/12/decoding-us-business-ids.html">Decoding US Business IDs: EIN, SSN, ITIN, UEI, CAGE, NAICS and More</a></li>
+<li><a href="https://veeranjaneyulugogasani.blogspot.com/2016/06/account-number-structure-in-indian.html">Account Number Structure in Indian Banks</a></li>
+<li><a href="https://veeranjaneyulugogasani.blogspot.com/2016/04/indian-mobile-number-series.html">Indian Mobile Number Series: First Five Digits</a></li>
+</ul>
+
+<p><i>This article explains public formats for general awareness. It is not legal advice, and all examples are fictional or published test numbers.</i></p>
+
+{{LDJSON}}
+<style>
+.faq-list{margin:16px 0}
+.faq-item{border:1px solid #D5DDEA;border-radius:12px;margin:10px 0;background:#fff;overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;padding:14px 52px 14px 16px;font-weight:700;color:#0B2545;position:relative;line-height:1.4}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:#0B2545;color:#F2C14E;font-size:20px;line-height:26px;text-align:center;font-weight:700}
+.faq-item[open] summary::after{content:"\2212"}
+.faq-item[open] summary{border-bottom:1px solid #E2E8F3}
+.faq-item p{margin:0;padding:12px 16px 16px}
+</style>
+<style>#toc ol{columns:2;column-gap:32px}#toc li{break-inside:avoid}@media (max-width:640px){#toc ol{columns:1}}</style>
