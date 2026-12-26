@@ -31,7 +31,8 @@
       "title": "OpenSource SkyDrive (fork)",
       "url": "https://github.com/Veera-Gogasani/opensource-skydrive",
       "text": "Early-stage open-source desktop AI agent, built in Rust with safety rules and local approval for sensitive actions — original project by [vitorjuizz](https://github.com/vitorjuizz/opensource-skydrive)",
-      "try": "Overview with images"
+      "try": "Prototype demo",
+      "try_url": "https://veera-gogasani.github.io/opensource-skydrive/"
     }
   ]
 }
