@@ -1,0 +1,88 @@
+<div class="vg">
+<p class="vg-upd"><b>Updated December 2026.</b> First published in 2014 with an Excel macro download. The old short link stopped working, so I rebuilt the tool and the guide. Free download below.</p>
+{{IMG}}
+<p>Sending the same email to 100 people one by one wastes hours. Putting everyone in "To" exposes their addresses and looks like spam. The better way is to send <b>one separate email to each person</b> from a simple Excel list. That is what this free tool does.</p>
+<div class="vg-key"><b>Key takeaways</b>
+<ul>
+<li>One row in Excel = one personal email, with optional CC, BCC and attachment.</li>
+<li>Works through Microsoft Outlook on Windows, so it uses your own Gmail, Outlook.com, Yahoo, Zoho or company mailbox.</li>
+<li>Sent rows stay white, failed rows turn red, and a summary shows how many succeeded.</li>
+</ul></div>
+<!--more-->
+
+<div class="vg-dl">
+<div class="vg-dl-txt"><b>Bulk Email Sender for Excel</b><span>Free · ZIP, 9 KB · Excel sheet + macro + README · Updated Dec 2026</span></div>
+<a class="vg-dl-btn" href="https://github.com/Veera-Gogasani/veera-gogasani/raw/blog-assets-india-ids/downloads/Bulk-Email-Sender.zip" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg> Download free</a>
+</div>
+
+<h2>What the tool does</h2>
+<ul>
+<li>Sends a separate email to every person in your list, so nobody sees other addresses.</li>
+<li>Adds CC and BCC for any row, and one attachment per row (for example each client's own invoice).</li>
+<li>Has a safe <b>test mode</b> (DISPLAY) that opens each email in Outlook for you to check before sending.</li>
+<li>Colours successful rows white and failed rows red, and writes the reason in the Status column.</li>
+<li>Never sends a row marked "Sent" twice, so you can re-run after fixing errors.</li>
+<li>Shows the total of successful and failed emails at the end.</li>
+</ul>
+
+<h2>What is inside the download</h2>
+<div class="vg-scroll"><table class="vg-t"><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Bulk-Email-Sender.xlsx</td><td>Sheets: How to use, Emails (your list), Settings (mode and pause)</td></tr>
+<tr><td>BulkEmailSender.bas</td><td>The macro as plain text. Open it in Notepad to read every line before using it.</td></tr>
+<tr><td>README.txt</td><td>Quick-start steps</td></tr>
+</tbody></table></div>
+
+<h2>How to set it up (5 minutes)</h2>
+<ol>
+<li>Download and unzip the file.</li>
+<li>Open <b>Bulk-Email-Sender.xlsx</b> and save it as <b>Excel Macro-Enabled Workbook (*.xlsm)</b>.</li>
+<li>Press <b>Alt + F11</b>, choose <b>File → Import File</b>, select <b>BulkEmailSender.bas</b>, then close the editor.</li>
+<li>Fill the <b>Emails</b> sheet: To, CC, BCC, Subject, Body and Attachment path. Only "To" is required.</li>
+<li>In <b>Settings</b>, keep Mode = <b>DISPLAY</b> and press <b>Alt + F8 → SendBulkEmails → Run</b>. Check the emails that open.</li>
+<li>When everything looks right, change Mode to <b>SEND</b> and run it again.</li>
+</ol>
+<p>Requirements: Windows, Microsoft Excel and the Microsoft Outlook desktop app with your email account added. It does not work in Excel for the web or on Mac Outlook.</p>
+
+<h2>Sending limits you should know</h2>
+<p>Every email provider limits how many emails one account can send per day. For example, Google Workspace allows about 2,000 messages per user per day (1,500 when using Gmail's own mail merge), and free Gmail accounts have lower limits. If you hit the limit, the account is blocked from sending for up to 24 hours. Use the pause setting and split large lists across days.</p>
+
+<h2>Good practice for bulk emails</h2>
+<ul>
+<li>Send only to people who know you or agreed to hear from you.</li>
+<li>Personalise the subject and first line; generic messages land in spam.</li>
+<li>Add a line such as "Reply STOP if you do not want these emails" and respect it.</li>
+<li>Test with 2–3 rows in DISPLAY mode before every big send.</li>
+<li>For newsletters to thousands of people, use a proper email marketing service with unsubscribe links.</li>
+</ul>
+
+<h2>Other ways to send bulk emails</h2>
+<div class="vg-scroll"><table class="vg-t"><thead><tr><th>Option</th><th>Best for</th></tr></thead><tbody>
+<tr><td>This Excel + Outlook tool</td><td>Invoices, reminders, greetings to a known list; one attachment per person</td></tr>
+<tr><td>Word Mail Merge with Outlook</td><td>Letters with personal fields, no attachments</td></tr>
+<tr><td>Gmail mail merge (Google Workspace)</td><td>Personalised emails straight from Gmail</td></tr>
+<tr><td>Email marketing services</td><td>Newsletters and campaigns with tracking and unsubscribe</td></tr>
+</tbody></table></div>
+
+<h2>Frequently asked questions</h2>
+<div class="vg-faq">
+<details><summary>Can I use Gmail with this tool?</summary><p>Yes. Add your Gmail account to the Outlook desktop app; the tool sends through whichever account Outlook uses by default.</p></details>
+<details><summary>Is the macro safe?</summary><p>The macro is provided as a plain text .bas file so you can read every line. It only reads your Emails sheet and creates emails in Outlook; it does not connect to any website.</p></details>
+<details><summary>Why did a row turn red?</summary><p>The Status column shows the reason, for example a wrong email address or an attachment path that does not exist. Fix it and run again; sent rows are skipped.</p></details>
+<details><summary>Can it send 5 lakh emails at once?</summary><p>No tool should. Your email provider's daily limit applies, and large sends from a personal mailbox can get the account blocked. Use an email marketing service for very large lists.</p></details>
+</div>
+</div>
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use Gmail with this tool?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add your Gmail account to the Outlook desktop app; the tool sends through whichever account Outlook uses by default."}},{"@type":"Question","name":"Is the macro safe?","acceptedAnswer":{"@type":"Answer","text":"The macro is provided as a plain text .bas file so you can read every line. It only reads your Emails sheet and creates emails in Outlook; it does not connect to any website."}},{"@type":"Question","name":"Why did a row turn red?","acceptedAnswer":{"@type":"Answer","text":"The Status column shows the reason, for example a wrong email address or an attachment path that does not exist. Fix it and run again; sent rows are skipped."}},{"@type":"Question","name":"Can it send 5 lakh emails at once?","acceptedAnswer":{"@type":"Answer","text":"No tool should. Your email provider's daily limit applies, and large sends from a personal mailbox can get the account blocked. Use an email marketing service for very large lists."}}]},{"@context":"https://schema.org","@type":"Article","headline":"How to Send Bulk Emails in One Click from Excel: Free Download (2026)","datePublished":"2014-12-05","dateModified":"2026-12-26","author":{"@type":"Person","name":"Veeranjaneyulu Gogasani"},"mainEntityOfPage":"https://veeranjaneyulugogasani.blogspot.com/2014/12/blog-post_20.html"}]</script>
+<style>
+.vg{line-height:1.75}.vg-upd{background:#f1f5fb;border-left:4px solid #2D7DD2;padding:10px 14px;border-radius:6px;font-size:.95em}
+.vg-key{background:#fff8e6;border:1px solid #f0d48a;border-radius:10px;padding:14px 18px;margin:18px 0}.vg-key ul{margin:8px 0 0 18px}
+.vg-t{width:100%!important;border-collapse:collapse;margin:12px 0;font-size:.93em}.vg-t th{background:#12284c;color:#fff;padding:8px;text-align:left}.vg-t td{border-bottom:1px solid #e3e8ef;padding:7px 8px;vertical-align:top}.vg-t tr:nth-child(even) td{background:#f7f9fc}
+.vg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.vg-note{background:#fff1f0;border:1px solid #f5b5ae;border-left:5px solid #E4572E;border-radius:10px;padding:12px 16px;margin:18px 0}
+.vg-faq details{border:1px solid #dfe5ee;border-radius:8px;margin:8px 0;background:#fff}.vg-faq summary{cursor:pointer;padding:10px 14px;font-weight:600}.vg-faq details p{padding:0 14px 10px;margin:0}
+.vg img{max-width:100%;height:auto;border-radius:10px}
+#toc ol{columns:2;column-gap:32px}#toc li{break-inside:avoid}@media (max-width:640px){#toc ol{columns:1}}
+.vg-dl{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#0B1F3A,#16386B);border-radius:16px;padding:18px 22px;margin:22px 0;color:#fff;box-shadow:0 8px 24px rgba(11,31,58,.25)}
+.vg-dl-txt b{display:block;font-size:1.1em}.vg-dl-txt span{display:block;font-size:.85em;color:#C7D2E3;margin-top:4px}
+.vg-dl-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#F5A300,#FFB733);color:#12284c!important;text-decoration:none!important;font-weight:700;padding:12px 22px;border-radius:999px;box-shadow:0 4px 12px rgba(245,163,0,.4);transition:transform .15s,box-shadow .15s}
+.vg-dl-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(245,163,0,.5)}
+</style>
