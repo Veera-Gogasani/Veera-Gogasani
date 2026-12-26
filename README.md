@@ -94,6 +94,18 @@ QuickBooks Advanced Certified ProAdvisor · Zoho Books Partner · Zoho Payroll �
 | **[🧾 GST Data Fetcher – Portal Connector](https://chromewebstore.google.com/detail/gst-data-fetcher-%E2%80%93-portal/edmgjokgjljniagbigdmbgfeicgmjiaa)** | Chrome extension that fetches GSTR-2B and GSTR-1 for many months in one go from your own logged-in GST portal session — monthly Excel workbooks in one ZIP, or JSON straight into your reconciliation app. Never reads passwords, CAPTCHA or OTP | [Chrome Web Store](https://chromewebstore.google.com/detail/gst-data-fetcher-%E2%80%93-portal/edmgjokgjljniagbigdmbgfeicgmjiaa) |
 <!-- PROJECTS:END -->
 
+<details>
+<summary><b>See how OpenSource SkyDrive works (images)</b></summary>
+
+<p align="center"><a href="https://github.com/Veera-Gogasani/opensource-skydrive"><img src="https://raw.githubusercontent.com/Veera-Gogasani/opensource-skydrive/main/docs/images/how-it-works.png" width="100%" alt="How OpenSource SkyDrive works: choose a window, read its items, check the safety policy, then guide or block"></a></p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Veera-Gogasani/opensource-skydrive/main/docs/images/guide.png" width="49%" alt="Prototype screen guiding the user to the File menu">
+  <img src="https://raw.githubusercontent.com/Veera-Gogasani/opensource-skydrive/main/docs/images/approval.png" width="49%" alt="Prototype approval card asking before a message is sent">
+</p>
+<p align="center"><i>Screens from the project's visual prototype, translated into English. Original project by vitorjuizz.</i></p>
+
+</details>
+
 ### 🎓 Education
 
 - **MBA (Finance)** — JNTU Kakinada, 2010–2012
