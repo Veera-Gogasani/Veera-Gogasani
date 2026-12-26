@@ -25,6 +25,13 @@
       "url": "https://chromewebstore.google.com/detail/gst-data-fetcher-%E2%80%93-portal/edmgjokgjljniagbigdmbgfeicgmjiaa",
       "text": "Chrome extension that fetches GSTR-2B and GSTR-1 for many months in one go from your own logged-in GST portal session — monthly Excel workbooks in one ZIP, or JSON straight into your reconciliation app. Never reads passwords, CAPTCHA or OTP",
       "try": "Chrome Web Store"
+    },
+    {
+      "emoji": "🖥️",
+      "title": "OpenSource SkyDrive (fork)",
+      "url": "https://github.com/Veera-Gogasani/opensource-skydrive",
+      "text": "Early-stage open-source desktop AI agent, built in Rust with safety rules and local approval for sensitive actions — original project by [vitorjuizz](https://github.com/vitorjuizz/opensource-skydrive)",
+      "try": "Overview with images"
     }
   ]
 }
