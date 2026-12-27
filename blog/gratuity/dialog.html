@@ -21,7 +21,7 @@
 .grx .db .grhero:after{content:'';position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(rgba(0,217,255,.25),transparent 70%)}
 .grx .db .grhl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .grx .db .grbig{font-size:34px;font-weight:800;margin:4px 0 8px;color:var(--gold);font-variant-numeric:tabular-nums}
-.grx .db .grchips{display:flex;flex-wrap:wrap;gap:6px}
+.grx .db .grchips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
 .grx .db .grchip{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
 .grx .db .grchip.ok{background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.5)}
 .grx .db .grchip.no{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.55)}
@@ -48,10 +48,10 @@
 .grx .db .grtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 .grx .db .grtiles>div{border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
 .grx .db .grtiles span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.8}
-.grx .db .grtiles b{display:block;font-size:17px;margin:3px 0;font-variant-numeric:tabular-nums}
+.grx .db .grtiles b{display:block;font-size:19px;margin:3px 0;font-variant-numeric:tabular-nums}
 .grx .db .grtiles small{font-size:11px;opacity:.75}
-.grx .db .grtiles .gt2{border-color:rgba(34,197,94,.55)}.grx .db .grtiles .gt2 b{color:#4ade80}
-.grx .db .grtiles .gt3{border-color:rgba(244,185,66,.6)}.grx .db .grtiles .gt3 b{color:var(--gold)}
+.grx .db .grtiles .gt1 b{color:var(--gold);font-size:22px}.grx .db .grtiles .gt3 b{color:#fb923c}.grx .db .grtiles .gt2{border-color:rgba(34,197,94,.55)}.grx .db .grtiles .gt2 b{color:#4ade80}
+.grx .db .grtiles .gt3{border-color:rgba(251,146,60,.6)}
 .grx .db .grstat{margin-top:10px;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px}
 .grx .db .grstat.ok{background:rgba(34,197,94,.16)}.grx .db .grstat.tx{background:rgba(244,185,66,.16);color:#FFE2A6}
 .grx .db .gok{color:#15803d;font-weight:700}.grx .db .gno{color:#b91c1c}.grx .db .gtx{color:#b45309;font-weight:600}

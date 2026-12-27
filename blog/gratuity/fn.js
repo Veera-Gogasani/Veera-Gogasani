@@ -40,8 +40,7 @@
     if (o.gov && r.eligible) m += (m ? ' ' : '') + 'Government gratuity follows its own service rules; use this as an estimate.';
     g('grMsg').innerHTML = m ? '<div class="xw">' + m + '</div>' : '';
     var tot = r.recv || 1, fp = r.recv ? r.exempt / tot * 100 : 0, tp = r.recv ? r.taxable / tot * 100 : 0;
-    g('grOut').innerHTML = '<div class="grhl">' + (o.hasRecv ? 'Gratuity received' : 'Total gratuity (calculated entitlement)') + '</div><div class="grbig">' + inr(r.recv) + '</div>' +
-      '<div class="grchips"><span class="grchip ' + (r.eligible ? 'ok">&#10003; Eligible' : 'no">&#10007; Not eligible yet') + '</span><span class="grchip">Service counted: ' + r.counted + ' yr' + (r.counted === 1 ? '' : 's') + '</span><span class="grchip">' + (o.cov ? '15/26 rule' : '15/30 rule') + '</span><span class="grchip">' + grL(r.recv) + '</span></div>' +
+    g('grOut').innerHTML = '<div class="grchips"><span class="grchip ' + (r.eligible ? 'ok">&#10003; Eligible' : 'no">&#10007; Not eligible yet') + '</span><span class="grchip">Service counted: ' + r.counted + ' yr' + (r.counted === 1 ? '' : 's') + '</span><span class="grchip">' + (o.cov ? '15/26 rule' : '15/30 rule') + '</span><span class="grchip">' + grL(r.recv) + '</span></div>' +
       '<div class="grbar" aria-hidden="true"><i class="f" style="width:' + fp + '%"></i><i class="t" style="width:' + tp + '%"></i></div>' +
       '<div class="grtiles"><div class="gt1"><span>Total gratuity payable</span><b>' + inr(r.recv) + '</b><small>' + (o.hasRecv ? 'Amount you received' : 'Calculated entitlement') + '</small></div>' +
       '<div class="gt2"><span>Tax-exempt gratuity</span><b>' + inr(r.exempt) + '</b><small>' + (o.gov ? 'Fully exempt (government)' : !r.eligible ? 'Not eligible yet' : 'Max ' + inr(r.left) + ' exemption') + '</small></div>' +
