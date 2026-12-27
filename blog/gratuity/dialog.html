@@ -1,0 +1,69 @@
+<dialog aria-labelledby='grT' class='xc grx' id='gratuity'><div class='dh'><h2 id='grT'>Gratuity Calculator &#8211; India</h2><form method='dialog'><button aria-label='Close'><svg class='i'><use href='#i-close'/></svg></button></form></div>
+<div class='db'>
+<style>
+.grx{width:min(760px,96vw)}
+.grx .grtop{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between}
+.grx .grseg{display:inline-flex;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.grx .grseg .pill{border:0;background:transparent;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px;line-height:1;font-family:inherit;color:var(--muted);cursor:pointer}
+.grx .grseg .pill.on{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(7,26,53,.25)}
+.grx .grlab{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.grx .grgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.grx .grcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.grx .grcard.w{grid-column:1/-1}
+.grx .grin{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.grx .grin span{padding:0 10px;color:var(--muted);font-weight:600}
+.grx .grin input,.grx .grin select{border:0;outline:0;padding:10px 10px 10px 0;font-weight:600;font-size:16px;font-family:inherit;width:100%;background:transparent;color:var(--text)}
+.grx .grin:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.15)}
+.grx .grsv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grx input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--blue)}
+.grx .grtick{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.grx .grhero{margin-top:16px;border-radius:18px;padding:18px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;position:relative;overflow:hidden}
+.grx .grhero:after{content:'';position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(rgba(0,217,255,.25),transparent 70%)}
+.grx .grhl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.grx .grbig{font-size:34px;font-weight:800;margin:4px 0 8px;color:var(--gold);font-variant-numeric:tabular-nums}
+.grx .grchips{display:flex;flex-wrap:wrap;gap:6px}
+.grx .grchip{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.grx .grchip.ok{background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.5)}
+.grx .grchip.no{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.55)}
+.grx .grbar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12);margin:14px 0 8px}
+.grx .grbar i{display:block;height:100%;transition:width .35s}
+.grx .grbar .f{background:#22c55e}.grx .grbar .t{background:var(--gold)}
+.grx .grsplit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;opacity:.95}
+.grx .grsplit b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.grx .grsplit em{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;font-style:normal}
+.grx .grh3{margin:18px 0 8px;font-size:14px;font-weight:700;color:var(--text)}
+.grx .grtw{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:260px}
+.grx tr.on td{background:#EAF2FF;font-weight:700}
+.grx .gract{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.grx .gract button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;font-family:inherit;color:var(--text);cursor:pointer}
+.grx .gract button.p{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.grx .gract button:hover{border-color:var(--blue)}
+.grx .grtag{font-size:11px;color:var(--muted);margin-top:6px}
+@media(max-width:560px){.grx .grgrid{grid-template-columns:1fr}.grx .grbig{font-size:28px}.grx .grsplit{grid-template-columns:1fr 1fr}}
+</style>
+<div class='grtop'><div><span class='grlab'>Employer covered by the gratuity law?</span><div class='grseg' data-xg='grC'><button class='pill on' data-v='cov' type='button'>Covered (15/26)</button><button class='pill' data-v='ncov' type='button'>Not covered (15/30)</button></div></div>
+<button class='pill' data-xreset='gratuity' type='button'>Reset</button></div>
+<div class='grgrid'>
+<div class='grcard'><label class='grlab' for='grE'>Employment type</label><div class='grin'><span>&#128188;</span><select id='grE'><option selected='selected' value='perm'>Permanent</option><option value='fte'>Fixed-term</option></select></div></div>
+<div class='grcard'><label class='grlab' for='grG'>Employer</label><div class='grin'><span>&#127970;</span><select id='grG'><option selected='selected' value='pvt'>Private / other</option><option value='gov'>Government</option></select></div></div>
+<div class='grcard w'><label class='grlab' for='grW' id='grWl'>Last drawn Basic + DA per month</label><div class='grin'><span>&#8377;</span><input id='grW' inputmode='numeric' min='0' type='number' value='50000'/></div>
+<input aria-label='Basic plus DA slider' id='grWr' max='300000' min='10000' step='1000' type='range' value='50000'/><div class='grtick'><span>&#8377;10K</span><span>&#8377;1L</span><span>&#8377;2L</span><span>&#8377;3L</span></div></div>
+<div class='grcard w'><span class='grlab'>Length of service</span><div class='grsv'><div><div class='grin'><input aria-label='Years' id='grY' inputmode='numeric' max='50' min='0' type='number' value='10'/><span>years</span></div></div>
+<div><div class='grin'><select aria-label='Months' id='grM'><option value='0'>0</option><option value='1'>1</option><option value='2'>2</option><option value='3'>3</option><option value='4'>4</option><option value='5'>5</option><option value='6'>6</option><option selected='selected' value='7'>7</option><option value='8'>8</option><option value='9'>9</option><option value='10'>10</option><option value='11'>11</option></select><span>months</span></div></div></div>
+<input aria-label='Years slider' id='grYr' max='45' min='0' step='1' type='range' value='10'/><div class='grtick'><span>0</span><span>15</span><span>30</span><span>45 yrs</span></div><div class='grtag' id='grRule'></div></div>
+</div>
+<details class='xd' id='grMore'><summary>More options (optional) &#8211; amount received, 50% wage rule, exemption used earlier</summary>
+<div class='xgr'><div><label for='grA'>Gratuity received (&#8377;)</label><input id='grA' inputmode='numeric' min='0' placeholder='If more or less' type='number'/></div>
+<div><label for='grT2'>Total pay / month (&#8377;)</label><input id='grT2' inputmode='numeric' min='0' placeholder='For 50% rule' type='number'/></div>
+<div><label for='grP'>Exemption used (&#8377;)</label><input id='grP' inputmode='numeric' min='0' type='number' value='0'/></div></div></details>
+<div id='grMsg'></div>
+<div aria-live='polite' class='grhero' id='grOut'></div>
+<div class='xbk' id='grBk'></div>
+<div class='grh3'>Gratuity across service milestones</div>
+<div class='grtw'><table><thead><tr><th>Service</th><th>Gratuity</th><th>Tax-free</th><th>Taxable</th></tr></thead><tbody id='grTbl'></tbody></table></div>
+<div class='gract'><button class='p' id='grCopy' type='button'>Copy summary</button><button id='grCsv' type='button'>Download Excel (CSV)</button><button id='grPrint' type='button'>Print / Save PDF</button></div>
+<details class='xd'><summary>Rules used in this calculator</summary>
+<p class='note'>Covered employers (10 or more employees, Code on Social Security, 2020, from 21 November 2025): Gratuity = last drawn Basic + DA &#215; 15/26 &#215; years of service; more than 6 months counts as a full year. Wages cannot be less than 50% of total pay. Minimum service: 5 years (permanent) or 1 year (fixed-term), waived on death or disablement. Statutory maximum: &#8377;20 lakh, but an employer may pay more under its policy.</p>
+<p class='note'>Not covered: Gratuity = average Basic + DA of the last 10 months &#215; 15/30 &#215; completed years (part years ignored). Tax-free up to the least of half a month&#8217;s average salary for each completed year, the amount received and &#8377;20 lakh.</p>
+<p class='note'>Tax (Income-tax Act, 2025, both regimes): for covered employees, tax-free up to the least of the formula amount, the amount received and &#8377;20 lakh (lifetime limit); anything above is taxed as salary. Government employees: fully tax-free; their gratuity follows their own service rules (central government maximum &#8377;25 lakh). This is an estimate; check your employer&#8217;s policy.</p></details>
+</div></dialog>
