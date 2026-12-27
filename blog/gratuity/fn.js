@@ -25,7 +25,7 @@
   function gratuity() {
     var bad = [];
     ['grW', 'grY', 'grA', 'grT2', 'grP'].forEach(function (id) { var e = g(id), v = (e.value || '').trim(), n = +v; var b = (id === 'grW' && (v === '' || n <= 0)) || (v !== '' && (!isFinite(n) || n < 0)) || (id === 'grY' && n > 50); e.setAttribute('aria-invalid', b ? 'true' : 'false'); if (b) bad.push(id); });
-    if (bad.length) { g('grOut').innerHTML = '<div class="grhl">Check the highlighted field</div><div class="grbig">&#8212;</div>'; g('grBk').innerHTML = ''; g('grTbl').innerHTML = ''; g('grMsg').innerHTML = ''; return; }
+    g('grTbl').innerHTML = o.miles.map(function (x) { var c = x[1]; return '<tr' + (x[0] === cur ? ' class="on"' : '') + '><td>' + x[0] + ' yr' + (x[0] === 1 ? '' : 's') + '</td><td>' + (c.eligible ? '<span class="gok">Eligible</span>' : '<span class="gno">Not eligible</span>') + '</td><td>' + inr(c.payable) + '</td><td>' + inr(c.exempt) + '</td><td>' + (!c.eligible ? '&#8212;' : c.taxable ? '<span class="gtx">Taxable: ' + inr(c.taxable) + '</span>' : '<span class="gok">Fully tax-free</span>') + '</td></tr>'; }).join('');
     var wr = g('grWr'), yr = g('grYr');
     if (D.activeElement !== wr) wr.value = Math.max(10000, Math.min(300000, num('grW')));
     if (D.activeElement !== yr) yr.value = Math.min(45, Math.floor(num('grY')));
@@ -43,7 +43,10 @@
     g('grOut').innerHTML = '<div class="grhl">' + (o.hasRecv ? 'Gratuity received' : 'Total gratuity (calculated entitlement)') + '</div><div class="grbig">' + inr(r.recv) + '</div>' +
       '<div class="grchips"><span class="grchip ' + (r.eligible ? 'ok">&#10003; Eligible' : 'no">&#10007; Not eligible yet') + '</span><span class="grchip">Service counted: ' + r.counted + ' yr' + (r.counted === 1 ? '' : 's') + '</span><span class="grchip">' + (o.cov ? '15/26 rule' : '15/30 rule') + '</span><span class="grchip">' + grL(r.recv) + '</span></div>' +
       '<div class="grbar" aria-hidden="true"><i class="f" style="width:' + fp + '%"></i><i class="t" style="width:' + tp + '%"></i></div>' +
-      '<div class="grsplit"><div><em style="background:#22c55e"></em>Tax-free<b>' + inr(r.exempt) + '</b></div><div><em style="background:var(--gold)"></em>Taxable (as salary)<b>' + inr(r.taxable) + '</b></div><div>Monthly wages used<b>' + inr(o.wages) + '</b></div></div>';
+      '<div class="grtiles"><div class="gt1"><span>Total gratuity payable</span><b>' + inr(r.recv) + '</b><small>' + (o.hasRecv ? 'Amount you received' : 'Calculated entitlement') + '</small></div>' +
+      '<div class="gt2"><span>Tax-exempt gratuity</span><b>' + inr(r.exempt) + '</b><small>' + (o.gov ? 'Fully exempt (government)' : !r.eligible ? 'Not eligible yet' : 'Max ' + inr(r.left) + ' exemption') + '</small></div>' +
+      '<div class="gt3"><span>Taxable gratuity</span><b>' + inr(r.taxable) + '</b><small>' + (r.taxable ? 'Excess over limit, taxed as salary' : 'Nothing taxable') + '</small></div></div>' +
+      '<div class="grstat ' + (r.taxable ? 'tx' : 'ok') + '">' + (r.taxable ? 'Tax exemption status: partly taxable &#8211; ' + inr(r.taxable) + ' is added to your salary income' : r.eligible ? 'Tax exemption status: fully tax-free' : 'Tax exemption status: no gratuity due yet') + '</div>';
     var rr = [
       [(o.cov ? 'Basic + DA per month' : 'Average Basic + DA (10 months)') + (o.wageNote ? ' *' : ''), inr(o.wages)],
       ['Years counted', r.counted + ' (' + o.yrs + 'y ' + o.mos + 'm)'],
@@ -73,11 +76,42 @@
     dl.addEventListener('input', function (e) { if (e.target.id === 'grWr') g('grW').value = e.target.value; if (e.target.id === 'grYr') g('grY').value = e.target.value; }, true);
     g('grCopy').addEventListener('click', function () { var b = this, t = grText(': '); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'Copied \u2713'; setTimeout(function () { b.textContent = 'Copy summary'; }, 1600); }, function () { window.prompt('Copy the summary:', t); }); });
     g('grCsv').addEventListener('click', function () { var u = URL.createObjectURL(new Blob(['\ufeff' + grText(',')], { type: 'text/csv' })), a = D.createElement('a'); a.href = u; a.download = 'gratuity-estimate.csv'; D.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); });
+    function grDoc() {
+      var o = grState(), r = o.r, rs = function (n) { return 'Rs ' + Math.round(n).toLocaleString('en-IN'); };
+      return { o: o, r: r, rs: rs, rows: [
+        ['Employer covered by gratuity law', o.cov ? 'Covered (15/26)' : 'Not covered (15/30)'], ['Employment type', o.fte ? 'Fixed-term' : 'Permanent'], ['Employer type', o.gov ? 'Government' : 'Private / other'],
+        [o.cov ? 'Last drawn Basic + DA per month' : 'Average Basic + DA (10 months)', rs(o.wages)], ['Service', o.yrs + ' years ' + o.mos + ' months'], ['Years counted', String(r.counted)], ['Eligible', r.eligible ? 'Yes' : 'No'],
+        ['Total gratuity payable', rs(r.recv)], ['Tax-exempt gratuity', rs(r.exempt)], ['Taxable gratuity', rs(r.taxable)],
+        ['Tax exemption status', r.taxable ? 'Partly taxable' : r.eligible ? 'Fully tax-free' : 'No gratuity due yet']],
+        miles: o.miles.map(function (x) { var c = x[1]; return [x[0] + (x[0] === 1 ? ' yr' : ' yrs'), c.eligible ? 'Eligible' : 'Not eligible', rs(c.payable), rs(c.exempt), !c.eligible ? '-' : c.taxable ? 'Taxable: ' + rs(c.taxable) : 'Fully tax-free']; }) };
+    }
     g('grPrint').addEventListener('click', function () {
-      var w = window.open('', '_blank'); if (!w) return;
-      var css = 'body{font:14px Arial,sans-serif;color:#14233D;margin:32px}h1{font-size:20px;color:#071A35}table{border-collapse:collapse;width:100%;margin:14px 0}td,th{border:1px solid #E2E8F3;padding:7px 10px;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#071A35;color:#fff}.big{font-size:28px;font-weight:700;color:#071A35}small{color:#5B6B86}';
-      w.document.write('<html><head><title>Gratuity estimate</title><style>' + css + '</style></head><body><h1>Gratuity Calculator \u2013 India</h1><div class="big">' + g('grOut').querySelector('.grbig').textContent + '</div><table>' + [].map.call(g('grBk').children, function (d) { return '<tr><td>' + d.children[0].innerHTML + '</td><td>' + (d.children[1] ? d.children[1].innerHTML : '') + '</td></tr>'; }).join('') + '</table><h3>Service milestones</h3><table><tr><th>Service</th><th>Status</th><th>Gratuity</th><th>Tax-free</th><th>Taxable</th></tr>' + g('grTbl').innerHTML + '</table><small>Estimate only. veeranjaneyulugogasani.blogspot.com</small></body></html>');
-      w.document.close(); w.focus(); setTimeout(function () { w.print(); }, 300);
+      var d = grDoc(), td = function (a, h) { return '<tr>' + a.map(function (c) { return h ? '<th>' + c + '</th>' : '<td>' + c + '</td>'; }).join('') + '</tr>'; };
+      var css = 'body{font:13px Arial,sans-serif;color:#14233D;margin:28px}h1{font-size:20px;color:#071A35;margin:0 0 4px}.k{display:flex;gap:10px;margin:14px 0}.k div{flex:1;border:1px solid #E2E8F3;border-radius:8px;padding:10px}.k b{display:block;font-size:18px;color:#071A35}.k small{color:#5B6B86}table{border-collapse:collapse;width:100%;margin:10px 0 16px}td,th{border:1px solid #E2E8F3;padding:6px 9px;text-align:left}th{background:#071A35;color:#fff}small.f{color:#5B6B86}';
+      var html = '<html><head><title>Gratuity estimate</title><style>' + css + '</style></head><body><h1>Gratuity Calculator &#8211; India</h1><small class="f">Prepared on ' + new Date().toLocaleDateString('en-IN') + '</small>' +
+        '<div class="k"><div>Total gratuity payable<b>' + d.rs(d.r.recv) + '</b><small>Calculated entitlement</small></div><div>Tax-exempt gratuity<b>' + d.rs(d.r.exempt) + '</b><small>Max Rs 20,00,000 lifetime</small></div><div>Taxable gratuity<b>' + d.rs(d.r.taxable) + '</b><small>Excess over limit</small></div></div>' +
+        '<table>' + d.rows.map(function (x) { return td(x); }).join('') + '</table><h3>Gratuity across service milestones</h3><table>' + td(['Service', 'Status', 'Gratuity', 'Tax-exempt', 'Tax exemption status'], 1) + d.miles.map(function (x) { return td(x); }).join('') + '</table><small class="f">Estimate only. Check your employer&#8217;s policy. veeranjaneyulugogasani.blogspot.com</small></body></html>';
+      var f = D.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; D.body.appendChild(f);
+      f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+      setTimeout(function () { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove(); }, 2000); }, 300);
+    });
+    function grLoad(src) { return new Promise(function (ok, no) { var x = D.createElement('script'); x.src = src; x.onload = ok; x.onerror = no; D.head.appendChild(x); }); }
+    g('grPdf').addEventListener('click', function () {
+      var b = this; b.textContent = 'Preparing PDF\u2026';
+      var go = function () {
+        var d = grDoc(), J = window.jspdf.jsPDF, p = new J({ unit: 'pt', format: 'a4' });
+        p.setFillColor(7, 26, 53); p.rect(0, 0, 595, 70, 'F'); p.setTextColor(255); p.setFontSize(18); p.text('Gratuity Calculator - India', 40, 42);
+        p.setFontSize(9); p.text('Prepared on ' + new Date().toLocaleDateString('en-IN'), 40, 58);
+        var k = [['Total gratuity payable', d.rs(d.r.recv), 'Calculated entitlement'], ['Tax-exempt gratuity', d.rs(d.r.exempt), 'Max Rs 20,00,000 lifetime'], ['Taxable gratuity', d.rs(d.r.taxable), 'Excess over limit']];
+        k.forEach(function (t, i) { var x = 40 + i * 175; p.setDrawColor(226, 232, 243); p.setFillColor(i === 2 ? 255 : 243, i === 2 ? 247 : 246, i === 2 ? 235 : 252); p.roundedRect(x, 88, 165, 64, 6, 6, 'FD'); p.setTextColor(91, 107, 134); p.setFontSize(9); p.text(t[0], x + 10, 105); p.setTextColor(7, 26, 53); p.setFontSize(14); p.text(t[1], x + 10, 125); p.setTextColor(91, 107, 134); p.setFontSize(8); p.text(t[2], x + 10, 141); });
+        p.autoTable({ startY: 168, body: d.rows, theme: 'grid', styles: { fontSize: 9 }, columnStyles: { 0: { fontStyle: 'bold', cellWidth: 230 } } });
+        p.setTextColor(7, 26, 53); p.setFontSize(12); p.text('Gratuity across service milestones', 40, p.lastAutoTable.finalY + 26);
+        p.autoTable({ startY: p.lastAutoTable.finalY + 34, head: [['Service', 'Status', 'Gratuity', 'Tax-exempt', 'Tax exemption status']], body: d.miles, theme: 'grid', styles: { fontSize: 9 }, headStyles: { fillColor: [7, 26, 53] } });
+        p.setFontSize(8); p.setTextColor(91, 107, 134); p.text('Estimate only. Check your employer\'s policy. veeranjaneyulugogasani.blogspot.com', 40, p.lastAutoTable.finalY + 20);
+        p.save('gratuity-estimate.pdf'); b.textContent = 'Download PDF';
+      };
+      if (window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable) return go();
+      grLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').then(function () { return grLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'); }).then(go, function () { b.textContent = 'Download PDF'; alert('Could not load the PDF tool. Please use Print and choose Save as PDF.'); });
     });
   })();
 

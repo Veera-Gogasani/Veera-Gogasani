@@ -45,7 +45,17 @@
 .grx .db .grf b{color:var(--gold)}
 .grx .db .grrules ul{margin:0;padding-left:18px}
 .grx .db .grrules li{margin:0 0 6px}
-@media(max-width:560px){.grx .db .grgrid{grid-template-columns:1fr}.grx .db .grbig{font-size:28px}.grx .db .grsplit{grid-template-columns:1fr 1fr}}
+.grx .db .grtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.grx .db .grtiles>div{border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.grx .db .grtiles span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.8}
+.grx .db .grtiles b{display:block;font-size:17px;margin:3px 0;font-variant-numeric:tabular-nums}
+.grx .db .grtiles small{font-size:11px;opacity:.75}
+.grx .db .grtiles .gt2{border-color:rgba(34,197,94,.55)}.grx .db .grtiles .gt2 b{color:#4ade80}
+.grx .db .grtiles .gt3{border-color:rgba(244,185,66,.6)}.grx .db .grtiles .gt3 b{color:var(--gold)}
+.grx .db .grstat{margin-top:10px;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px}
+.grx .db .grstat.ok{background:rgba(34,197,94,.16)}.grx .db .grstat.tx{background:rgba(244,185,66,.16);color:#FFE2A6}
+.grx .db .gok{color:#15803d;font-weight:700}.grx .db .gno{color:#b91c1c}.grx .db .gtx{color:#b45309;font-weight:600}
+@media(max-width:560px){.grx .db .grtiles{grid-template-columns:1fr}.grx .db .grgrid{grid-template-columns:1fr}.grx .db .grbig{font-size:28px}.grx .db .grsplit{grid-template-columns:1fr 1fr}}
 </style>
 <div class='grtop'><div><span class='grlab'>Employer covered by the gratuity law?</span><div class='grseg' data-xg='grC'><button class='pill on' data-v='cov' type='button'>Covered (15/26)</button><button class='pill' data-v='ncov' type='button'>Not covered (15/30)</button></div></div>
 <button class='pill' data-xreset='gratuity' type='button'>Reset</button></div>
@@ -66,8 +76,8 @@
 <div aria-live='polite' class='grhero' id='grOut'></div>
 <div class='xbk' id='grBk'></div>
 <div class='grh3'>Gratuity across service milestones</div>
-<div class='grtw'><table><thead><tr><th>Service</th><th>Status</th><th>Gratuity</th><th>Tax-free</th><th>Taxable</th></tr></thead><tbody id='grTbl'></tbody></table></div>
-<div class='gract'><button class='p' id='grCopy' type='button'>Copy summary</button><button id='grCsv' type='button'>Download Excel (CSV)</button><button id='grPrint' type='button'>Print / Save PDF</button></div>
+<div class='grtw'><table><thead><tr><th>Service</th><th>Status</th><th>Gratuity</th><th>Tax-exempt</th><th>Tax exemption status</th></tr></thead><tbody id='grTbl'></tbody></table></div>
+<div class='gract'><button class='p' id='grCopy' type='button'>Copy summary</button><button id='grCsv' type='button'>Download Excel (CSV)</button><button id='grPdf' type='button'>Download PDF</button><button id='grPrint' type='button'>Print</button></div>
 <details class='xd'><summary>Rules used in this calculator</summary>
 <div class='grrules'>
 <p>Gratuity is a lump-sum benefit an employer pays to thank an employee for long and continuous service. It is paid on retirement, resignation, termination, death or disablement.</p>
