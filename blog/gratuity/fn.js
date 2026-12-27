@@ -25,7 +25,7 @@
   function gratuity() {
     var bad = [];
     ['grW', 'grY', 'grA', 'grT2', 'grP'].forEach(function (id) { var e = g(id), v = (e.value || '').trim(), n = +v; var b = (id === 'grW' && (v === '' || n <= 0)) || (v !== '' && (!isFinite(n) || n < 0)) || (id === 'grY' && n > 50); e.setAttribute('aria-invalid', b ? 'true' : 'false'); if (b) bad.push(id); });
-    g('grTbl').innerHTML = o.miles.map(function (x) { var c = x[1]; return '<tr' + (x[0] === cur ? ' class="on"' : '') + '><td>' + x[0] + ' yr' + (x[0] === 1 ? '' : 's') + '</td><td>' + (c.eligible ? '<span class="gok">Eligible</span>' : '<span class="gno">Not eligible</span>') + '</td><td>' + inr(c.payable) + '</td><td>' + inr(c.exempt) + '</td><td>' + (!c.eligible ? '&#8212;' : c.taxable ? '<span class="gtx">Taxable: ' + inr(c.taxable) + '</span>' : '<span class="gok">Fully tax-free</span>') + '</td></tr>'; }).join('');
+    if (bad.length) { g('grOut').innerHTML = '<div class="grhl">Check the highlighted field</div><div class="grbig">&#8212;</div>'; g('grBk').innerHTML = ''; g('grTbl').innerHTML = ''; g('grMsg').innerHTML = ''; return; }
     var wr = g('grWr'), yr = g('grYr');
     if (D.activeElement !== wr) wr.value = Math.max(10000, Math.min(300000, num('grW')));
     if (D.activeElement !== yr) yr.value = Math.min(45, Math.floor(num('grY')));
@@ -58,7 +58,7 @@
     rr.push([o.gov ? 'Tax: fully exempt for government employees' : 'Taxable = amount &#8722; least of the tax-free limits', inr(r.taxable), 1]);
     g('grBk').innerHTML = rows(rr) + (o.wageNote ? '<div><span>* ' + o.wageNote + '</span><b></b></div>' : '');
     var cur = o.yrs + (o.cov && o.mos > 6 ? 1 : 0);
-    g('grTbl').innerHTML = o.miles.map(function (x) { var c = x[1]; return '<tr' + (x[0] === cur ? ' class="on"' : '') + '><td>' + x[0] + ' yr' + (x[0] === 1 ? '' : 's') + '</td><td>' + (c.eligible ? '<span style="color:#15803d;font-weight:700">Eligible</span>' : '<span style="color:#b91c1c">Not eligible</span>') + '</td><td>' + inr(c.payable) + '</td><td>' + inr(c.exempt) + '</td><td>' + (c.taxable ? '<span style="color:#b45309">' + inr(c.taxable) + '</span>' : (c.eligible ? 'Fully tax-free' : '&#8212;')) + '</td></tr>'; }).join('');
+    g('grTbl').innerHTML = o.miles.map(function (x) { var c = x[1]; return '<tr' + (x[0] === cur ? ' class="on"' : '') + '><td>' + x[0] + ' yr' + (x[0] === 1 ? '' : 's') + '</td><td>' + (c.eligible ? '<span class="gok">Eligible</span>' : '<span class="gno">Not eligible</span>') + '</td><td>' + inr(c.payable) + '</td><td>' + inr(c.exempt) + '</td><td>' + (!c.eligible ? '&#8212;' : c.taxable ? '<span class="gtx">Taxable: ' + inr(c.taxable) + '</span>' : '<span class="gok">Fully tax-free</span>') + '</td></tr>'; }).join('');
   }
   function grText(sep) {
     var o = grState(), r = o.r, L = [];
