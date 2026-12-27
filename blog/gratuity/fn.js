@@ -55,7 +55,7 @@
     rr.push([o.gov ? 'Tax: fully exempt for government employees' : 'Taxable = amount &#8722; least of the tax-free limits', inr(r.taxable), 1]);
     g('grBk').innerHTML = rows(rr) + (o.wageNote ? '<div><span>* ' + o.wageNote + '</span><b></b></div>' : '');
     var cur = o.yrs + (o.cov && o.mos > 6 ? 1 : 0);
-    g('grTbl').innerHTML = o.miles.map(function (x) { var c = x[1]; return '<tr' + (x[0] === cur ? ' class="on"' : '') + '><td>' + x[0] + ' yr' + (x[0] === 1 ? '' : 's') +  + '</td><td>' + (c.eligible ? '<span style="color:#15803d;font-weight:700">Eligible</span>' : '<span style="color:#b91c1c">Not eligible</span>') + '</td><td>' + inr(c.payable) + '</td><td>' + inr(c.exempt) + '</td><td>' + (c.taxable ? '<span style="color:#b45309">' + inr(c.taxable) + '</span>' : (c.eligible ? 'Fully tax-free' : '&#8212;')) + '</td></tr>'; }).join('');
+    g('grTbl').innerHTML = o.miles.map(function (x) { var c = x[1]; return '<tr' + (x[0] === cur ? ' class="on"' : '') + '><td>' + x[0] + ' yr' + (x[0] === 1 ? '' : 's') + '</td><td>' + (c.eligible ? '<span style="color:#15803d;font-weight:700">Eligible</span>' : '<span style="color:#b91c1c">Not eligible</span>') + '</td><td>' + inr(c.payable) + '</td><td>' + inr(c.exempt) + '</td><td>' + (c.taxable ? '<span style="color:#b45309">' + inr(c.taxable) + '</span>' : (c.eligible ? 'Fully tax-free' : '&#8212;')) + '</td></tr>'; }).join('');
   }
   function grText(sep) {
     var o = grState(), r = o.r, L = [];
