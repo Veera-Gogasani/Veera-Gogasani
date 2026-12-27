@@ -39,6 +39,12 @@
 .grx .db .gract button.p{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .grx .db .gract button:hover{border-color:var(--blue)}
 .grx .db .grtag{font-size:11px;color:var(--muted);margin-top:6px}
+.grx .db .grrules{padding:0 0 12px;font-size:13.5px;line-height:1.6;color:var(--text);text-align:justify}
+.grx .db .grrules p{margin:4px 0 10px}
+.grx .db .grf{display:grid;gap:6px;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--navy);color:#fff;font-size:13px}
+.grx .db .grf b{color:var(--gold)}
+.grx .db .grrules ul{margin:0;padding-left:18px}
+.grx .db .grrules li{margin:0 0 6px}
 @media(max-width:560px){.grx .db .grgrid{grid-template-columns:1fr}.grx .db .grbig{font-size:28px}.grx .db .grsplit{grid-template-columns:1fr 1fr}}
 </style>
 <div class='grtop'><div><span class='grlab'>Employer covered by the gratuity law?</span><div class='grseg' data-xg='grC'><button class='pill on' data-v='cov' type='button'>Covered (15/26)</button><button class='pill' data-v='ncov' type='button'>Not covered (15/30)</button></div></div>
@@ -63,7 +69,20 @@
 <div class='grtw'><table><thead><tr><th>Service</th><th>Status</th><th>Gratuity</th><th>Tax-free</th><th>Taxable</th></tr></thead><tbody id='grTbl'></tbody></table></div>
 <div class='gract'><button class='p' id='grCopy' type='button'>Copy summary</button><button id='grCsv' type='button'>Download Excel (CSV)</button><button id='grPrint' type='button'>Print / Save PDF</button></div>
 <details class='xd'><summary>Rules used in this calculator</summary>
-<p class='note'>Covered employers (10 or more employees, Code on Social Security, 2020, from 21 November 2025): Gratuity = last drawn Basic + DA &#215; 15/26 &#215; years of service; more than 6 months counts as a full year. Wages cannot be less than 50% of total pay. Minimum service: 5 years (permanent) or 1 year (fixed-term), waived on death or disablement. The law makes &#8377;20 lakh the maximum an employer must pay; an employer may pay more under its policy. This calculator shows the full formula amount and splits it into tax-free and taxable parts.</p>
-<p class='note'>Not covered: Gratuity = average Basic + DA of the last 10 months &#215; 15/30 &#215; completed years (part years ignored). Tax-free up to the least of half a month&#8217;s average salary for each completed year, the amount received and &#8377;20 lakh.</p>
-<p class='note'>Tax (Income-tax Act, 2025, both regimes): for covered employees, tax-free up to the least of the formula amount, the amount received and &#8377;20 lakh (lifetime limit); anything above is taxed as salary. Government employees: fully tax-free; their gratuity follows their own service rules (central government maximum &#8377;25 lakh). This is an estimate; check your employer&#8217;s policy.</p></details>
+<div class='grrules'>
+<p>Gratuity is a lump-sum benefit an employer pays to thank an employee for long and continuous service. It is paid on retirement, resignation, termination, death or disablement.</p>
+<div class='grf'><div><b>Covered employer</b> = 15 &#215; last drawn Basic + DA &#215; years of service &#247; 26</div><div><b>Not covered</b> = 15 &#215; average Basic + DA of the last 10 months &#215; completed years &#247; 30</div><div><b>Tax-free limit</b> = &#8377;20,00,000 in a lifetime (private employees)</div></div>
+<ul>
+<li><b>Who is covered:</b> employers with 10 or more employees, under the Code on Social Security, 2020 (from 21 November 2025).</li>
+<li><b>Minimum service:</b> 5 years of continuous service for permanent staff and 1 year for fixed-term staff. No minimum applies on death or disablement.</li>
+<li><b>Counting years:</b> if covered, more than 6 months counts as a full year. If not covered, only completed years count.</li>
+<li><b>Why 26 days?</b> The law treats a month as 26 working days (30 days less 4 Sundays). Dividing by 26 instead of 30 gives the employee a higher amount.</li>
+<li><b>Wages:</b> Basic + DA cannot be less than 50% of total pay. Use More options to apply this rule.</li>
+<li><b>Maximum payable:</b> &#8377;20 lakh is the most the law requires an employer to pay. An employer may pay more under its own policy.</li>
+<li><b>Tax (Income-tax Act, 2025, both regimes):</b> Central and State Government employees pay no tax on gratuity. Private employees get the least of these tax-free: the formula amount, the amount received, and &#8377;20 lakh (lifetime). Anything above that is taxed as salary.</li>
+<li><b>Not covered employees:</b> the tax-free part is the least of half a month&#8217;s average pay for each completed year, the amount received, and &#8377;20 lakh.</li>
+<li><b>Government employees:</b> their own service rules apply. The central government maximum is &#8377;25 lakh.</li>
+</ul>
+<p class='grtag'>This is an estimate. Check your employer&#8217;s gratuity policy before relying on it.</p>
+</div></details>
 </div></dialog>
