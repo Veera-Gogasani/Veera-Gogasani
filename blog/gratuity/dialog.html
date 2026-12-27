@@ -6,16 +6,16 @@
 .grx .grseg{display:inline-flex;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .grx .grseg .pill{border:0;background:transparent;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px;line-height:1;font-family:inherit;color:var(--muted);cursor:pointer}
 .grx .grseg .pill.on{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(7,26,53,.25)}
-.grx .grlab{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.grx .grlab{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px!important;text-transform:uppercase;letter-spacing:.04em}
 .grx .grgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.grx .grcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.grx .grcard{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
 .grx .grcard.w{grid-column:1/-1}
 .grx .grin{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
 .grx .grin span{padding:0 10px;color:var(--muted);font-weight:600}
-.grx .grin input,.grx .grin select{border:0;outline:0;padding:10px 10px 10px 0;font-weight:600;font-size:16px;font-family:inherit;width:100%;background:transparent;color:var(--text)}
+.grx .grin input,.grx .grin select{border:0;outline:0;padding:8px 10px 8px 0;height:auto;margin:0;box-shadow:none;font-weight:600;font-size:16px;font-family:inherit;width:100%;background:transparent;color:var(--text)}
 .grx .grin:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.15)}
 .grx .grsv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grx input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--blue)}
+.grx input[type=range]{width:100%;height:auto;padding:0;border:0;background:transparent;box-shadow:none;margin:10px 0 2px;accent-color:var(--blue)}
 .grx .grtick{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
 .grx .grhero{margin-top:16px;border-radius:18px;padding:18px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;position:relative;overflow:hidden}
 .grx .grhero:after{content:'';position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(rgba(0,217,255,.25),transparent 70%)}
