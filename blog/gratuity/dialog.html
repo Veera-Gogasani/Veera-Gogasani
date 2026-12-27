@@ -2,44 +2,44 @@
 <div class='db'>
 <style>
 .grx{width:min(760px,96vw)}
-.grx .grtop{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between}
-.grx .grseg{display:inline-flex;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
-.grx .grseg .pill{border:0;background:transparent;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px;line-height:1;font-family:inherit;color:var(--muted);cursor:pointer}
-.grx .grseg .pill.on{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(7,26,53,.25)}
-.grx .grlab{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px!important;text-transform:uppercase;letter-spacing:.04em}
-.grx .grgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.grx .grcard{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
-.grx .grcard.w{grid-column:1/-1}
-.grx .grin{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
-.grx .grin span{padding:0 10px;color:var(--muted);font-weight:600}
-.grx .grin input,.grx .grin select{border:0;outline:0;padding:8px 10px 8px 0;height:auto;margin:0;box-shadow:none;font-weight:600;font-size:16px;font-family:inherit;width:100%;background:transparent;color:var(--text)}
-.grx .grin:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.15)}
-.grx .grsv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grx input[type=range]{width:100%;height:auto;padding:0;border:0;background:transparent;box-shadow:none;margin:10px 0 2px;accent-color:var(--blue)}
-.grx .grtick{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-.grx .grhero{margin-top:16px;border-radius:18px;padding:18px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;position:relative;overflow:hidden}
-.grx .grhero:after{content:'';position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(rgba(0,217,255,.25),transparent 70%)}
-.grx .grhl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
-.grx .grbig{font-size:34px;font-weight:800;margin:4px 0 8px;color:var(--gold);font-variant-numeric:tabular-nums}
-.grx .grchips{display:flex;flex-wrap:wrap;gap:6px}
-.grx .grchip{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
-.grx .grchip.ok{background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.5)}
-.grx .grchip.no{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.55)}
-.grx .grbar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12);margin:14px 0 8px}
-.grx .grbar i{display:block;height:100%;transition:width .35s}
-.grx .grbar .f{background:#22c55e}.grx .grbar .t{background:var(--gold)}
-.grx .grsplit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;opacity:.95}
-.grx .grsplit b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
-.grx .grsplit em{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;font-style:normal}
-.grx .grh3{margin:18px 0 8px;font-size:14px;font-weight:700;color:var(--text)}
-.grx .grtw{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:260px}
-.grx tr.on td{background:#EAF2FF;font-weight:700}
-.grx .gract{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.grx .gract button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;font-family:inherit;color:var(--text);cursor:pointer}
-.grx .gract button.p{background:var(--gold);border-color:var(--gold);color:var(--navy)}
-.grx .gract button:hover{border-color:var(--blue)}
-.grx .grtag{font-size:11px;color:var(--muted);margin-top:6px}
-@media(max-width:560px){.grx .grgrid{grid-template-columns:1fr}.grx .grbig{font-size:28px}.grx .grsplit{grid-template-columns:1fr 1fr}}
+.grx .db .grtop{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between}
+.grx .db .grseg{display:inline-flex;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.grx .db .grseg .pill{border:0;background:transparent;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px;line-height:1;font-family:inherit;color:var(--muted);cursor:pointer}
+.grx .db .grseg .pill.on{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(7,26,53,.25)}
+.grx .db .grlab{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px!important;text-transform:uppercase;letter-spacing:.04em}
+.grx .db .grgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.grx .db .grcard{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.grx .db .grcard.w{grid-column:1/-1}
+.grx .db .grin{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.grx .db .grin span{padding:0 10px;color:var(--muted);font-weight:600}
+.grx .db .grin input,.grx .db .grin select{border:0;outline:0;padding:8px 10px 8px 0;height:auto;margin:0;box-shadow:none;font-weight:600;font-size:16px;font-family:inherit;width:100%;background:transparent;color:var(--text)}
+.grx .db .grin:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.15)}
+.grx .db .grsv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grx .db input[type=range]{width:100%;height:auto;padding:0;border:0;background:transparent;box-shadow:none;margin:10px 0 2px;accent-color:var(--blue)}
+.grx .db .grtick{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.grx .db .grhero{margin-top:16px;border-radius:18px;padding:18px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;position:relative;overflow:hidden}
+.grx .db .grhero:after{content:'';position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(rgba(0,217,255,.25),transparent 70%)}
+.grx .db .grhl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.grx .db .grbig{font-size:34px;font-weight:800;margin:4px 0 8px;color:var(--gold);font-variant-numeric:tabular-nums}
+.grx .db .grchips{display:flex;flex-wrap:wrap;gap:6px}
+.grx .db .grchip{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.grx .db .grchip.ok{background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.5)}
+.grx .db .grchip.no{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.55)}
+.grx .db .grbar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12);margin:14px 0 8px}
+.grx .db .grbar i{display:block;height:100%;transition:width .35s}
+.grx .db .grbar .f{background:#22c55e}.grx .db .grbar .t{background:var(--gold)}
+.grx .db .grsplit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;opacity:.95}
+.grx .db .grsplit b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.grx .db .grsplit em{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;font-style:normal}
+.grx .db .grh3{margin:18px 0 8px;font-size:14px;font-weight:700;color:var(--text)}
+.grx .db .grtw{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:260px}
+.grx .db tr.on td{background:#EAF2FF;font-weight:700}
+.grx .db .gract{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.grx .db .gract button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;font-family:inherit;color:var(--text);cursor:pointer}
+.grx .db .gract button.p{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.grx .db .gract button:hover{border-color:var(--blue)}
+.grx .db .grtag{font-size:11px;color:var(--muted);margin-top:6px}
+@media(max-width:560px){.grx .db .grgrid{grid-template-columns:1fr}.grx .db .grbig{font-size:28px}.grx .db .grsplit{grid-template-columns:1fr 1fr}}
 </style>
 <div class='grtop'><div><span class='grlab'>Employer covered by the gratuity law?</span><div class='grseg' data-xg='grC'><button class='pill on' data-v='cov' type='button'>Covered (15/26)</button><button class='pill' data-v='ncov' type='button'>Not covered (15/30)</button></div></div>
 <button class='pill' data-xreset='gratuity' type='button'>Reset</button></div>
