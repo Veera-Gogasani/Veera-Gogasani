@@ -45,7 +45,7 @@
 <button class='pill' data-xreset='gratuity' type='button'>Reset</button></div>
 <div class='grgrid'>
 <div class='grcard'><label class='grlab' for='grE'>Employment type</label><div class='grin'><span>&#128188;</span><select id='grE'><option selected='selected' value='perm'>Permanent</option><option value='fte'>Fixed-term</option></select></div></div>
-<div class='grcard'><label class='grlab' for='grG'>Employer</label><div class='grin'><span>&#127970;</span><select id='grG'><option selected='selected' value='pvt'>Private / other</option><option value='gov'>Government</option></select></div></div>
+<div class='grcard'><label class='grlab' for='grG'>Employer type</label><div class='grin'><span>&#127970;</span><select id='grG'><option selected='selected' value='pvt'>Private / other</option><option value='gov'>Government</option></select></div></div>
 <div class='grcard w'><label class='grlab' for='grW' id='grWl'>Last drawn Basic + DA per month</label><div class='grin'><span>&#8377;</span><input id='grW' inputmode='numeric' min='0' type='number' value='50000'/></div>
 <input aria-label='Basic plus DA slider' id='grWr' max='300000' min='10000' step='1000' type='range' value='50000'/><div class='grtick'><span>&#8377;10K</span><span>&#8377;1L</span><span>&#8377;2L</span><span>&#8377;3L</span></div></div>
 <div class='grcard w'><span class='grlab'>Length of service</span><div class='grsv'><div><div class='grin'><input aria-label='Years' id='grY' inputmode='numeric' max='50' min='0' type='number' value='10'/><span>years</span></div></div>
@@ -60,10 +60,10 @@
 <div aria-live='polite' class='grhero' id='grOut'></div>
 <div class='xbk' id='grBk'></div>
 <div class='grh3'>Gratuity across service milestones</div>
-<div class='grtw'><table><thead><tr><th>Service</th><th>Gratuity</th><th>Tax-free</th><th>Taxable</th></tr></thead><tbody id='grTbl'></tbody></table></div>
+<div class='grtw'><table><thead><tr><th>Service</th><th>Status</th><th>Gratuity</th><th>Tax-free</th><th>Taxable</th></tr></thead><tbody id='grTbl'></tbody></table></div>
 <div class='gract'><button class='p' id='grCopy' type='button'>Copy summary</button><button id='grCsv' type='button'>Download Excel (CSV)</button><button id='grPrint' type='button'>Print / Save PDF</button></div>
 <details class='xd'><summary>Rules used in this calculator</summary>
-<p class='note'>Covered employers (10 or more employees, Code on Social Security, 2020, from 21 November 2025): Gratuity = last drawn Basic + DA &#215; 15/26 &#215; years of service; more than 6 months counts as a full year. Wages cannot be less than 50% of total pay. Minimum service: 5 years (permanent) or 1 year (fixed-term), waived on death or disablement. Statutory maximum: &#8377;20 lakh, but an employer may pay more under its policy.</p>
+<p class='note'>Covered employers (10 or more employees, Code on Social Security, 2020, from 21 November 2025): Gratuity = last drawn Basic + DA &#215; 15/26 &#215; years of service; more than 6 months counts as a full year. Wages cannot be less than 50% of total pay. Minimum service: 5 years (permanent) or 1 year (fixed-term), waived on death or disablement. The law makes &#8377;20 lakh the maximum an employer must pay; an employer may pay more under its policy. This calculator shows the full formula amount and splits it into tax-free and taxable parts.</p>
 <p class='note'>Not covered: Gratuity = average Basic + DA of the last 10 months &#215; 15/30 &#215; completed years (part years ignored). Tax-free up to the least of half a month&#8217;s average salary for each completed year, the amount received and &#8377;20 lakh.</p>
 <p class='note'>Tax (Income-tax Act, 2025, both regimes): for covered employees, tax-free up to the least of the formula amount, the amount received and &#8377;20 lakh (lifetime limit); anything above is taxed as salary. Government employees: fully tax-free; their gratuity follows their own service rules (central government maximum &#8377;25 lakh). This is an estimate; check your employer&#8217;s policy.</p></details>
 </div></dialog>

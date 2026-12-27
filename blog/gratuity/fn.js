@@ -5,7 +5,7 @@
     var months = yrs * 12 + mos, eligible = months >= (o.fte ? 12 : 60);
     var counted = o.cov ? yrs + (mos > 6 ? 1 : 0) : yrs;
     var formula = o.cov ? o.wages * 15 / 26 * counted : o.wages * 15 / 30 * counted;
-    var cap = o.gov ? 2500000 : GR_CEIL, payable = eligible ? (o.cov ? Math.min(formula, cap) : formula) : 0;
+    var cap = o.gov ? 2500000 : GR_CEIL, payable = eligible ? (o.gov ? Math.min(formula, cap) : formula) : 0;
     var recv = recvIn === null ? payable : recvIn, left = GR_CEIL - o.prior;
     var limit = o.cov ? formula : o.wages / 2 * yrs;
     var exempt = o.gov ? recv : (eligible ? Math.max(0, Math.min(recv, limit, left)) : 0);
@@ -34,12 +34,13 @@
     g('grRule').textContent = o.cov ? 'More than 6 months counts as a full year.' : 'Only completed years count; extra months are ignored.';
     var m = '';
     if (!r.eligible) m = (o.fte ? 'Fixed-term staff need at least 1 year of service.' : 'Permanent staff need at least 5 years of service.') + ' This does not apply on death or disablement.';
-    else if (o.cov && r.formula > r.cap && !o.hasRecv) m = 'The formula gives ' + inr(r.formula) + ', above the ' + inr(r.cap) + ' statutory maximum. If your employer pays the full amount, enter it under More options &#8594; Gratuity received' + (o.gov ? '.' : '; the excess of ' + inr(r.formula - Math.min(r.formula, r.left)) + ' would be taxable.');
+    else if (o.gov && r.formula > r.cap && !o.hasRecv) m = 'The formula gives ' + inr(r.formula) + '; government gratuity is limited to ' + inr(r.cap) + '.';
+    else if (o.cov && r.formula > GR_CEIL && !o.hasRecv) m = 'The law makes ' + inr(GR_CEIL) + ' the maximum an employer must pay. The full ' + inr(r.formula) + ' is paid only if your employer\u2019s policy allows it. Only ' + inr(Math.min(r.formula, r.left)) + ' is tax-free; the balance of ' + inr(r.taxable) + ' is taxed as salary. If you got a different amount, enter it under More options &#8594; Gratuity received.';
     if (!o.cov && r.eligible) m += (m ? ' ' : '') + 'Not covered by the law: payment depends on your employer\u2019s policy or contract.';
     if (o.gov && r.eligible) m += (m ? ' ' : '') + 'Government gratuity follows its own service rules; use this as an estimate.';
     g('grMsg').innerHTML = m ? '<div class="xw">' + m + '</div>' : '';
     var tot = r.recv || 1, fp = r.recv ? r.exempt / tot * 100 : 0, tp = r.recv ? r.taxable / tot * 100 : 0;
-    g('grOut').innerHTML = '<div class="grhl">' + (o.hasRecv ? 'Gratuity received' : 'Estimated gratuity') + '</div><div class="grbig">' + inr(r.recv) + '</div>' +
+    g('grOut').innerHTML = '<div class="grhl">' + (o.hasRecv ? 'Gratuity received' : 'Total gratuity (calculated entitlement)') + '</div><div class="grbig">' + inr(r.recv) + '</div>' +
       '<div class="grchips"><span class="grchip ' + (r.eligible ? 'ok">&#10003; Eligible' : 'no">&#10007; Not eligible yet') + '</span><span class="grchip">Service counted: ' + r.counted + ' yr' + (r.counted === 1 ? '' : 's') + '</span><span class="grchip">' + (o.cov ? '15/26 rule' : '15/30 rule') + '</span><span class="grchip">' + grL(r.recv) + '</span></div>' +
       '<div class="grbar" aria-hidden="true"><i class="f" style="width:' + fp + '%"></i><i class="t" style="width:' + tp + '%"></i></div>' +
       '<div class="grsplit"><div><em style="background:#22c55e"></em>Tax-free<b>' + inr(r.exempt) + '</b></div><div><em style="background:var(--gold)"></em>Taxable (as salary)<b>' + inr(r.taxable) + '</b></div><div>Monthly wages used<b>' + inr(o.wages) + '</b></div></div>';
@@ -48,13 +49,13 @@
       ['Years counted', r.counted + ' (' + o.yrs + 'y ' + o.mos + 'm)'],
       ['Basic pay &#215; ' + (o.cov ? '15/26' : '15/30') + ' &#215; ' + r.counted, inr(r.formula)]
     ];
-    if (o.cov) rr.push(['Statutory maximum', inr(r.cap)]);
+    rr.push([o.gov ? 'Government maximum' : 'Maximum an employer must pay under the law', inr(o.gov ? r.cap : GR_CEIL)]);
     if (!o.gov) rr.push(['Tax-free limit available (&#8377;20 lakh lifetime' + (o.prior ? ' less ' + inr(o.prior) + ' used' : '') + ')', inr(r.left)]);
     if (!o.cov && !o.gov) rr.push(['Half-month average pay &#215; ' + o.yrs + ' completed years', inr(r.limit)]);
     rr.push([o.gov ? 'Tax: fully exempt for government employees' : 'Taxable = amount &#8722; least of the tax-free limits', inr(r.taxable), 1]);
     g('grBk').innerHTML = rows(rr) + (o.wageNote ? '<div><span>* ' + o.wageNote + '</span><b></b></div>' : '');
     var cur = o.yrs + (o.cov && o.mos > 6 ? 1 : 0);
-    g('grTbl').innerHTML = o.miles.map(function (x) { var c = x[1]; return '<tr' + (x[0] === cur ? ' class="on"' : '') + '><td>' + x[0] + ' yr' + (x[0] === 1 ? '' : 's') + (c.eligible ? '' : ' &#183; not eligible') + '</td><td>' + inr(c.payable) + '</td><td>' + inr(c.exempt) + '</td><td>' + inr(c.taxable) + '</td></tr>'; }).join('');
+    g('grTbl').innerHTML = o.miles.map(function (x) { var c = x[1]; return '<tr' + (x[0] === cur ? ' class="on"' : '') + '><td>' + x[0] + ' yr' + (x[0] === 1 ? '' : 's') +  + '</td><td>' + (c.eligible ? '<span style="color:#15803d;font-weight:700">Eligible</span>' : '<span style="color:#b91c1c">Not eligible</span>') + '</td><td>' + inr(c.payable) + '</td><td>' + inr(c.exempt) + '</td><td>' + (c.taxable ? '<span style="color:#b45309">' + inr(c.taxable) + '</span>' : (c.eligible ? 'Fully tax-free' : '&#8212;')) + '</td></tr>'; }).join('');
   }
   function grText(sep) {
     var o = grState(), r = o.r, L = [];
@@ -75,7 +76,7 @@
     g('grPrint').addEventListener('click', function () {
       var w = window.open('', '_blank'); if (!w) return;
       var css = 'body{font:14px Arial,sans-serif;color:#14233D;margin:32px}h1{font-size:20px;color:#071A35}table{border-collapse:collapse;width:100%;margin:14px 0}td,th{border:1px solid #E2E8F3;padding:7px 10px;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#071A35;color:#fff}.big{font-size:28px;font-weight:700;color:#071A35}small{color:#5B6B86}';
-      w.document.write('<html><head><title>Gratuity estimate</title><style>' + css + '</style></head><body><h1>Gratuity Calculator \u2013 India</h1><div class="big">' + g('grOut').querySelector('.grbig').textContent + '</div><table>' + [].map.call(g('grBk').children, function (d) { return '<tr><td>' + d.children[0].innerHTML + '</td><td>' + (d.children[1] ? d.children[1].innerHTML : '') + '</td></tr>'; }).join('') + '</table><h3>Service milestones</h3><table><tr><th>Service</th><th>Gratuity</th><th>Tax-free</th><th>Taxable</th></tr>' + g('grTbl').innerHTML + '</table><small>Estimate only. veeranjaneyulugogasani.blogspot.com</small></body></html>');
+      w.document.write('<html><head><title>Gratuity estimate</title><style>' + css + '</style></head><body><h1>Gratuity Calculator \u2013 India</h1><div class="big">' + g('grOut').querySelector('.grbig').textContent + '</div><table>' + [].map.call(g('grBk').children, function (d) { return '<tr><td>' + d.children[0].innerHTML + '</td><td>' + (d.children[1] ? d.children[1].innerHTML : '') + '</td></tr>'; }).join('') + '</table><h3>Service milestones</h3><table><tr><th>Service</th><th>Status</th><th>Gratuity</th><th>Tax-free</th><th>Taxable</th></tr>' + g('grTbl').innerHTML + '</table><small>Estimate only. veeranjaneyulugogasani.blogspot.com</small></body></html>');
       w.document.close(); w.focus(); setTimeout(function () { w.print(); }, 300);
     });
   })();
