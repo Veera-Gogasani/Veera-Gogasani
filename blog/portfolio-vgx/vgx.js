@@ -85,6 +85,8 @@ function close(){dlg.hidden=true;if(last)last.focus()}
 dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('.x'))close();if(e.target.closest('.opt a'))setTimeout(close,300)});
 dlg.querySelector('[data-copy]').addEventListener('click',function(){var done=function(){ok.textContent='Copied: '+EM};try{navigator.clipboard.writeText(EM).then(done,function(){ok.textContent='Copy failed – the address is shown above.'})}catch(x){ok.textContent='Copy failed – the address is shown above.'}});
 document.addEventListener('keydown',function(e){if(!dlg.hidden&&e.key==='Escape')close()});
+(function(){var a=R.querySelector('#vgp-contact .vp-cl a[href^="mailto:"]');if(!a)return;var w=document.createElement('div');w.className='vx-mailrow';a.parentNode.insertBefore(w,a);w.appendChild(a);var b=document.createElement('button');b.type='button';b.className='vx-copy';b.setAttribute('aria-label','Copy email address');b.textContent='Copy';w.appendChild(b);
+b.addEventListener('click',function(){var done=function(){b.textContent='Copied!';b.classList.add('ok');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok')},1800)};try{navigator.clipboard.writeText(EM).then(done,function(){b.textContent='Select it'})}catch(x){b.textContent='Select it'}})})();
 [].forEach.call(R.querySelectorAll('a[href^="mailto:"],[data-mailme]'),function(a){a.setAttribute('aria-haspopup','dialog');a.addEventListener('click',function(e){e.preventDefault();open()})});
 })();
 
@@ -92,6 +94,7 @@ document.addEventListener('keydown',function(e){if(!dlg.hidden&&e.key==='Escape'
 (function(){
 var box=document.getElementById('vp-repos');if(!box)return;var on=false;
 function init(){var cards=[].slice.call(box.querySelectorAll('.vp-repo'));if(on||!cards.length)return;on=true;
+var br=cards.filter(function(x){return /bank-reconciliation-tool/i.test(x.textContent+(x.querySelector('a')||{}).href)})[0];if(br&&cards[0]!==br){box.insertBefore(br,cards[0]);cards=[].slice.call(box.querySelectorAll('.vp-repo'));box.scrollLeft=0}
  box.setAttribute('role','region');box.setAttribute('aria-roledescription','carousel');box.setAttribute('aria-label','GitHub repositories');box.tabIndex=0;
  var c=document.createElement('div');c.className='vx-car';
  c.innerHTML='<div class="vx-dots" role="group" aria-label="Choose repository"></div><span class="vx-cnt" aria-live="polite"></span><div class="vx-arr"><button type="button" aria-label="Previous repository">&#8592;</button><button type="button" aria-label="Next repository">&#8594;</button></div>';
@@ -129,7 +132,7 @@ var R=document.getElementById('vgp');if(!R)return;
 function off(){var v=parseFloat(getComputedStyle(R).getPropertyValue('--vpOff'));return isNaN(v)?90:v}
 function top(t){return t.getBoundingClientRect().top+scrollY-off()+2}
 function fix(t){var d=top(t)-scrollY;if(Math.abs(d)>3)scrollTo({top:top(t),behavior:'instant'})}
-function go(id){var t=document.getElementById(id);if(!t)return false;var y=top(t),dist=y-scrollY;
+function go(id){var t=document.getElementById(id);if(!t)return false;[].forEach.call(t.querySelectorAll('.vp-rv'),function(e){e.classList.add('vp-on')});var y=top(t),dist=y-scrollY;
 if(Math.abs(dist)>1400){scrollTo({top:y-(dist>0?700:-700),behavior:'instant'})}
 requestAnimationFrame(function(){scrollTo({top:top(t),behavior:'smooth'})});
  var done=false;function end(){if(done)return;done=true;fix(t);setTimeout(function(){fix(t)},350)}

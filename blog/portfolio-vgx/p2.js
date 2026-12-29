@@ -15,6 +15,12 @@ if(cp){
   tm.push(setTimeout(finish,total));
   (function f(t){var k=Math.min(1,(t-t0)/total);mt.textContent=fmt(1284*Math.min(1,k*2.2));je.textContent=fmt(212*k);vr.textContent='₹'+fmt(184620*(1-Math.min(1,k*1.15)));cr.textContent=Math.round(100*k)+'%';if(k>.85&&rv.textContent==='Pending')rv.textContent='In review';if(k<1)raf=requestAnimationFrame(f)})(t0)}
  cp.parentNode.querySelector('.vx-run').addEventListener('click',play);
+ var how=cp.querySelector('.vx-howto');
+ function pause(){if(!cp.classList.contains('run'))return;tm.forEach(clearTimeout);tm=[];cancelAnimationFrame(raf);cp.classList.remove('run');st.textContent='Paused'}
+ function pick(li){var on=!li.classList.contains('sel');items.forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-expanded','false')});pause();
+  if(on){li.classList.add('sel');li.setAttribute('aria-expanded','true');how.innerHTML='<b>'+('0'+(items.indexOf(li)+1)).slice(-2)+' \u00b7 How:</b> '+li.getAttribute('data-note')}else how.innerHTML='<span>Tip: click any step to see how I handle it.</span>'}
+ items.forEach(function(li){li.tabIndex=0;li.setAttribute('role','button');li.setAttribute('aria-expanded','false');li.addEventListener('click',function(){pick(li)});li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(li)}})});
+ cp.parentNode.querySelector('.vx-run').addEventListener('click',function(){items.forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-expanded','false')});how.innerHTML='<span>Tip: click any step to see how I handle it.</span>'});
  if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting&&!played)play()},{threshold:.35}).observe(cp);else finish();
 }
 /* mini visuals inside Areas of Expertise cards */

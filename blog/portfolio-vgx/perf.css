@@ -7,3 +7,22 @@ body::before,.vgl-orbit,.vgl-shine,.vglogo,#vgp .vx-hint i{animation:none!import
 #vgp .vp-feat.vx-gr{border:2px solid var(--g);box-shadow:0 0 0 4px rgba(244,185,66,.14),0 20px 50px rgba(7,26,53,.08)}
 /* GitHub carousel dots: same look, 44px tap area */
 #vgp .vx-dots{gap:0}#vgp .vx-dots button{box-sizing:border-box;width:44px;height:44px;border:17px solid transparent;background-clip:padding-box}#vgp .vx-dots button[aria-current=true]{width:62px}
+/* review fixes */
+#vgp .vp-pc dd{text-align:left!important;hyphens:manual}
+@media(max-width:700px){footer.ftr{padding-bottom:78px}}
+#vgp .vx-loc{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;font-weight:600;color:rgba(255,255,255,.92)}
+#vgp .vx-loc svg{width:18px;height:18px;flex:0 0 auto;color:var(--g)}
+#vgp .vx-mailrow{position:relative}
+#vgp .vx-mailrow>a{padding-right:96px}
+#vgp .vx-copy{position:absolute;right:12px;top:50%;transform:translateY(-50%);min-height:36px;min-width:64px;padding:0 12px;border-radius:99px;border:1px solid rgba(14,159,142,.35);background:#fff;color:var(--tl2,#0B7F72);font:700 12.5px 'Plus Jakarta Sans',Inter,sans-serif;cursor:pointer;z-index:2;transition:background .2s,color .2s}
+#vgp .vx-copy:hover,#vgp .vx-copy.ok{background:var(--tl);color:#fff;border-color:var(--tl)}
+#vgp .vx-copy:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+#vgp .vx-human{font-style:italic}
+@media(min-width:901px){#vgp .vx-cp .vx-cl{grid-column:1;grid-row:2}#vgp .vx-cp .vx-howto{grid-column:1;grid-row:3;margin:0 18px 18px}#vgp .vx-cp .vx-cm{grid-column:2;grid-row:2/span 2}}
+@media(max-width:900px){#vgp .vx-cp .vx-howto{margin:0 14px 14px}}
+#vgp .vp-cl .vx-mailrow{display:block!important;width:100%}#vgp .vp-cl .vx-mailrow>a{width:100%!important;box-sizing:border-box}
+/* seven menu pills fit beside the social icons */
+@media(min-width:901px){#vgp .vp-pn-list{gap:3px;overflow-x:auto;scrollbar-width:none}#vgp .vp-pn-list::-webkit-scrollbar{display:none}#vgp .vp-pn-list a{padding:6px 9px 6px 5px;gap:5px;font-size:12.5px}#vgp .vp-pn-list a small{width:21px;height:21px;font-size:10px}#vgp .vp-pn-list a .vp-ic{display:none}}
+@media(max-width:600px){#vgp .vp-cl .vx-mailrow>a{padding-right:72px}#vgp .vx-copy{right:10px;min-width:52px;min-height:34px;padding:0 10px;font-size:12px}#vgp .vx-mailrow>a div{white-space:nowrap}}
+#vgp .vx-cm .vx-dhint{display:block;margin-top:6px;font:500 11.5px/1.4 'Plus Jakarta Sans',Inter,sans-serif;font-style:normal;color:#AFC0D6}
+#vgp #vgp-about .vp-eye{font-weight:800;letter-spacing:.2em}

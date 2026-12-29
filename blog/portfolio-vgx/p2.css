@@ -73,3 +73,11 @@
 #vgp .vx-cm .vx-rev2{font-size:clamp(22px,2.2vw,28px)}
 #vgp .vx-cm .vx-rev2.ok,#vgp .vx-cp.done .vx-comp{color:#7FE3D6}
 @media(max-width:360px){#vgp .vx-mv .match span{font-size:9px;padding:0 3px}}
+
+#vgp .vx-cl li{cursor:pointer;border-radius:10px;transition:background .2s,box-shadow .2s}
+#vgp .vx-cl li:hover{background:rgba(255,255,255,.06)}
+#vgp .vx-cl li:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+#vgp .vx-cl li.sel{background:rgba(244,185,66,.12);box-shadow:inset 3px 0 0 var(--g)}
+#vgp .vx-howto{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px dashed rgba(244,185,66,.45);font-size:13.5px;line-height:1.55;color:#E8EEF6;min-height:44px}
+#vgp .vx-howto b{color:#F4B942;font-weight:700}
+#vgp .vx-howto span{color:#AFC0D6;font-style:italic}
