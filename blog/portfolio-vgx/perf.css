@@ -26,3 +26,6 @@ body::before,.vgl-orbit,.vgl-shine,.vglogo,#vgp .vx-hint i{animation:none!import
 @media(max-width:600px){#vgp .vp-cl .vx-mailrow>a{padding-right:72px}#vgp .vx-copy{right:10px;min-width:52px;min-height:34px;padding:0 10px;font-size:12px}#vgp .vx-mailrow>a div{white-space:nowrap}}
 #vgp .vx-cm .vx-dhint{display:block;margin-top:6px;font:500 11.5px/1.4 'Plus Jakarta Sans',Inter,sans-serif;font-style:normal;color:#AFC0D6}
 #vgp #vgp-about .vp-eye{font-weight:800;letter-spacing:.2em}
+/* hero KPI strip: readable units, even label height */
+#vgp .vp-kpi b small{color:#B87800}
+#vgp .vp-kpi span{min-height:2.7em}
