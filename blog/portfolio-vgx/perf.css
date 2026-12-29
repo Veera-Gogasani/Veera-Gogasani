@@ -5,3 +5,5 @@ body::before,.vgl-orbit,.vgl-shine,.vglogo,#vgp .vx-hint i{animation:none!import
 /* hero photo keeps its motion, paused once the hero is off screen */
 #vgp #vgp-top.vx-idle *,#vgp #vgp-top.vx-idle *::before,#vgp #vgp-top.vx-idle *::after{animation-play-state:paused!important}
 #vgp .vp-feat.vx-gr{border:2px solid var(--g);box-shadow:0 0 0 4px rgba(244,185,66,.14),0 20px 50px rgba(7,26,53,.08)}
+/* GitHub carousel dots: same look, 44px tap area */
+#vgp .vx-dots{gap:0}#vgp .vx-dots button{box-sizing:border-box;width:44px;height:44px;border:17px solid transparent;background-clip:padding-box}#vgp .vx-dots button[aria-current=true]{width:62px}

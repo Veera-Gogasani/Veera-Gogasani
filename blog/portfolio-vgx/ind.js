@@ -1,6 +1,7 @@
 /* Industry Expertise reel: drifts, curves in 3D, pauses on hover, drag or swipe to move */
 (function(){
 var car=document.querySelector('#vgp .vp-car'),tr=car&&car.querySelector('.vp-car-tr');if(!tr)return;
+if(tr.children.length<8){[].slice.call(tr.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');tr.appendChild(k)})}
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var cs=[].slice.call(tr.children);if(cs.length<4)return;
 car.classList.add('vx-reel');
@@ -32,3 +33,5 @@ requestAnimationFrame(frame);
 })();
 
 (function(){var h=document.getElementById('vgp-top');if(!h||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){h.classList.toggle('vx-idle',!e[0].isIntersecting)}).observe(h)})();
+
+(function(){var a=document.querySelector('#vgp .vp-ptop img'),b=document.querySelector('#vgp .vx-mhead img');if(a&&b&&!b.getAttribute('src'))b.src=a.currentSrc||a.src})();
