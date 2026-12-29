@@ -1,0 +1,5 @@
+/* smooth scrolling: no repainting fixed background, endless decorative motion stopped */
+body{background-attachment:scroll,scroll!important}
+@keyframes drift{}@keyframes vglpulse{}@keyframes vglorbit{}@keyframes vglshine{}@keyframes vpBob{}@keyframes vpFloat{}@keyframes vpSpin{}@keyframes vpPulse{}@keyframes vxPing{}@keyframes vpPulseT{}@keyframes vpDrift{}@keyframes vpIfl{}
+body::before,.vgl-orbit,.vgl-shine,.vglogo,#vgp img,#vgp .vp-ph,#vgp .vx-hint i{animation:none!important}
+#vgp .vp-feat.vx-gr{border:2px solid var(--g);box-shadow:0 0 0 4px rgba(244,185,66,.14),0 20px 50px rgba(7,26,53,.08)}

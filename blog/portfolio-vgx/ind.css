@@ -1,0 +1,38 @@
+/* Industry Expertise: curved 3D reel (cards follow a gentle curve, edges turn toward the reader) */
+#vgp .vp-car.vx-reel{overflow:hidden!important;perspective:1100px;perspective-origin:50% 45%;padding:34px 0 40px;cursor:grab;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);scroll-snap-type:none!important}
+#vgp .vp-car.vx-reel.drag{cursor:grabbing}
+#vgp .vx-reel .vp-car-tr{animation:none!important;transform-style:preserve-3d;will-change:transform}
+#vgp .vx-reel .vp-icard[aria-hidden]{display:flex!important}
+#vgp .vx-reel .vp-icard{flex:0 0 258px!important;margin-right:18px!important;min-height:340px;padding:18px 18px 20px!important;border-radius:18px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(160deg,#fff 0%,#F2FAF8 45%,#DDF1ED 100%);box-shadow:0 1px 2px rgba(7,26,53,.06),0 14px 30px rgba(14,159,142,.14);transform-origin:50% 50%;backface-visibility:hidden;user-select:none;transition:box-shadow .25s}
+#vgp .vx-reel .vp-icard:hover{transform:none;box-shadow:0 1px 2px rgba(7,26,53,.06),0 22px 44px rgba(14,159,142,.24)}
+#vgp .vx-reel .vp-icard::before{opacity:.35}
+#vgp .vx-reel .vp-ic-top{margin-bottom:10px}
+#vgp .vx-reel .vx-ipill{font:600 10.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--tl2,#0B7F72);background:#fff;border:1px solid rgba(14,159,142,.22);padding:7px 10px;border-radius:99px;box-shadow:0 2px 6px rgba(7,26,53,.05)}
+#vgp .vx-reel .vp-inum{font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;color:rgba(11,37,69,.45);letter-spacing:.5px}
+#vgp .vx-reel .vx-icode{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px}
+#vgp .vx-reel .vx-icode b{font:400 56px/1 'Instrument Serif','Playfair Display',Georgia,serif;color:var(--tl);letter-spacing:-.5px}
+#vgp .vx-reel .vx-icode .vp-ihex{width:44px;height:40px}
+#vgp .vx-reel .vx-icode .vp-ihex .vp-ic{width:19px;height:19px}
+#vgp .vx-reel .vp-icard h4{font:700 16.5px/1.3 'Plus Jakarta Sans',Inter,sans-serif;color:var(--nv);margin:0 0 6px}
+#vgp .vx-reel .vp-icard p{font-size:13.5px;line-height:1.55}
+#vgp .vx-reel .vx-iobj{margin-top:auto!important;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.75);border-left:3px solid var(--g);font-size:12.8px!important;line-height:1.5!important;color:var(--nv)!important}
+#vgp .vx-reel .vx-iobj b{display:block;font:600 10px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:#B8860B;margin-bottom:3px}
+#vgp .vx-reel .vp-icard p:not(.vx-iobj){margin-bottom:12px!important}
+#vgp .vx-reel .vp-ibar{display:none}
+@media(max-width:700px){#vgp .vx-reel .vp-icard{flex-basis:232px!important;min-height:330px}#vgp .vp-car.vx-reel{perspective:800px;padding:24px 0 30px}}
+/* pill and objective stay hidden if the reel does not start (no script / reduced motion) except the objective */
+#vgp .vp-car:not(.vx-reel) .vx-ipill,#vgp .vp-car:not(.vx-reel) .vx-icode b{display:none}
+#vgp .vp-car:not(.vx-reel) .vx-iobj{margin-top:10px;font-size:13.5px;color:var(--nv)}
+#vgp .vx-reel .vp-ic-top .vp-inum{display:none}
+/* cinematic stage: curved light rails above and below the reel, soft floor glow */
+#vgp .vp-car.vx-reel{padding:46px 0 58px}
+#vgp .vp-car.vx-reel::before,#vgp .vp-car.vx-reel::after{content:"";position:absolute;left:-6%;right:-6%;pointer-events:none;z-index:0;border-radius:50%}
+#vgp .vp-car.vx-reel::before{top:-70px;height:120px;border-bottom:2px solid rgba(14,159,142,.38);box-shadow:0 10px 22px -12px rgba(14,159,142,.45)}
+#vgp .vp-car.vx-reel::after{bottom:-64px;height:120px;border-top:2px solid rgba(201,162,39,.45);background:radial-gradient(60% 55% at 50% 0%,rgba(14,159,142,.16),transparent 70%)}
+#vgp .vx-reel .vp-car-tr{position:relative;z-index:1}
+/* outline highlighter + light sweep, driven by each card's angle (--k from -1 to 1) */
+#vgp .vx-reel .vp-icard{--k:0;--ak:0;box-shadow:0 0 0 calc(1px + var(--ak)*1.2px) rgba(14,159,142,calc(.22 + var(--ak)*.5)),0 calc(14px + var(--ak)*14px) calc(30px + var(--ak)*24px) rgba(7,26,53,calc(.10 + var(--ak)*.12)),0 0 calc(var(--ak)*26px) rgba(14,159,142,calc(var(--ak)*.35))}
+#vgp .vx-reel .vp-icard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:linear-gradient(calc(100deg + var(--k)*30deg),rgba(255,255,255,0) 30%,rgba(255,255,255,calc(.18 + var(--ak)*.22)) 50%,rgba(255,255,255,0) 68%);background-size:260% 100%;background-position:calc(50% + var(--k)*70%) 0}
+#vgp .vx-reel .vp-icard:hover{box-shadow:0 0 0 2px var(--tl),0 26px 50px rgba(7,26,53,.18),0 0 30px rgba(14,159,142,.35)}
+@media(max-width:700px){#vgp .vp-car.vx-reel::before{top:-80px}#vgp .vp-car.vx-reel::after{bottom:-74px}}
+@media(max-width:700px){#vgp .vp-car.vx-reel{padding:34px 0 44px}}

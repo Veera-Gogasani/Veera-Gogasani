@@ -1,0 +1,13 @@
+/* consistent section spacing: ~96px (desktop) / 64px (phone) between section edge and content */
+#vgp #vgp-about{padding-bottom:76px}
+#vgp #vgp-expertise{padding-top:90px;padding-bottom:39px}
+#vgp #vgp-milestones{padding-top:130px;padding-bottom:109px}
+#vgp #vgp-projects{padding-top:90px;padding-bottom:61px}
+#vgp #vgp-journey{padding-top:90px;padding-bottom:82px}
+#vgp #vgp-tools{padding-top:90px;padding-bottom:73px}
+#vgp #vgp-credentials{padding-top:90px;padding-bottom:45px}
+#vgp #vgp-close{padding-top:90px;padding-bottom:96px}
+#vgp #vgp-contact{padding-top:38px;padding-bottom:44px}
+#vgp #vgp-calcs{padding-top:90px;padding-bottom:77px}
+@media(max-width:700px){#vgp #vgp-about{padding-bottom:56px}#vgp #vgp-expertise{padding-top:58px;padding-bottom:30px}#vgp #vgp-milestones{padding-top:98px;padding-bottom:77px}#vgp #vgp-projects{padding-top:58px;padding-bottom:29px}#vgp #vgp-journey{padding-top:58px;padding-bottom:50px}#vgp #vgp-tools{padding-top:58px;padding-bottom:41px}#vgp #vgp-credentials{padding-top:58px;padding-bottom:35px}#vgp #vgp-close{padding-top:58px;padding-bottom:64px}#vgp #vgp-contact{padding-top:28px;padding-bottom:7px}#vgp #vgp-calcs{padding-top:58px;padding-bottom:45px}}
+@media(min-width:701px) and (max-width:900px){#vgp #vgp-credentials{padding-bottom:67px}#vgp #vgp-contact{padding-bottom:17px}}
