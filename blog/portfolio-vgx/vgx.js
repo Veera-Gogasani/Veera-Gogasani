@@ -21,7 +21,7 @@ if(tl){
   var h=a.querySelector('h3'),dt=a.querySelector('.vp-dt'),ro=a.querySelector('.vp-ro');
   var n=('0'+(i+1)).slice(-2),id='vx-jp'+i,name=h?h.textContent:'';
   for(var k in SHORT)if(name.indexOf(k)===0)name=SHORT[k];
-  var role=ro?ro.textContent.split(/ \(| ·/)[0]:'';
+  var role=ro?ro.textContent.split(/\s*[(\u00b7]/)[0].trim():'';
   var b=document.createElement('button');b.type='button';b.className='vx-tab vx-step'+i;b.id='vx-jt'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls',id);
   b.innerHTML='<span class="n"></span><span class="d"></span><span class="c"></span><span class="r"></span><span class="go" aria-hidden="true"></span>';
   b.querySelector('.n').textContent=n;b.querySelector('.d').textContent=dt?dt.textContent:'';b.querySelector('.c').textContent=name;b.querySelector('.r').textContent=role;
@@ -46,14 +46,19 @@ if(tl){
   var d='M'+pts[0][0]+' '+pts[0][1];for(var i=1;i<pts.length;i++){var p=pts[i-1],q=pts[i],mx=(p[0]+q[0])/2;d+=' C'+mx+' '+p[1]+' '+mx+' '+q[1]+' '+q[0]+' '+q[1]}
   svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);var mv=red?'':'<g class="vx-mov"><circle r="9" fill="#F4B942" opacity=".25"><animateMotion dur="4.5s" repeatCount="indefinite" path="'+d+'"/></circle><circle r="5" fill="#F4B942"><animateMotion dur="4.5s" repeatCount="indefinite" path="'+d+'"/></circle></g>';
   var nodes=pts.map(function(p,i){return '<circle class="vx-node n'+(i+1)+'" cx="'+p[0]+'" cy="'+p[1]+'" r="6"/>'}).join('');
-  var key=JSON.stringify(pts.map(function(p){return[Math.round(p[0]),Math.round(p[1])]}))+r.width;if(key===lastKey)return;lastKey=key;var cl=svg.getAttribute('class')||'';svg.setAttribute('class','vx-curve'+(/vx-done/.test(cl)||(played&&red)?' vx-done':/vx-go/.test(cl)?' vx-go':''));
+  var key=JSON.stringify(pts.map(function(p){return[Math.round(p[0]),Math.round(p[1])]}))+r.width;if(key===lastKey)return;lastKey=key;var cl=svg.getAttribute('class')||'';var keepOff=(svg.querySelector('.vx-rev')||{style:{}}).style.strokeDashoffset||'100';var keepOn=svg.querySelectorAll('.vx-node.on').length;svg.setAttribute('class','vx-curve'+(/vx-done/.test(cl)?' vx-done':''));
   svg.innerHTML='<defs><mask id="vxrm" maskUnits="userSpaceOnUse"><path class="vx-rev" d="'+d+'" pathLength="100" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs>'+
    '<path d="'+d+'" fill="none" stroke="#C9D3E0" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>'+
-   '<path class="vx-flow-l" mask="url(#vxrm)" d="'+d+'" fill="none" stroke="#0E9F8E" stroke-width="3.2" stroke-dasharray="2 10" stroke-linecap="round"/>'+nodes+mv}
- var played=red,pio=null;function play(){if(played)return;played=true;svg.classList.add('vx-go');setTimeout(function(){svg.classList.add('vx-done')},3700);
-  [0.3,1,1.7,2.4,3.1].forEach(function(t,i){setTimeout(function(){if(bs[i])bs[i].classList.add('vx-lit')},t*1000)})}
- if(red)bs.forEach(function(x){x.classList.add('vx-lit')});
- if('IntersectionObserver' in window){pio=new IntersectionObserver(function(es){if(es[0].isIntersecting){play();pio.disconnect()}},{threshold:.35});pio.observe(tabs)}else play();
+   '<path class="vx-flow-l" mask="url(#vxrm)" d="'+d+'" fill="none" stroke="#0E9F8E" stroke-width="3.2" stroke-dasharray="2 10" stroke-linecap="round"/>'+nodes+mv;var rv2=svg.querySelector('.vx-rev');if(rv2)rv2.style.strokeDashoffset=keepOff;[].forEach.call(svg.querySelectorAll('.vx-node'),function(x,i){x.classList.toggle('on',i<keepOn)})}
+ var played=red,pio=null,raf=0,ts=[];
+ function nodesTo(n){[].forEach.call(svg.querySelectorAll('.vx-node'),function(x,i){x.classList.toggle('on',i<n)});bs.forEach(function(b,i){b.classList.toggle('vx-lit',i<n)})}
+ function reset(){cancelAnimationFrame(raf);ts.forEach(clearTimeout);ts=[];played=false;svg.classList.remove('vx-done');var rv=svg.querySelector('.vx-rev');if(rv)rv.style.strokeDashoffset='100';nodesTo(0)}
+ function play(){if(played)return;played=true;var t0=null,D=3500,at=[0.3,1,1.7,2.4,3.1],lit=0;
+  (function f(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/D),rv=svg.querySelector('.vx-rev');if(rv)rv.style.strokeDashoffset=String(100-100*k);
+   while(lit<at.length&&(t-t0)/1000>=at[lit])lit++;nodesTo(lit);
+   if(k<1)raf=requestAnimationFrame(f);else{nodesTo(5);svg.classList.add('vx-done')}})(performance.now())}
+ if(red){nodesTo(5);svg.classList.add('vx-done')}
+ else if('IntersectionObserver' in window){pio=new IntersectionObserver(function(es){var e=es[0];if(e.isIntersecting&&e.intersectionRatio>=.35)play();else if(!e.isIntersecting&&played)reset()},{threshold:[0,.35]});pio.observe(tabs)}else{nodesTo(5);svg.classList.add('vx-done')}
  function show(k,focus){cur=k;bs.forEach(function(b,i){var on=i===k;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;arts[i].hidden=!on});cnt.textContent=(k+1)+' of '+arts.length;pv.disabled=k===0;nx.disabled=k===arts.length-1;
   if(focus)bs[k].focus();if(tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:bs[k].offsetLeft-8,behavior:'smooth'})}
  bs.forEach(function(b,i){b.addEventListener('click',function(){if(all)setAll(false);show(i)})});
@@ -107,7 +112,7 @@ function init(){var cards=[].slice.call(box.querySelectorAll('.vp-repo'));if(on|
 }
 if(box.querySelector('.vp-repo'))init();else new MutationObserver(function(m,o){if(box.querySelector('.vp-repo')){o.disconnect();setTimeout(init,50)}}).observe(box,{childList:true});
 })();
-(function(){var d=document.getElementById('vp-demo');if(!d)return;var clr=function(){if(d.firstChild)d.innerHTML=''};clr();new MutationObserver(clr).observe(d,{childList:true})})();
+(function(){var r=document.querySelector('#vgp .vx-rib');if(!r||!('IntersectionObserver' in window))return;new IntersectionObserver(function(es){r.classList.toggle('vx-off',!es[0].isIntersecting)}).observe(r)})();
 /* GST Rocket window: tilt with the mouse, and play the download when in view */
 (function(){
 var w=document.querySelector('#vgp .vx-mwrap');if(!w)return;var m=w.querySelector('.vx-mock'),cells=[].slice.call(w.querySelectorAll('.vx-months li')),bar=w.querySelector('.vx-mp .bar i'),pc=w.querySelector('.vx-mp b');
@@ -117,4 +122,19 @@ function set(k){cells.forEach(function(c,i){c.classList.toggle('on',i<k)});var p
 if(red){set(cells.length);return}
 var k=0,t=null,vis=false;function step(){if(!vis){t=null;return}k++;if(k>cells.length+8)k=0;set(Math.min(k,cells.length));t=setTimeout(step,k===0?600:260)}
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!t)step()}).observe(w);else set(cells.length);
+})();
+/* menu jumps: fast and precise (jump close, glide the last stretch, then correct if images above moved the target) */
+(function(){
+var R=document.getElementById('vgp');if(!R)return;
+function off(){var v=parseFloat(getComputedStyle(R).getPropertyValue('--vpOff'));return isNaN(v)?90:v}
+function top(t){return t.getBoundingClientRect().top+scrollY-off()+2}
+function fix(t){var d=top(t)-scrollY;if(Math.abs(d)>3){if(window.__lenis)window.__lenis.scrollTo(top(t),{immediate:true});else scrollTo({top:top(t),behavior:'instant'})}}
+function go(id){var t=document.getElementById(id);if(!t)return false;var y=top(t),dist=y-scrollY,L=window.__lenis;
+ if(Math.abs(dist)>1400){if(L)L.scrollTo(y-(dist>0?700:-700),{immediate:true});else scrollTo({top:y-(dist>0?700:-700),behavior:'instant'})}
+ requestAnimationFrame(function(){if(L)L.scrollTo(top(t),{duration:.9});else scrollTo({top:top(t),behavior:'smooth'})});
+ var done=false;function end(){if(done)return;done=true;fix(t);setTimeout(function(){fix(t)},350)}
+ if('onscrollend' in window)addEventListener('scrollend',end,{once:true});setTimeout(end,1300);
+ if(history.replaceState)history.replaceState(null,'','#'+id);return true}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#vgp a[href^="#vgp-"]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey)return;
+ if(go(a.getAttribute('href').slice(1))){e.preventDefault();e.stopImmediatePropagation();var nav=R.querySelector('.vp-pnav'),tog=R.querySelector('.vp-pn-tog');if(nav&&nav.classList.contains('vp-open')){nav.classList.remove('vp-open');if(tog)tog.setAttribute('aria-expanded','false')}}},true);
 })();

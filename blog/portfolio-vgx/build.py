@@ -147,7 +147,13 @@ def apply(h):
     h = must(h, '<p class="vp-lead">From a chartered accountancy firm to leading finance operations for India and USA entities.</p>',
              '<p class="vp-lead">From a chartered accountancy firm in 2012 to leading India and USA finance operations today.</p>')
     css = (D / 'vgx.css').read_text(); js = (D / 'vgx.js').read_text()
-    return h, FONTS + '<style id="vgx-css">' + css + '</style>', '<script id="vgx-js">' + js + '</script>'
+    # phase 2: month-end close section after the hero
+    k = h.find('id="vgp-top"'); k = h.find('</section>', k) + 10
+    h = h[:k] + '\n' + (D / 'p2.html').read_text() + h[k:]
+    head = FONTS + '<style id="vgx-css">' + css + '</style><style id="vgx-p2">' + (D/'p2.css').read_text() + '</style><style id="vgx-p3">' + (D/'p3.css').read_text() + '</style>'
+    tail = ('<script id="vgx-js">' + js + '</script><script id="vgx-p2js">' + (D/'p2.js').read_text() + '</script>'
+            '<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script><script id="vgx-p3js">' + (D/'p3.js').read_text() + '</script>')
+    return h, head, tail
 
 if __name__ == '__main__':
     src, out = sys.argv[1], sys.argv[2]

@@ -53,7 +53,6 @@ html::-webkit-scrollbar-thumb:active{background:linear-gradient(180deg,#C98600,#
 #vgp .vx-steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:end;padding:10px 0 22px}
 #vgp .vx-steps svg.vx-curve{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #vgp .vx-tab{position:relative;z-index:1;display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:16px 16px 16px;border-radius:18px;cursor:pointer;font:inherit;box-shadow:0 10px 26px rgba(7,26,53,.07);transition:transform .25s,box-shadow .25s,border-color .25s,background .25s;min-height:44px}
-#vgp .vx-tab:nth-child(2){margin-bottom:0}
 #vgp .vx-step0{margin-bottom:0}#vgp .vx-step1{margin-bottom:22px}#vgp .vx-step2{margin-bottom:44px}#vgp .vx-step3{margin-bottom:66px}#vgp .vx-step4{margin-bottom:88px}
 #vgp .vx-tab:hover{transform:translateY(-4px);border-color:var(--tl);box-shadow:0 16px 34px rgba(7,26,53,.12)}
 #vgp .vx-tab:focus-visible{outline:3px solid var(--g);outline-offset:2px}
@@ -164,8 +163,6 @@ html::-webkit-scrollbar-thumb:active{background:linear-gradient(180deg,#C98600,#
 #vgp .vx-arr button:focus-visible,#vgp .vx-dots button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 #vgp .vx-cnt{color:#9DA7B3;font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:1.2px}
 @media (max-width:760px){#vgp .vp-repo{flex-basis:86%}}
-/* no live demo window under GitHub repositories */
-#vgp #vp-demo{display:none!important}
 
 /* GST Rocket: 3D-tilted app window */
 #vgp .vx-mcol{display:flex;align-items:center;justify-content:center;min-width:0}
@@ -223,7 +220,6 @@ html::-webkit-scrollbar-thumb:active{background:linear-gradient(180deg,#C98600,#
 @media (max-width:520px){#vgp .vx-mcap{margin-top:44px}}
 
 /* journey: flowing connector + view-all toggle */
-#vgp .vx-flow-l{animation:vxDash 1.2s linear infinite}
 @keyframes vxDash{to{stroke-dashoffset:-24}}
 #vgp .vx-jtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
 #vgp .vx-jtop .vx-hint{margin:0}
@@ -238,7 +234,6 @@ html::-webkit-scrollbar-thumb:active{background:linear-gradient(180deg,#C98600,#
 #vgp .vx-all .vx-tab[aria-selected=true]:after{display:none}
 #vgp .vx-all .vx-tab[aria-selected=true] .go:before{content:"View role"}#vgp .vx-all .vx-tab[aria-selected=true] .go{color:var(--mut)}
 @media print{#vgp .vx-jr .vp-ti[hidden]{display:block!important}#vgp .vx-jnav,#vgp .vx-all-b,#vgp .vx-hint{display:none}}
-@media (prefers-reduced-motion:reduce){#vgp .vx-flow-l{animation:none}}
 #vgp .vx-steps{padding-top:40px}
 #vgp .vx-steps svg.vx-curve{z-index:2}
 /* steps moved under the 3D window */
@@ -279,17 +274,11 @@ html::-webkit-scrollbar-thumb:active{background:linear-gradient(180deg,#C98600,#
  #vgp .vx-gr .vp-ptop h3{font-size:clamp(24px,7vw,30px)}
 }
 
-/* progressive timeline reveal: grey path fills with teal from 1st to 5th */
+/* progressive timeline reveal: grey path fills with teal from 1st to 5th (driven by script) */
 #vgp .vx-curve .vx-rev{stroke-dasharray:100;stroke-dashoffset:100}
-#vgp .vx-curve.vx-go .vx-rev{animation:vxReveal 3.5s linear forwards}
-#vgp .vx-curve.vx-done .vx-rev{stroke-dashoffset:0;animation:none}
-@keyframes vxReveal{to{stroke-dashoffset:0}}
-#vgp .vx-node{fill:#fff;stroke:#C9D3E0;stroke-width:3;transform-box:fill-box;transform-origin:center;transform:scale(.8)}
-#vgp .vx-curve.vx-go .vx-node{animation:vxNode .5s ease-out both}
-#vgp .vx-curve.vx-go .vx-node.n1{animation-delay:.3s}#vgp .vx-curve.vx-go .vx-node.n2{animation-delay:1s}#vgp .vx-curve.vx-go .vx-node.n3{animation-delay:1.7s}#vgp .vx-curve.vx-go .vx-node.n4{animation-delay:2.4s}#vgp .vx-curve.vx-go .vx-node.n5{animation-delay:3.1s}
-#vgp .vx-curve.vx-done .vx-node{animation:none;fill:#0E9F8E;stroke:#fff;transform:scale(1);filter:drop-shadow(0 0 6px rgba(14,159,142,.8))}
-#vgp .vx-curve.vx-done .n5{fill:#F4B942;filter:drop-shadow(0 0 7px rgba(244,185,66,.9))}
-@keyframes vxNode{0%{fill:#fff;stroke:#C9D3E0;filter:none;transform:scale(.8)}60%{transform:scale(1.35)}100%{fill:#0E9F8E;stroke:#fff;filter:drop-shadow(0 0 6px rgba(14,159,142,.8));transform:scale(1)}}
+#vgp .vx-node{fill:#fff;stroke:#C9D3E0;stroke-width:3;transform-box:fill-box;transform-origin:center;transform:scale(.8);transition:fill .5s ease-out,stroke .5s,transform .5s cubic-bezier(.34,1.56,.64,1),filter .5s}
+#vgp .vx-node.on{fill:#0E9F8E;stroke:#fff;transform:scale(1);filter:drop-shadow(0 0 6px rgba(14,159,142,.85))}
+#vgp .vx-curve.vx-done .vx-node.n5{fill:#F4B942;filter:drop-shadow(0 0 7px rgba(244,185,66,.9))}
 #vgp .vx-curve .vx-mov{opacity:0;transition:opacity .6s}
 #vgp .vx-curve.vx-done .vx-mov{opacity:1}
 #vgp .vx-curve .vx-flow-l{animation:none}
@@ -300,3 +289,14 @@ html::-webkit-scrollbar-thumb:active{background:linear-gradient(180deg,#C98600,#
 #vgp .vx-tab.vx-lit{animation:vxLit .6s ease-out}
 @keyframes vxLit{40%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){#vgp .vx-curve .vx-rev{stroke-dashoffset:0}#vgp .vx-tab.vx-lit{animation:none}}
+/* hero title in bold */
+#vgp .vp-hero h1,#vgp .vp-hero h1 .vp-acc{-webkit-text-stroke:1.1px currentColor;paint-order:stroke fill;letter-spacing:-.2px}
+#vgp .vp-hero h1 .vp-acc{-webkit-text-stroke-color:var(--tl)}
+@media (max-width:520px){#vgp .vp-hero h1,#vgp .vp-hero h1 .vp-acc{-webkit-text-stroke-width:.8px}}
+
+/* one font system across the whole portfolio (no Inter / Playfair left on this page) */
+#vgp .vp-sub,#vgp .vp-sub *,#vgp .vp-hero .vp-sum,#vgp .vp-sum *,#vgp .vp-pn-tog,#vgp .vp-pn-tog *,#vgp .vp-fb,#vgp .vp-fb *,#vgp .vp-repo h4,#vgp .vp-tg h3,#vgp .vp-icard h4,#vgp svg text{font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif!important}
+#vgp .vp-ind-h,#vgp .vp-inum,#vgp .vp-ms .vp-n,#vgp .vp-pnum,#vgp .vp-stdh,#vgp svg text.vp-in-sym{font-family:'Instrument Serif','Playfair Display',Georgia,serif!important;font-weight:400!important}
+/* smoother scrolling: keep the ribbon on its own layer and pause it off screen */
+#vgp .vx-track{will-change:transform}
+#vgp .vx-rib.vx-off .vx-track{animation-play-state:paused}

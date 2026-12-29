@@ -1,0 +1,36 @@
+/* ===== Phase 3: purposeful motion only + one accent colour (teal) ===== */
+/* stop decorative, never-ending motion */
+#vgp .vp-dot,#vgp .vp-og,#vgp .vp-orbit,#vgp .vx-fl,#vgp .vp-blob,#vgp .vp-ring,#vgp svg:not(.vx-curve),#vgp svg:not(.vx-curve) *{animation:none!important}
+#vgp .vp-orb,#vgp .vp-px{display:none!important}
+/* one accent: teal; gold becomes teal or navy */
+#vgp{--g:#0E9F8E;--g2:#0B8273}
+#vgp .vp-acc{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10 C 55 3, 130 2, 197 8' stroke='%230E9F8E' stroke-width='5' fill='none' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")!important}
+#vgp .vp-btn.vp-gold{background:var(--nv)!important;color:#fff!important;box-shadow:0 10px 26px rgba(11,37,69,.28)!important;border-color:var(--nv)!important}
+#vgp .vp-btn.vp-gold:hover{background:#13315C!important}
+#vgp .vx-track i{color:#7FE3D6}
+#vgp .vx-jr .vp-dt,#vgp .vx-jr .vp-aw span{color:#7FE3D6!important}
+#vgp .vx-jr .vp-dt b{background:#0E9F8E!important;color:#fff!important}
+#vgp .vx-jr .vp-aw span{background:rgba(14,159,142,.12)!important;border-color:rgba(127,227,214,.35)!important}
+#vgp .vx-jr .vp-ti li:before,#vgp .vx-jr .vp-ti li::before{background:#7FE3D6!important;box-shadow:0 0 0 4px rgba(127,227,214,.18)!important}
+#vgp .vx-tab[aria-selected=true] .n{background:#0E9F8E!important;color:#fff!important;box-shadow:0 0 0 4px rgba(14,159,142,.3)!important}
+#vgp .vx-tab[aria-selected=true]:before{background:#0E9F8E!important}
+#vgp .vx-tab[aria-selected=true] .go{color:#7FE3D6!important}
+#vgp .vx-curve.vx-done .vx-node.n5{fill:#0E9F8E!important;filter:drop-shadow(0 0 8px rgba(14,159,142,.9))!important}
+#vgp .vx-mov circle{fill:#0E9F8E!important}
+#vgp .vx-fl.f1 b,#vgp .vx-mbar em{color:#0B8273!important}
+#vgp .vx-mout span{color:#7FE3D6!important}
+#vgp .vx-mp .bar i{background:#0E9F8E!important}
+#vgp .vx-months li.on[data-s=nil]{background:#F4F7FA!important;border-color:#C9D3E0!important}
+#vgp .vx-months li.on[data-s=nil] em{color:#5B6B86!important}
+#vgp .vx-priv{background:#EEF8F6!important;border-color:#BFE6DF!important;color:#155E56!important}
+#vgp .vx-priv svg{color:#0B8273!important}
+#vgp .vx-flow li:before{color:#0B8273!important}
+#vgp .vx-perh+* .vp-pnum,#vgp .vp-pnum{color:#0B8273!important}
+#vgp .vp-about .vp-abt::before{background:linear-gradient(225deg,#0B8273,#0E9F8E 60%,#7FE3D6)!important}
+.vx-prog{background:#0E9F8E!important}
+html::-webkit-scrollbar-thumb:active{background:linear-gradient(180deg,#0B8273,#0E9F8E)!important;background-clip:padding-box!important}
+/* glide scrolling (Lenis) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
