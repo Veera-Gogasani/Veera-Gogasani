@@ -1,4 +1,4 @@
 /* ===== Phase 3: purposeful motion only (colours unchanged) ===== */
 /* stop decorative, never-ending motion */
-#vgp .vp-dot,#vgp .vp-og,#vgp .vp-orbit,#vgp .vx-fl,#vgp .vp-blob,#vgp .vp-ring,#vgp svg:not(.vx-curve),#vgp svg:not(.vx-curve) *{animation:none!important}
+#vgp .vx-fl,#vgp .vp-blob,#vgp .vp-ring,#vgp svg:not(.vx-curve),#vgp svg:not(.vx-curve) *{animation:none!important}
 #vgp .vp-orb,#vgp .vp-px{display:none!important}

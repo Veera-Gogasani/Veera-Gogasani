@@ -30,3 +30,5 @@ function frame(now){
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 })();
+
+(function(){var h=document.getElementById('vgp-top');if(!h||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){h.classList.toggle('vx-idle',!e[0].isIntersecting)}).observe(h)})();
