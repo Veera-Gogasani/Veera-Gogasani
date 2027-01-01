@@ -14,6 +14,6 @@ body.itx-mbon #totop{bottom:86px!important}
 /* laptops (1025-1439px): give the calculator the full width and move the sidebar under it */
 @media (min-width:1025px) and (max-width:1439px){body:has(#itc) .wrap{grid-template-columns:minmax(0,1fr)!important}body:has(#itc) .wrap>main{grid-area:1/1!important}body:has(#itc) .wrap>.lside{grid-area:2/1!important}}
 /* whenever the sidebar sits under the calculator, lay its cards out side by side */
-@media (max-width:1439px){body:has(#itc) .wrap>.lside{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;align-items:start;margin-top:10px}body:has(#itc) .wrap>.lside .side-sec{display:contents}}
+@media (max-width:1439px){body:has(#itc) .wrap>.lside{display:block!important;columns:4 270px;column-gap:16px;margin-top:10px}body:has(#itc) .wrap>.lside .side-sec{display:contents}body:has(#itc) .wrap>.lside>*,body:has(#itc) .wrap>.lside .side-sec>*{break-inside:avoid;margin:0 0 16px!important;width:100%;display:block}}
 /* wide screens: sidebar scrolls with the page, then stays in view (no empty column beside the long calculator) */
 @media (min-width:1440px){body:has(#itc) .wrap>.lside{position:sticky;top:var(--itx-lst,84px);align-self:start}}
