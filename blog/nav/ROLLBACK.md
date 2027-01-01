@@ -17,3 +17,6 @@ Original theme before any menu change: `theme-backup-2027-01-01.xml`.
 
 ## Update 3 (2027-01-01, 18:05): new menu topic mapping, Core Categories section removed, 10 perspectives in 5 collections
 Live theme just before this update: `theme-live-2027-01-01c.xml`.
+
+## Update 4 (2027-01-01, 18:15): Explore All Articles filter panel (one-row categories, collapsible topics)
+Live theme just before this update: `theme-live-2027-01-01d.xml`. The added CSS/JS sit inside the VGM-NAV CSS and JS blocks (search for `#explorer` / `vx-open`).
