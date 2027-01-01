@@ -473,7 +473,7 @@
   /* ---------- mini results bar: while the inputs are on screen and the results are not, keep the answer in view ---------- */
   function mbar() {
     if (document.getElementById('itx-mbar') || !window.IntersectionObserver) return;
-    var res = $('.itc-res') || $('main'), ws = document.getElementById('itc-ws'); if (!res || !ws) return;
+    var res = $('#itc-ws .sum') || $('.itc-res'), ws = document.getElementById('itc-ws'); if (!res || !ws) return;
     var b = document.createElement('div'); b.id = 'itx-mbar'; b.className = 'noprint'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Result summary');
     b.innerHTML = '<div class="mb-c"><span>Total tax <i data-mb="rg"></i></span><b data-mb="tax">-</b></div><div class="mb-c"><span>Take-home a month</span><b data-mb="th">-</b></div><button type="button" class="mb-go"><span>See results</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>';
     document.body.appendChild(b);
