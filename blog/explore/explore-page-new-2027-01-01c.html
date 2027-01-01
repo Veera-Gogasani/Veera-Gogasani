@@ -1,0 +1,57 @@
+<p>Browse every article since 2012. Search, filter by category, topic or date, and sort it your way.</p>
+<noscript><p><a href="/search">View all articles</a></p></noscript>
+<div id="vgx-ph" aria-hidden="true">
+<div class="vgx-tools">
+<div class="vgx-row"><span class="vgx-in">Search titles, keywords, labels&#8230;</span><span class="vgx-sel">Newest first</span></div>
+<div class="vgx-row"><span class="vgx-lbl">Category</span><span class="vgx-pl"><span class="vgx-p on">All</span><span class="vgx-p">Finance <i></i></span><span class="vgx-p">Taxation <i></i></span><span class="vgx-p">Technology <i></i></span><span class="vgx-p">Business <i></i></span><span class="vgx-p">Personal <i></i></span></span></div>
+<div class="vgx-row"><span class="vgx-lbl">Refine</span><span class="vgx-pl"><span class="vgx-p vgx-t">All topics <i></i></span><span class="vgx-s">All years</span><span class="vgx-s">All months</span><span class="vgx-s">Any period</span><span class="vgx-p">Reset filters</span></span></div>
+</div>
+<div class="vgx-meta"><span>Loading articles&#8230;</span><span class="vgx-v"><b></b><b></b></span></div>
+<div class="vgx-grid"><span></span><span></span><span></span></div>
+</div>
+<style>
+/* Explore: instant skeleton until the real filter panel is ready, then a smooth swap */
+#vgx-ph{margin-top:14px}
+body:has(#explorer.vx) #vgx-ph,html.vgx-slow #vgx-ph{display:none}
+body:has(#vgx-ph) #explorer:not(.vx){display:none}
+html.vgx-slow body #explorer{display:block!important}
+#explorer.vx{animation:vgxIn .35s ease both}
+@keyframes vgxIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#vgx-ph .vgx-tools{padding:6px 18px;border:1px solid #E3E9F2;border-radius:18px;background:linear-gradient(#F7F9FD,#F1F5FB)}
+#vgx-ph .vgx-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #E3E9F2;min-height:40px}
+#vgx-ph .vgx-row:last-child{border-bottom:0}
+#vgx-ph .vgx-in{flex:1 1 260px;height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid #D5DCE7;border-radius:12px;background:#fff;color:#94A3B8;font-size:14px}
+#vgx-ph .vgx-sel,#vgx-ph .vgx-s{height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #D5DCE7;border-radius:12px;background:#fff;color:#64748B;font-size:13.5px;font-weight:600}
+#vgx-ph .vgx-lbl{width:78px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5B6B86}
+#vgx-ph .vgx-pl{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+#vgx-ph .vgx-p{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid #D5DCE7;border-radius:999px;background:#fff;color:#14233D;font-size:13.5px;font-weight:600}
+#vgx-ph .vgx-p.on{background:#0B1F3A;border-color:#0B1F3A;color:#fff}
+#vgx-ph .vgx-p i,#vgx-ph .vgx-v b,#vgx-ph .vgx-grid span{background:linear-gradient(90deg,#E6ECF5 0%,#F4F7FB 45%,#E6ECF5 90%);background-size:220% 100%;animation:vgxSh 1.2s linear infinite}
+#vgx-ph .vgx-p i{display:inline-block;width:18px;height:14px;border-radius:7px}
+#vgx-ph .vgx-meta{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;color:#5B6B86;font-size:14px;min-height:46px}
+#vgx-ph .vgx-v{display:flex;gap:6px}#vgx-ph .vgx-v b{width:74px;height:34px;border-radius:10px}
+#vgx-ph .vgx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#vgx-ph .vgx-grid span{height:440px;border-radius:18px}
+@keyframes vgxSh{from{background-position:120% 0}to{background-position:-120% 0}}
+@media (max-width:900px){#vgx-ph .vgx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#vgx-ph .vgx-grid span:nth-child(3){display:none}}
+@media (max-width:600px){#vgx-ph .vgx-tools{padding:4px 12px}#vgx-ph .vgx-lbl{width:100%}#vgx-ph .vgx-grid{grid-template-columns:1fr}#vgx-ph .vgx-grid span:nth-child(2){display:none}#vgx-ph .vgx-grid span{height:380px}#vgx-ph .vgx-s{display:none}}
+/* category pills: stay in one row; on narrower screens drop the colour dots and tighten, and only wrap if still needed */
+#explorer #dcat .pl{min-width:0}
+#explorer.vgx-tight #dcat .pl .pill{padding-left:10px;padding-right:8px;gap:6px}
+#explorer.vgx-tight #dcat .pl .pill::before,#explorer.vgx-tight #dcat .pl .pill .dot,#explorer.vgx-tight #dcat .pl .pill i{display:none}
+#explorer.vgx-wrap #dcat .pl{flex-wrap:wrap;row-gap:8px}
+#explorer.vgx-wrap #dcat .pl .pill{flex:0 0 auto}
+@media (prefers-reduced-motion:reduce){#vgx-ph *{animation:none!important}#explorer.vx{animation:none}}
+</style>
+<script>
+/* Explore: start loading the article list at once (the theme otherwise waits for the page to go idle),
+   and keep a 6-hour copy in this browser so repeat visits open instantly */
+(function(){var K='vgx:feed1',U='/feeds/posts/summary?alt=json&max-results=150&redirect=false&start-index=1',c=null;
+try{c=JSON.parse(localStorage.getItem(K)||'null')}catch(e){c=null}
+var net=fetch(U,{credentials:'omit'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){try{localStorage.setItem(K,JSON.stringify({t:Date.now(),j:j}))}catch(e){}return j});
+window.__feed1=(c&&c.j&&Date.now()-c.t<216e5)?Promise.resolve(c.j):net;
+function fit(){var x=document.getElementById('explorer');if(!x||!x.classList.contains('vx'))return;var pl=x.querySelector('#dcat .pl');if(!pl)return;x.classList.remove('vgx-tight','vgx-wrap');if(pl.scrollWidth>pl.clientWidth+1){x.classList.add('vgx-tight');if(pl.scrollWidth>pl.clientWidth+1)x.classList.add('vgx-wrap')}}
+var fo=new MutationObserver(function(){var x=document.getElementById('explorer');if(x&&x.classList.contains('vx')){fo.disconnect();fit();addEventListener('resize',function(){clearTimeout(fit.t);fit.t=setTimeout(fit,150)})}});fo.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
+setTimeout(function(){var x=document.getElementById('explorer');if(!x||!x.classList.contains('vx'))document.documentElement.classList.add('vgx-slow')},9000);
+})();
+</script>
