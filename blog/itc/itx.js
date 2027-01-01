@@ -367,6 +367,7 @@
       case 'd80EEB': return [150000, 'Sec 132'];
       case 'intSav': return sr ? [50000, 'Sec 154'] : [10000, 'Sec 153'];
       case 'intFD': return sr ? [Math.max(0, 50000 - vVal('intSav')), 'Sec 154'] : [0, 'Sec 154'];
+      case 'oldTotal': var gA = window.__itcGA || 0; return gA > 0 ? [gA, 'gross salary'] : null;
     }
     return null;
   }
@@ -376,8 +377,11 @@
     if (c) {
       if (raw != null && raw > c[0] && v === c[0]) {
         if (k === 'intFD' && vAge() === 'below') return ['r', 'Allowed only at age 60+ (Sec 154). You entered ' + inr(raw) + '; ' + RS2 + '0 applied'];
+        if (k === 'oldTotal') return ['r', 'Over the limit: you entered ' + inr(raw) + '. Total deductions cannot exceed your gross salary of ' + inr(c[0]) + ', so ' + inr(c[0]) + ' is applied'];
         return ['r', 'Over the limit: you entered ' + inr(raw) + '; ' + c[1] + ' cap of ' + inr(c[0]) + ' applied'];
       }
+      if (v > c[0]) return ['r', k === 'oldTotal' ? 'More than your gross salary of ' + inr(c[0]) + '; only ' + inr(c[0]) + ' is used in the calculation' : 'Above the ' + c[1] + ' limit of ' + inr(c[0]) + '; only ' + inr(c[0]) + ' is used'];
+      if (k === 'oldTotal' && v) return ['g', 'Within your gross salary of ' + inr(c[0])];
       if (!v) return ['a', RS2 + '0 \u2013 not claimed. Leave it if it does not apply'];
       if (c[2]) return ['g', 'Fixed deduction of ' + inr(c[0]) + ' allowed (' + c[1] + ')'];
       if (v >= c[0]) return ['g', 'At the full ' + c[1] + ' limit of ' + inr(c[0])];
