@@ -200,11 +200,13 @@
   });
 
   /* ---------- tabs: calculator and reference sections shown one at a time ---------- */
-  var TABS = [['calc', 'calculator', '\ud83e\uddee', 'Calculator'], ['ttab', 'tax-table', '\ud83d\udccb', 'Tax Table'], ['adv', 'advance-tax', '\ud83d\udcb0', 'Advance Tax'], ['slab', 'tax-slabs', '\ud83c\udff7\ufe0f', 'Tax Slabs & Guide'], ['ded', 'deductions', '\ud83d\udcc2', 'Deductions'], ['due', 'due-dates', '\ud83d\udcc5', 'ITR Due Dates'], ['faq', 'faqs', '\u2753', 'FAQs']];
+  var TABS = [['calc', 'calculator', '\ud83e\uddee', 'Calculator'], ['ttab', 'tax-table', '\ud83d\udccb', 'Tax Table'], ['adv', 'advance-tax', '\ud83d\udcb0', 'Advance Tax'], ['slab', 'tax-guide', '\ud83d\udcd6', 'Tax Guide'], ['ded', 'deductions', '\ud83d\udcc2', 'Deductions'], ['due', 'due-dates', '\ud83d\udcc5', 'ITR Due Dates'], ['faq', 'faqs', '\u2753', 'FAQs']];
   var curTab = 'calc';
   function panelOf(el) {
     var id = el.id;
     if (id === 'itc-ttab') return 'ttab'; if (id === 'itc-advtax') return 'adv'; if (id === 'itc-ded') return 'ded'; if (id === 'itc-due') return 'due'; if (id === 'itc-faq' || id === 'itc-related') return 'faq';
+    if (id === 'itc-glance') return 'calc';
+    var h = el.querySelector('.h2'); if (h && /does not cover/i.test(h.textContent)) return 'calc';
     return 'slab';
   }
   function setTab(k, scroll) {
@@ -212,7 +214,7 @@
     $$('[data-itxt]', bar).forEach(function (b) { var on = b.getAttribute('data-itxt') === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
     var calc = k === 'calc';
     [$('.modes'), document.getElementById('itc-ws'), $('main.itc-res')].forEach(function (e) { if (e) e.classList.toggle('itx-hide', !calc); });
-    var gd = document.getElementById('itc-guide'); if (gd) { gd.classList.toggle('itx-hide', calc); [].forEach.call(gd.children, function (c) { c.classList.toggle('itx-hide', panelOf(c) !== k); }); }
+    var gd = document.getElementById('itc-guide'); if (gd) { [].forEach.call(gd.children, function (c) { c.classList.toggle('itx-hide', panelOf(c) !== k); }); }
     var t = TABS.filter(function (x) { return x[0] === k; })[0];
     if (scroll) try { history.replaceState(null, '', calc ? location.pathname + location.search : '#' + t[1]); } catch (x) {}
     if (scroll) { var top = bar.getBoundingClientRect().top + window.scrollY - 76; if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' }); }
