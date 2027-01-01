@@ -26,3 +26,11 @@ Live theme just before this update: `theme-live-2027-01-01e.xml`. Intro text was
 
 ## Update 6 (2027-01-01, 18:26): "In this article" two columns on all posts + highlighted Grid/List switch
 Live theme just before this update: `theme-live-2027-01-01f.xml`.
+
+## Update 7 – Income tax calculator page (2027-01-01)
+Page ID 8211101288998310910 (/p/payroll-income-tax-calculator-india.html).
+Added: section tabs (7), new vs old slab staircases, WhatsApp share / copy summary, Income-tax Act PDF card,
+rich Tax Table, Tax Slabs (all assessees), Advance Tax calculator (Sec 424/425), Deductions and ITR Due Dates cards,
+FAQs collapsed on the Calculator tab.
+Backup of the page before the change: blog/itc/calc-page-before-2027-01-01.html
+Rollback: open the page editor in HTML view, replace all content with the backup file, click Update.
