@@ -54,3 +54,8 @@ sidebar under the calculator on 1025-1439px laptops and sticky on wide screens (
 Backup before: blog/itc/calc-page-live-2027-01-01e.html
   (Follow-up same day: results bar now watches the results summary, so it stays hidden when results sit beside the inputs.
    Backup before the follow-up: blog/itc/calc-page-live-2027-01-01f.html)
+
+## Update 12 – Act reader on page + Print button removed (2027-01-01)
+"Read online" opens the Income-tax Act inside the page (PDF.js from cdnjs, PDF served from jsDelivr mirror of the GitHub file),
+with page jump, zoom, search and download. "Download PDF" downloads without leaving the page. Hero "Print" button removed.
+Backup before: blog/itc/calc-page-live-2027-01-01g.html
