@@ -304,14 +304,12 @@
   }
 
   /* ---------- tabs: calculator and reference sections shown one at a time ---------- */
-  var TABS = [['calc', 'calculator', '\ud83e\uddee', 'Calculator'], ['ttab', 'tax-table', '\ud83d\udccb', 'Tax Table'], ['slabs', 'tax-slabs', '\ud83c\udff7\ufe0f', 'Tax Slabs'], ['adv', 'advance-tax', '\ud83d\udcb0', 'Advance Tax'], ['slab', 'tax-guide', '\ud83d\udcd6', 'Tax Guide'], ['ded', 'deductions', '\ud83d\udcc2', 'Deductions'], ['due', 'due-dates', '\ud83d\udcc5', 'ITR Due Dates'], ['faq', 'faqs', '\u2753', 'FAQs']];
+  var TABS = [['calc', 'calculator', '\ud83e\uddee', 'Calculator'], ['ttab', 'tax-table', '\ud83d\udccb', 'Tax Table'], ['slabs', 'tax-slabs', '\ud83c\udff7\ufe0f', 'Tax Slabs'], ['adv', 'advance-tax', '\ud83d\udcb0', 'Advance Tax'], ['ded', 'deductions', '\ud83d\udcc2', 'Deductions'], ['due', 'due-dates', '\ud83d\udcc5', 'ITR Due Dates'], ['faq', 'faqs', '\u2753', 'FAQs']];
   var curTab = 'calc';
   function panelOf(el) {
     var id = el.id;
     if (id === 'itc-ttab') return 'ttab'; if (id === 'itc-slabs') return 'slabs'; if (id === 'itc-advtax') return 'adv'; if (id === 'itc-ded') return 'ded'; if (id === 'itc-due') return 'due'; if (id === 'itc-faq' || id === 'itc-related') return 'faq';
-    if (id === 'itc-glance') return 'calc';
-    var h = el.querySelector('.h2'); if (h && /does not cover/i.test(h.textContent)) return 'calc';
-    return 'slab';
+    return 'calc';
   }
   function setTab(k, scroll) {
     curTab = k; var bar = document.getElementById('itx-tabs'); if (!bar) return;
