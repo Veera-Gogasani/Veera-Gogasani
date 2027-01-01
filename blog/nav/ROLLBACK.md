@@ -39,3 +39,7 @@ Rollback: open the page editor in HTML view, replace all content with the backup
 Added green / amber / red input checks with notes and a summary bar (itx.js checks(), itx.css "input checks").
 Backup before this change: blog/itc/calc-page-live-2027-01-01b.html (restore it to undo only the input checks;
 restore blog/itc/calc-page-before-2027-01-01.html to undo all of today's calculator changes).
+
+## Update 9 – Single total capped at gross salary (2027-01-01)
+Old-regime "Single total" can no longer exceed gross annual salary (UI cap + engine cap + red input note).
+Backup before this change: blog/itc/calc-page-live-2027-01-01c.html
