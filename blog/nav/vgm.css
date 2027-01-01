@@ -174,3 +174,16 @@ body.nav-open{overflow:hidden}
 @media (max-width:359px){#lnav.vgm{padding:12px 10px 20px!important}#lnav.vgm .vgm-d{font-size:11px}#lnav.vgm .vgm-top>.vgm-i{width:32px;height:32px;padding:8px}#lnav.vgm .vgm-panel{margin-left:8px}#lnav.vgm .vgm-q a{font-size:12.8px!important;padding:10px!important}}
 @media (min-width:700px) and (max-width:1199px){#lnav.vgm{width:400px!important}#lnav.vgm .vgm-card:nth-child(3){display:flex}}
 @media (prefers-reduced-motion:reduce){#lnav.vgm *{animation:none!important;transition:none!important}}
+
+/* drawer: About Me + Portfolio buttons; hide duplicate top-header search (drawer has search) */
+@media (max-width:1199px){
+#lnav.vgm .lnav-me.vgm-me{flex-wrap:wrap;gap:10px;cursor:default}
+#lnav.vgm .lnav-me.vgm-me:active{transform:none}
+#lnav.vgm .vgm-mewho{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 100%;color:#fff!important;text-decoration:none!important;padding:0!important;background:none!important;min-height:0!important}
+#lnav.vgm .vgm-meb{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 100%}
+#lnav.vgm .vgm-meb .go{margin:0;justify-content:center;text-decoration:none!important;min-height:40px;padding:8px 10px!important;width:auto!important}
+#lnav.vgm .vgm-meb .go:active{transform:scale(.97)}
+#lnav.vgm .vgm-meb .vgm-pf{background:rgba(244,185,66,.1)!important;color:#F4B942!important;border:1px solid rgba(244,185,66,.65)}
+#lnav.vgm .vgm-meb .vgm-pf.on{background:#F4B942!important;color:#0B2545!important}
+.topbar .search{display:none!important}
+}

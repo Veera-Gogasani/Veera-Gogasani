@@ -68,7 +68,7 @@ var m=path.match(/^\/search\/label\/(.+)$/);if(m)cur=[m[1]];
 else if(/^\/\d{4}\/\d{2}\//.test(path))cur=[].map.call(document.querySelectorAll('a[rel="tag"]'),function(a){return a.textContent.trim()});
 if(cur.length){var hit=false;cats.forEach(function(li){if(hit)return;var main=(li.querySelector('.vgm-cards')||{getAttribute:function(){return ''}}).getAttribute('data-label'),tl=[].map.call(li.querySelectorAll('.vgm-topics a'),function(a){return a.getAttribute('data-l')||a.textContent.trim()});
  cur.forEach(function(c){if(c===main||tl.indexOf(c)>=0){hit=true;li.querySelector('summary').classList.add('vgm-on');[].forEach.call(li.querySelectorAll('.vgm-topics a'),function(a){if((a.getAttribute('data-l')||a.textContent.trim())===c)a.classList.add('on')})}})})}
-[].forEach.call(N.querySelectorAll('.vgm-lnk a'),function(a){if(a.pathname===location.pathname&&!a.hash)a.classList.add('on')});
+[].forEach.call(N.querySelectorAll('.vgm-lnk a,.vgm-pf'),function(a){if(a.pathname===location.pathname&&!a.hash)a.classList.add('on')});
 /* compact sticky bar after scrolling */
 var tk=0;function st(){tk=0;N.classList.toggle('vgm-stuck',window.scrollY>140)}
 window.addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(st)},{passive:true});st();

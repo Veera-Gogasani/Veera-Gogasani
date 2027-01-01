@@ -10,3 +10,7 @@ What changed (all other theme code untouched):
 3. Pinterest link added after GitHub in the top header and in Stay Connected.
 4. CSS between `/* VGM-NAV CSS START */` and `/* VGM-NAV CSS END */` at the end of `<b:skin>`.
 5. Script between `<!-- VGM-NAV JS START -->` and `<!-- VGM-NAV JS END -->` before `</body>`.
+
+## Update 2 (2027-01-01, 17:50): faster menu, Portfolio button, no header search on mobile
+Live theme just before this update: `theme-live-2027-01-01b.xml` (restore it to undo only this update).
+Original theme before any menu change: `theme-backup-2027-01-01.xml`.
