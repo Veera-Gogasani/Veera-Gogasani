@@ -59,3 +59,8 @@ Backup before: blog/itc/calc-page-live-2027-01-01e.html
 "Read online" opens the Income-tax Act inside the page (PDF.js from cdnjs, PDF served from jsDelivr mirror of the GitHub file),
 with page jump, zoom, search and download. "Download PDF" downloads without leaving the page. Hero "Print" button removed.
 Backup before: blog/itc/calc-page-live-2027-01-01g.html
+
+## Update 13 – Explore All Articles: fast loading (2027-01-01)
+Page ID 5405234522286553618. Added to the page content: early feed fetch (window.__feed1) with a 6-hour browser copy,
+a loading placeholder that swaps into the real filter panel, and category pills that fit one row (tight mode, wrap only if needed).
+Original page content: blog/explore/explore-page-before-2027-01-01b.html (restore it to undo everything).
