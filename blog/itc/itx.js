@@ -345,6 +345,117 @@
     setTab(start ? start[0] : 'calc', false);
   }
 
-  addShare(); addAct(); stair(); ttab(); slabs(); planner(); tabs();
-  var cm = document.getElementById('itc-cmp'); if (cm && window.MutationObserver) new MutationObserver(function () { stair(); ttab(); planner(); }).observe(cm, { childList: true });
+  /* ---------- input checks: green = valid, amber = zero / worth a look, red = over the legal limit (cap applied) ---------- */
+  var VRAW = {}, RS2 = '\u20b9';
+  function vAge() { var b = R.querySelector('[data-seg=age] button.on'); return b ? b.getAttribute('data-v') : 'below'; }
+  function vChk(k) { var e = R.querySelector('input[data-k=' + k + ']'); return !!(e && e.checked); }
+  function vSeg(k) { var b = R.querySelector('[data-seg=' + k + '] button.on'); return b ? b.getAttribute('data-v') : ''; }
+  function vVal(k) { var e = R.querySelector('input[data-k=' + k + ']'); return e ? num(e.value) : 0; }
+  function vCap(k) {
+    var sr = vAge() !== 'below';
+    switch (k) {
+      case 'd80C': return [150000, 'Sec 123'];
+      case 'd80CCD1B': return [50000, 'Sec 124(1B)'];
+      case 'd80Dself': return [sr ? 50000 : 25000, 'Sec 126'];
+      case 'd80Dpar': return [vChk('parSr') ? 50000 : 25000, 'Sec 126'];
+      case 'd80DD': return [vChk('ddSevere') ? 125000 : 75000, 'Sec 127', 1];
+      case 'd80DDB': return [vChk('ddbSr') ? 100000 : 40000, 'Sec 128'];
+      case 'd80U': return [vChk('uSevere') ? 125000 : 75000, 'Sec 152', 1];
+      case 'd24b': return [200000, 'Sec 22'];
+      case 'd80EE': return [50000, 'Sec 130'];
+      case 'd80EEA': return [150000, 'Sec 131'];
+      case 'd80EEB': return [150000, 'Sec 132'];
+      case 'intSav': return sr ? [50000, 'Sec 154'] : [10000, 'Sec 153'];
+      case 'intFD': return sr ? [Math.max(0, 50000 - vVal('intSav')), 'Sec 154'] : [0, 'Sec 154'];
+    }
+    return null;
+  }
+  var VOPT = { dOther: 1, d80E: 1, d80G: 1, lta: 1, rent: 1, oldTotal: 1 };
+  function vRule(k, v, el) {
+    var c = vCap(k), raw = VRAW[k];
+    if (c) {
+      if (raw != null && raw > c[0] && v === c[0]) {
+        if (k === 'intFD' && vAge() === 'below') return ['r', 'Allowed only at age 60+ (Sec 154). You entered ' + inr(raw) + '; ' + RS2 + '0 applied'];
+        return ['r', 'Over the limit: you entered ' + inr(raw) + '; ' + c[1] + ' cap of ' + inr(c[0]) + ' applied'];
+      }
+      if (!v) return ['a', RS2 + '0 \u2013 not claimed. Leave it if it does not apply'];
+      if (c[2]) return ['g', 'Fixed deduction of ' + inr(c[0]) + ' allowed (' + c[1] + ')'];
+      if (v >= c[0]) return ['g', 'At the full ' + c[1] + ' limit of ' + inr(c[0])];
+      var extra = k === 'd80C' && vChk('pfIn80C') ? '. Employee PF also counts in this limit' : '';
+      return ['g', 'Within limit \u2013 ' + inr(v) + ' of ' + inr(c[0]) + ' (' + c[1] + ')' + extra];
+    }
+    if (VOPT[k]) {
+      if (!v) return ['a', RS2 + '0 \u2013 not claimed. Leave it if it does not apply'];
+      if (k === 'rent' && v > 100000) return ['a', 'Rent above ' + RS2 + '1 lakh a year: give your employer the landlord\u2019s PAN'];
+      if (k === 'd80E') return ['g', 'No upper limit; allowed for up to 8 years'];
+      return ['g', 'Entered \u2013 ' + inr(v)];
+    }
+    switch (k) {
+      case 'amount':
+        if (!v) return ['r', 'Required \u2013 enter your salary to see the calculation'];
+        if (vSeg('basis') === 'ctc' && v < 60000) return ['a', 'This looks like a monthly figure. Switch to \u201cMonthly gross\u201d or enter the annual CTC'];
+        if (vSeg('basis') === 'gross' && v > 2500000) return ['a', 'This looks like an annual figure. Switch to \u201cAnnual CTC\u201d or enter the monthly gross'];
+        return ['g', 'Looks right'];
+      case 'target': return v ? ['g', 'Looks right'] : ['r', 'Required \u2013 enter the tax amount to work back from'];
+      case 'othInc': return v ? ['g', 'Taxed at your slab rate in both regimes'] : null;
+      case 'otherAllow': return v ? ['g', 'Fully taxable allowance'] : null;
+      case 'erNPS': return v ? ['g', 'Deduction capped at 14% of basic (new regime) or 10% (old)'] : null;
+      case 'basicPct':
+        if (v < 50) return ['a', 'Below 50%: under the Labour Codes, wages (basic + DA) should be at least 50% of pay, which affects PF and gratuity'];
+        return ['g', 'Meets the 50% wage rule'];
+      case 'pfPct':
+        if (v > 100) return ['r', 'Cannot exceed 100% of basic'];
+        if (v < 12) return ['a', 'Below the statutory 12% employee PF rate'];
+        return ['g', v > 12 ? 'Above 12%: the extra is voluntary PF (VPF)' : 'Statutory 12% rate'];
+      case 'pfAmt': return v ? ['g', 'Fixed yearly PF amount'] : ['a', RS2 + '0 \u2013 check the PF amount'];
+      case 'ptManual':
+        if (v > 300) return ['r', 'Too high: professional tax cannot exceed ' + RS2 + '2,500 a year (about ' + RS2 + '208 a month)'];
+        return v ? ['g', 'Within the ' + RS2 + '2,500 a year ceiling'] : ['a', RS2 + '0 \u2013 correct only if your state has no PT'];
+    }
+    return null;
+  }
+  function vHost(el) { var m = el.closest('.money'); return m || el; }
+  function vPaint(el, res) {
+    var host = vHost(el), inDed = el.parentNode && el.parentNode.classList.contains('ded'), note;
+    host.classList.remove('itx-vg', 'itx-va', 'itx-vr'); if (host !== el) el.classList.remove('itx-vg', 'itx-va', 'itx-vr');
+    if (inDed) { var lb = el.previousElementSibling; note = lb && lb.querySelector('.itx-vn'); if (!note && lb) { note = document.createElement('span'); note.className = 'itx-vn'; lb.appendChild(note); } }
+    else { note = el.__vn; if (!note) { note = document.createElement('div'); note.className = 'itx-vn'; host.parentNode.insertBefore(note, host.nextSibling); el.__vn = note; } }
+    if (!res) { if (note) { note.className = 'itx-vn'; note.textContent = ''; } return; }
+    var cls = { g: 'itx-vg', a: 'itx-va', r: 'itx-vr' }[res[0]];
+    host.classList.add('itx-v', cls); el.classList.add('itx-v', cls);
+    if (note) { note.className = 'itx-vn on ' + cls; note.innerHTML = '<i aria-hidden="true">' + ({ g: '\u2713', a: '!', r: '\u2715' })[res[0]] + '</i><b></b>'; note.querySelector('b').textContent = res[1]; note.setAttribute('role', res[0] === 'r' ? 'alert' : 'status'); }
+  }
+  function vPan() {
+    var p = document.getElementById('itc-ppan'), n = document.getElementById('itc-pname');
+    if (p) { var v = p.value.trim().toUpperCase(); vPaint(p, !v ? null : (/^[A-Z]{3}[PCHFATBLJG][A-Z][0-9]{4}[A-Z]$/.test(v) ? ['g', 'Valid PAN format'] : (v.length < 10 ? ['a', 'PAN has 10 characters \u2013 ' + v.length + ' entered'] : ['r', 'Not a valid PAN format (e.g. ABCDE1234F)']))); }
+    if (n) vPaint(n, n.value.trim() ? ['g', 'Shown on the PDF'] : ['a', 'Needed for the PDF']);
+  }
+  function vAll() {
+    $$('input[data-k]', R).forEach(function (el) {
+      if (el.type === 'checkbox' || el.type === 'range') return;
+      var k = el.getAttribute('data-k'), v = num(el.value);
+      if (VRAW[k] != null) { var c = vCap(k); if (!c || v !== c[0]) delete VRAW[k]; }
+      vPaint(el, vRule(k, v, el));
+    });
+    vPan();
+    var ok = R.querySelectorAll('.itx-vn.on.itx-vg').length, am = R.querySelectorAll('.itx-vn.on.itx-va').length, rd = R.querySelectorAll('.itx-vn.on.itx-vr').length, lg = document.getElementById('itx-vleg');
+    if (lg) lg.querySelector('.itx-vc').innerHTML = '<span class="g">' + ok + ' valid</span><span class="a">' + am + ' to check</span><span class="r">' + rd + ' over the limit</span>';
+  }
+  var vT = 0; function vQueue() { clearTimeout(vT); vT = setTimeout(vAll, 30); }
+  function checks() {
+    if (R.__itxv) return; R.__itxv = 1;
+    /* remember what was typed before the calculator trims it to the legal limit */
+    R.addEventListener('input', function (e) { var el = e.target, k = el.getAttribute && el.getAttribute('data-k'); if (k && vCap(k)) VRAW[k] = num(el.value); vQueue(); }, true);
+    R.addEventListener('change', vQueue, true); R.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-seg],[data-act]')) vQueue(); }, true);
+    R.addEventListener('focusout', vQueue, true);
+    var od = document.getElementById('itc-olddet'), host = od ? od.querySelector('summary') : null;
+    var lg = document.createElement('div'); lg.id = 'itx-vleg'; lg.className = 'itx-vleg noprint';
+    lg.innerHTML = '<div class="itx-vk"><span class="g"><i></i>Valid</span><span class="a"><i></i>Zero or worth a second look</span><span class="r"><i></i>Over the legal limit \u2013 cap applied</span></div><div class="itx-vc"></div>';
+    var ws = document.getElementById('itc-ws') || (R.querySelector('[data-k=amount]') || {}).closest && R.querySelector('[data-k=amount]').closest('.card');
+    if (host) host.parentNode.insertBefore(lg, host.nextSibling); else if (ws) ws.insertBefore(lg, ws.firstChild);
+    vAll();
+  }
+
+  addShare(); addAct(); stair(); ttab(); slabs(); planner(); tabs(); checks();
+  var cm = document.getElementById('itc-cmp'); if (cm && window.MutationObserver) new MutationObserver(function () { stair(); ttab(); planner(); vQueue(); }).observe(cm, { childList: true });
 })();
