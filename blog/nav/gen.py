@@ -2,11 +2,11 @@
 import json,html
 E_=html.escape
 CATS=[
- dict(k='fin',sub='Money, accounting & business numbers',label='Finance & Accounting',short='Finance',icon='calc',acc='#0E9F8E',desc='Practical finance, accounting and the numbers behind business decisions.',topics=['Money Talks','Compliance','Tech Simplified','MS Excel']),
- dict(k='tax',sub='GST, tax & statutory compliance',label='Taxation & Compliance',short='Taxation',icon='shield',acc='#F4B942',desc='GST, income tax and statutory compliance, explained clearly.',topics=['GST','Compliance','Money Talks','Business Unfiltered']),
- dict(k='tech',sub='AI, emerging tech & digital',label='Technology & AI',short='Technology',icon='cpu',acc='#1FB6D9',desc='AI and emerging technology, explained for business and everyday life.',topics=['Tech Simplified','Curiosity Lab','Human vs Machine','MS Excel','Digital marketing']),
- dict(k='biz',sub='Strategy, markets & global view',label='Business & Entrepreneurship',short='Business',icon='trend',acc='#5B9BFF',desc='Strategy, markets and entrepreneurship, with a global perspective.',topics=['Business Unfiltered','Money Talks','Digital marketing','World in Perspective','Career Compass']),
- dict(k='per',sub='Career, life & reflections',label='Personal Insights',short='Personal',icon='compass',acc='#F2766B',desc='Career lessons, reflections and life beyond work.',topics=['My Journey','Entertainment','Curiosity Lab','Career Compass','Resources','Mind Matters','Frankly Speaking','World in Perspective']),
+ dict(k='fin',sub='Money, accounting & business numbers',label='Finance & Accounting',short='Finance',icon='calc',acc='#0E9F8E',desc='Practical finance, accounting and the numbers behind business decisions.',topics=['Money Talks','MS Excel']),
+ dict(k='tax',sub='GST, tax & statutory compliance',label='Taxation & Compliance',short='Taxation',icon='shield',acc='#F4B942',desc='GST, income tax and statutory compliance, explained clearly.',topics=['GST','Compliance']),
+ dict(k='tech',sub='AI, emerging tech & digital',label='Technology & AI',short='Technology',icon='cpu',acc='#1FB6D9',desc='AI and emerging technology, explained for business and everyday life.',topics=['Human vs Machine','Tech Simplified','Curiosity Lab']),
+ dict(k='biz',sub='Strategy, markets & global view',label='Business & Entrepreneurship',short='Business',icon='trend',acc='#5B9BFF',desc='Strategy, markets and entrepreneurship, with a global perspective.',topics=['Business Unfiltered','World in Perspective','Digital marketing']),
+ dict(k='per',sub='Career, life & reflections',label='Personal Insights',short='Personal',icon='compass',acc='#F2766B',desc='Career lessons, reflections and life beyond work.',topics=['Mind Matters','Frankly Speaking','Career Compass','My Journey','Entertainment']),
 ]
 SOC=[('LinkedIn','https://www.linkedin.com/in/veeranjaneyulugogasani/','in'),('YouTube','https://www.youtube.com/user/gogasani2009/videos','yt'),('X (Twitter)','https://twitter.com/veera_gogasani','x'),('Facebook','https://www.facebook.com/gogasaniveerAnjaneyulu','fb'),('Instagram','https://www.instagram.com/veeranjaneyulugogasani/','ig'),('WhatsApp','https://wa.me/919618284889','wa'),('GitHub','https://github.com/Veera-Gogasani/','gh'),('Pinterest','https://in.pinterest.com/veera_gogasani/','pi')]
 SYM={
@@ -34,7 +34,7 @@ def build():
     s=['<nav aria-label="Main" class="lnav vgm" id="lnav">',
     '<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>'+''.join('<symbol id="vgm-%s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">%s</symbol>'%(k,v) for k,v in SYM.items())+'</defs></svg>',
     '<div class="lnav-in">',
-    '<a class="lnav-me" href="/p/aboutme.html"><span aria-hidden="true" class="vgp2"></span><span class="who"><b>Veeranjaneyulu Gogasani</b><small>Finance &amp; Accounting Manager</small></span><span class="go">About Me '+ic('arrow','i')+'</span></a>',
+    '<div class="lnav-me vgm-me"><a class="vgm-mewho" href="/p/aboutme.html"><span aria-hidden="true" class="vgp2"></span><span class="who"><b>Veeranjaneyulu Gogasani</b><small>Finance &amp; Accounting Manager</small></span></a><div class="vgm-meb"><a class="go" href="/p/aboutme.html">About Me '+ic('arrow','i')+'</a><a class="go vgm-pf" href="/p/portfolio.html">'+ic('brief','i')+' Portfolio</a></div></div>',
     '<form action="/search" class="vgm-sf" method="get" role="search"><label class="vgm-sr" for="vgm-q">Search articles</label>'+ic('search')+'<input id="vgm-q" name="q" placeholder="Search articles, tools, topics…" type="search" autocomplete="off"/><button type="submit">Go</button></form>',
     '<ul class="vgm-bar">',
     '<li><a class="on-home vgm-top" href="/">'+ic('home')+'<span>Home</span></a></li>']

@@ -29,7 +29,7 @@ function render(l,ps,force){cats.forEach(function(li){var box=li.querySelector('
  var ico=(li.querySelector('.vgm-badge use')||{getAttribute:function(){return ''}}).getAttribute('href');
  [].forEach.call(box.querySelectorAll('.vgm-sk,.vgm-card'),function(s){s.remove()});
  box.insertAdjacentHTML('afterbegin',ps.slice(0,3).map(function(p,i){return card(p,i,ico)}).join(''))})}
-function counts(c){cats.forEach(function(li){[].forEach.call(li.querySelectorAll('.vgm-topics a[data-l]'),function(a){var n=c[a.getAttribute('data-l')];if(n)a.querySelector('.vgm-n').textContent=n});
+function counts(c){[].forEach.call(document.querySelectorAll('[data-vgc]'),function(e){var n=c[e.getAttribute('data-vgc')];if(n)e.textContent=n});cats.forEach(function(li){[].forEach.call(li.querySelectorAll('.vgm-topics a[data-l]'),function(a){var n=c[a.getAttribute('data-l')];if(n)a.querySelector('.vgm-n').textContent=n});
  var b=li.querySelector('.vgm-cards'),all=li.querySelector('.vgm-all');if(b&&all){var n=c[b.getAttribute('data-label')];if(n)all.firstChild.nodeValue='Explore all '+n+' articles '}})}
 function prefetch(){if(started)return;started=true;
  labels().forEach(function(l){getFeat(l).then(function(v){render(l,v)}).catch(function(){})});
