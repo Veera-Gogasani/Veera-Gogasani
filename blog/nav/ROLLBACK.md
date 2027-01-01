@@ -47,3 +47,8 @@ Backup before this change: blog/itc/calc-page-live-2027-01-01c.html
 ## Update 10 – Other allowances cap + note alignment (2027-01-01)
 "Other taxable allowances (monthly)" can no longer exceed the special allowance left after basic and HRA (UI cap,
 engine cap, input note). Basic-salary check note now sits below the field. Backup before: blog/itc/calc-page-live-2027-01-01d.html
+
+## Update 11 – Calculator UI/UX audit fixes (2027-01-01)
+Hero buttons, tabs layout, neutral inputs, hidden-field checks, limit restore, mobile results bar,
+sidebar under the calculator on 1025-1439px laptops and sticky on wide screens (page-level CSS, this page only).
+Backup before: blog/itc/calc-page-live-2027-01-01e.html
