@@ -68,3 +68,8 @@ Original page content: blog/explore/explore-page-before-2027-01-01b.html (restor
 ## Update 14 – Mobile menu drawer scrolling (2027-01-01)
 Theme: drawer fixed to screen height (100dvh) with inner scrolling below 1200px, and opened sections scroll into view.
 Backup before: blog/nav/theme-live-2027-01-01g.xml (intermediate save: theme-new-2027-01-01h.xml; final: theme-new-2027-01-01i.xml).
+
+## Update 15 – Mobile menu: close button, no Quick links, one-row socials, page overflow fix (2027-01-01)
+Theme: X close button beside the open drawer, drawer width min(336px,84vw), Quick links removed from the drawer,
+drawer socials always one row, sidebar "Stay Connected" icons one row under 1024px (fixed 50px page overflow on phones).
+Backup before: blog/nav/theme-new-2027-01-01i.xml (live theme before this save). Saved: theme-new-2027-01-01l.xml
