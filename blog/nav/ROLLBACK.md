@@ -23,3 +23,6 @@ Live theme just before this update: `theme-live-2027-01-01d.xml`. The added CSS/
 
 ## Update 5 (2027-01-01, 18:20): Explore page Refine row (topics + date) and one-line intro
 Live theme just before this update: `theme-live-2027-01-01e.xml`. Intro text was changed in the Explore All Articles page (ID 5405234522286553618); old page HTML saved as `explore-page-before-2027-01-01.html`.
+
+## Update 6 (2027-01-01, 18:26): "In this article" two columns on all posts + highlighted Grid/List switch
+Live theme just before this update: `theme-live-2027-01-01f.xml`.
