@@ -61,5 +61,5 @@ html.itx-pvon,html.itx-pvon body{overflow:hidden}
 #itx-pdfv .pv-load a{color:#E3C06A}
 #itx-pdfv .pv-spin{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#2BB3A3;animation:itxspin .8s linear infinite}
 @keyframes itxspin{to{transform:rotate(360deg)}}
-@media (max-width:760px){#itx-pdfv .pv-bar{padding:8px 10px}#itx-pdfv .pv-t span{display:none}#itx-pdfv .pv-t b{font-size:14px}#itx-pdfv .pv-c{width:100%;justify-content:space-between;gap:6px}#itx-pdfv .pv-b span{display:none}#itx-pdfv .pv-b{padding:0;width:36px}#itx-pdfv .pv-z span{min-width:38px}#itx-pdfv .pv-pg span{display:none}#itx-pdfv .pv-x{position:absolute;top:8px;right:10px}#itx-pdfv .pv-body{padding:8px 6px 30px}}
+@media (max-width:760px){#itx-pdfv .pv-bar{padding:8px 10px}#itx-pdfv .pv-t span{display:none}#itx-pdfv .pv-t b{font-size:14px}#itx-pdfv .pv-c{width:100%;justify-content:space-between;gap:6px;flex-wrap:nowrap}#itx-pdfv .pv-z span{display:none}#itx-pdfv button{min-width:32px;height:32px;padding:0 6px}#itx-pdfv .pv-pg input{width:46px}#itx-pdfv .pv-b span{display:none}#itx-pdfv .pv-b{padding:0;width:36px}#itx-pdfv .pv-pg span{display:none}#itx-pdfv .pv-x{position:absolute;top:8px;right:10px}#itx-pdfv .pv-body{padding:8px 6px 30px}}
 @media print{#itx-pdfv{display:none!important}}
