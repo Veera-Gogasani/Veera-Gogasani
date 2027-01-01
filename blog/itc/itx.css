@@ -250,3 +250,12 @@
 @container itc (max-width:980px){#itc .itx-sg.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container itc (max-width:760px){#itc .itx-sg.g3{grid-template-columns:1fr 1fr}}
 @container itc (max-width:520px){#itc table.itx-tt th:nth-child(4),#itc table.itx-tt td:nth-child(4){display:none}#itc .itx-tt .itx-dv small{display:none}#itc .itx-tk b{font-size:17px}#itc .itx-sg.g3,#itc .itx-sg.g4{grid-template-columns:1fr}#itc .itx-sg.g1 .itx-ld{gap:4px}#itc .itx-sg.g1 .itx-lr span{font-size:9.5px}#itc .itx-sg.g1 .itx-lr b{font-size:12px}#itc table.itx-tt th:nth-child(5),#itc table.itx-tt td:nth-child(5){display:none}#itc .itx-tt td small{font-size:10px}}
+/* FAQs collapsed on the Calculator tab */
+#itc .itx-fqt{display:none}
+#itc #itc-faq.itx-col .itx-fqt{display:inline-flex;align-items:center;gap:8px;margin:10px 0 2px;min-height:42px;padding:0 16px;border:1px solid #D3DCE8;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(11,31,58,.06);font:700 13.5px Inter,Arial,sans-serif;color:var(--nv);cursor:pointer}
+#itc #itc-faq.itx-col .itx-fqt:hover{border-color:var(--tl);color:var(--tl2)}
+#itc .itx-fqt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+#itc #itc-faq.itx-open .itx-fqt svg{transform:rotate(180deg)}
+#itc #itc-faq.itx-col:not(.itx-open) details{display:none}
+#itc #itc-faq.itx-col.itx-open .itx-fqt{margin-bottom:10px}
+@media print{#itc .itx-fqt{display:none!important}}

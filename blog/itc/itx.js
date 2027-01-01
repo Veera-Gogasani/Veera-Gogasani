@@ -316,12 +316,20 @@
     $$('[data-itxt]', bar).forEach(function (b) { var on = b.getAttribute('data-itxt') === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
     var calc = k === 'calc';
     [$('.modes'), document.getElementById('itc-ws'), $('main.itc-res')].forEach(function (e) { if (e) e.classList.toggle('itx-hide', !calc); });
-    var gd = document.getElementById('itc-guide'); if (gd) { [].forEach.call(gd.children, function (c) { c.classList.toggle('itx-hide', panelOf(c) !== k); }); }
+    var gd = document.getElementById('itc-guide'); if (gd) { [].forEach.call(gd.children, function (c) { c.classList.toggle('itx-hide', panelOf(c) !== k && !(calc && c.id === 'itc-faq')); }); }
+    var fq = document.getElementById('itc-faq'); if (fq) { faqToggle(fq); fq.classList.toggle('itx-col', calc); if (!calc) fq.classList.remove('itx-open'); faqLabel(fq); }
     var t = TABS.filter(function (x) { return x[0] === k; })[0];
     if (scroll) try { history.replaceState(null, '', calc ? location.pathname + location.search : '#' + t[1]); } catch (x) {}
     if (scroll) { var top = bar.getBoundingClientRect().top + window.scrollY - 76; if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' }); }
     if (k === 'adv') planner(); if (k === 'ttab') ttab();
   }
+  function faqToggle(fq) {
+    if (fq.querySelector('.itx-fqt')) return; var n = fq.querySelectorAll('details').length, h = fq.querySelector('.h2');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'itx-fqt'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('data-n', n);
+    if (h) h.parentNode.insertBefore(b, h.nextSibling); else fq.insertBefore(b, fq.firstChild);
+    b.addEventListener('click', function () { fq.classList.toggle('itx-open'); faqLabel(fq); if (!fq.classList.contains('itx-open')) { var t = fq.getBoundingClientRect().top; if (t < 0) window.scrollTo({ top: t + window.scrollY - 80, behavior: 'smooth' }); } });
+  }
+  function faqLabel(fq) { var b = fq.querySelector('.itx-fqt'); if (!b) return; var open = fq.classList.contains('itx-open'); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.innerHTML = '<span>' + (open ? 'Hide questions' : 'Show all ' + b.getAttribute('data-n') + ' questions') + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'; }
   function tabs() {
     if (document.getElementById('itx-tabs')) return; var hero = $('.hero'); if (!hero) return;
     var bar = document.createElement('nav'); bar.id = 'itx-tabs'; bar.className = 'itx-tabs noprint'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Calculator and tax reference');
