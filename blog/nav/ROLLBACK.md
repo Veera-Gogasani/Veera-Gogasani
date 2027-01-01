@@ -52,3 +52,5 @@ engine cap, input note). Basic-salary check note now sits below the field. Backu
 Hero buttons, tabs layout, neutral inputs, hidden-field checks, limit restore, mobile results bar,
 sidebar under the calculator on 1025-1439px laptops and sticky on wide screens (page-level CSS, this page only).
 Backup before: blog/itc/calc-page-live-2027-01-01e.html
+  (Follow-up same day: results bar now watches the results summary, so it stays hidden when results sit beside the inputs.
+   Backup before the follow-up: blog/itc/calc-page-live-2027-01-01f.html)
