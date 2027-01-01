@@ -129,7 +129,7 @@
     $('tbody', card).innerHTML = h; var mb = $('.itx-more', card); if (mb) mb.hidden = showAll;
   }
   function ttLine(tr) { var ti = +tr.getAttribute('data-ti'), age = ageNow(), n = ITC.taxOn(ti, 'new', age).total, o = ITC.taxOn(ti, 'old', age).total; return 'Taxable income ' + inr(ti) + ' \u2192 tax ' + inr(n) + ' (new regime) \u00b7 ' + inr(o) + ' (old regime), Tax Year 2026\u201327 \u2013 ' + PAGE; }
-  function copyText(s, ok) { var done = function () { if (ok) { ok.textContent = 'Copied \u2713 ' + s.split(' \u2013 ')[0]; setTimeout(function () { ok.textContent = ''; }, 3000); } }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done, function () { fallback(s); done(); }); else { fallback(s); done(); } }
+  function copyText(s, ok, lab) { var done = function () { if (ok) { ok.textContent = 'Copied \u2713 ' + (lab || s.split(' \u2013 ')[0]); setTimeout(function () { ok.textContent = ''; }, 3000); } }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done, function () { fallback(s); done(); }); else { fallback(s); done(); } }
   R.addEventListener('click', function (e) {
     var tr = e.target.closest && e.target.closest('#itc-ttab tbody tr'); if (tr) { $$('#itc-ttab tr.sel').forEach(function (x) { x.classList.remove('sel'); }); tr.classList.add('sel'); copyText(ttLine(tr), $('#itc-ttab .itx-ttok')); return; }
     var m = e.target.closest && e.target.closest('[data-itx="ttmore"]'); if (m) { showAll = true; ttab(); }
@@ -147,50 +147,100 @@
     var tw = $('#itc-ttab .itx-tw'); tw.scrollTop = tr.offsetTop - tw.clientHeight / 2;
   });
 
-  /* ---------- advance tax planner ---------- */
-  var P = { tax: null, tds: null, paid: [0, 0, 0, 0], edited: false };
-  var DUE = [['15 June 2026', 0.15, 0.03, 0.12], ['15 September 2026', 0.45, 0.03, 0.36], ['15 December 2026', 0.75, 0.03, 0], ['15 March 2027', 1, 0.01, 0]];
-  function fromCalc() {
-    var t = num(kv('k4')), k3 = $('.kpi.k3 .kc'), tds = k3 ? num((k3.textContent.match(/\u20b9[\d,]+/) || [''])[0]) : 0;
-    return { tax: t, tds: Math.min(tds, t) };
+  /* ---------- advance tax calculator (Sec 403-408, interest Sec 424 / 425) ---------- */
+  var P = { rg: null, tax: null, tds: null, inst: [0, 0, 0, 0], date: '2027-07-31', edited: false };
+  var DUE = [['15 Jun 2026', '15 June 2026', 0.15, 3, 0.12], ['15 Sep 2026', '15 September 2026', 0.45, 3, 0.36], ['15 Dec 2026', '15 December 2026', 0.75, 3, 0], ['15 Mar 2027', '15 March 2027', 1, 1, 0]];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function regTax(rg) { var regs = $$('#itc-cmp .cmp .reg .t'); return regs.length === 2 ? num(regs[rg === 'new' ? 0 : 1].textContent) : num(kv('k4')); }
+  function fromCalc(rg) {
+    var total = regTax(rg), extra = num(strip('Extra tax on other income'));
+    return { tax: total, tds: Math.max(0, Math.min(total, total - extra)) };
   }
   function fmt(x) { return x ? Math.round(x).toLocaleString('en-IN') : ''; }
+  function monthsTo(d) { var p = String(d || '').split('-'); if (p.length < 3) return 0; var y = +p[0], m = +p[1]; if (y < 2027 || (y === 2027 && m < 4)) return 0; return (y - 2027) * 12 + (m - 4) + 1; }
+  function badge(cls, t) { return '<span class="itx-st-b ' + cls + '">' + t + '</span>'; }
   function planner() {
     var card = document.getElementById('itc-advtax'); if (!card) return;
     var box = $('.itx-pl', card);
-    if (!box) { box = document.createElement('div'); box.className = 'itx-pl noprint'; var sub = $('.sub', card); card.insertBefore(box, sub ? sub.nextSibling : card.firstChild);
-      box.innerHTML = '<div class="itx-plh"><b>Advance tax planner</b><span>Filled in from your Calculator tab results \u2013 change any amount</span></div>' +
-        '<div class="itx-pg"><label>Total tax for the year<input data-pl="tax" inputmode="numeric" type="text"></label><label>TDS / TCS for the year<input data-pl="tds" inputmode="numeric" type="text"></label><div class="itx-net"><span>Advance tax payable</span><b data-pl="net"></b></div></div>' +
-        '<div class="itx-pmsg"></div><div class="tw"><table class="gt itx-pt"><thead><tr><th>Due date</th><th class="r">Pay by then (cumulative)</th><th class="r">This instalment</th><th class="r">Paid so far <small>cumulative</small></th><th class="r">Sec 425 interest</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>' +
-        '<p class="itx-pn"></p><div class="itx-pa"><button class="btn" type="button" data-itx="plreset">Refill from calculator</button></div>';
+    if (!box) {
+      box = document.createElement('div'); box.className = 'itx-pl noprint'; var sub = $('.sub', card); card.insertBefore(box, sub ? sub.nextSibling : card.firstChild);
+      box.innerHTML =
+        '<div class="itx-plh"><div><b>Advance tax calculator</b><span>Auto-filled from your Calculator tab results \u2013 change any amount</span></div><div class="itx-rgt" role="group" aria-label="Regime"><button type="button" data-plrg="new">New regime</button><button type="button" data-plrg="old">Old regime</button></div></div>' +
+        '<div class="itx-step"><i>1</i><b>Your tax and payments</b></div>' +
+        '<div class="itx-pg"><label>Total tax for the year<input data-pl="tax" inputmode="numeric" type="text"></label><label>Less: TDS / TCS for the year<input data-pl="tds" inputmode="numeric" type="text"></label><label>Date you will pay the balance<input data-pl="date" type="date" min="2027-04-01" max="2030-03-31"><small>Sec 424 interest runs up to this date (e.g. when you file)</small></label></div>' +
+        '<div class="itx-ig">' + DUE.map(function (d, i) { return '<label><span>Paid on or before <b>' + d[0] + '</b></span><input data-pi="' + i + '" inputmode="numeric" type="text" placeholder="0"></label>'; }).join('') + '</div>' +
+        '<div class="itx-tiles"></div>' +
+        '<div class="itx-pmsg"></div>' +
+        '<div class="itx-body"><div class="itx-step"><i>2</i><b>Instalment schedule</b><span>Sec 408 (formerly 211)</span></div><div class="itx-tl"></div>' +
+        '<div class="tw"><table class="gt itx-pt"><thead><tr><th>Instalment</th><th class="r">Cumulative due</th><th class="r">Paid (cumulative)</th><th class="r">Shortfall / excess</th><th>Status</th><th class="r">Sec 425 interest</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>' +
+        '<div class="itx-step"><i>3</i><b>Interest under Sec 425 and Sec 424</b></div><div class="itx-ints"></div></div>' +
+        '<details class="itx-law"><summary>Legal basis \u2013 Income-tax Act, 2025</summary><div class="tw"><table class="gt"><thead><tr><th>Section</th><th>Rule for Tax Year 2026\u201327</th></tr></thead><tbody>' +
+        '<tr><td><b>Sec 403</b><small>formerly 207</small></td><td>Advance tax is payable on current income. A resident aged 60 or more with no business or professional income is not liable.</td></tr>' +
+        '<tr><td><b>Sec 404</b><small>formerly 208</small></td><td>Payable only if the tax for the year is \u20b910,000 or more.</td></tr>' +
+        '<tr><td><b>Sec 405</b><small>formerly 209</small></td><td>Advance tax = tax on estimated income minus TDS/TCS on that income.</td></tr>' +
+        '<tr><td><b>Sec 408</b><small>formerly 211</small></td><td>15% by 15 June, 45% by 15 September, 75% by 15 December, 100% by 15 March. Presumptive-income cases pay 100% by 15 March. Anything paid by 31 March counts for the year.</td></tr>' +
+        '<tr><td><b>Sec 425</b><small>formerly 234C</small></td><td>1% a month on the shortfall: 3 months for each of the first three instalments, 1 month for the last. No interest if 12% is paid by 15 June and 36% by 15 September. No interest on a shortfall caused by capital gains, lottery-type income, first-year business income or dividends, if the tax on them is paid in the remaining instalments.</td></tr>' +
+        '<tr><td><b>Sec 424</b><small>formerly 234B</small></td><td>If advance tax paid is less than 90% of the assessed tax (tax less TDS/TCS), 1% a month or part of a month on the shortfall, from 1 April 2027 to the date the balance is paid or the tax is assessed.</td></tr>' +
+        '</tbody></table></div></details>' +
+        '<div class="itx-pa"><button class="btn" type="button" data-itx="plreset">Refill from calculator</button><button class="btn wa" type="button" data-itx="plwa">' + WA + 'Share plan on WhatsApp</button><button class="btn" type="button" data-itx="plcopy">' + CP + 'Copy plan</button><span class="itx-ok" aria-live="polite"></span></div>';
     }
-    if (!P.edited || P.tax === null) { var f = fromCalc(); P.tax = f.tax; P.tds = f.tds; }
-    var tIn = $('[data-pl="tax"]', box), dIn = $('[data-pl="tds"]', box);
-    if (document.activeElement !== tIn) tIn.value = fmt(P.tax); if (document.activeElement !== dIn) dIn.value = fmt(P.tds);
-    var net = Math.max(0, P.tax - P.tds), msg = $('.itx-pmsg', box), age = ageNow(), rows = '', tot = 0, prevReq = 0;
-    $('[data-pl="net"]', box).textContent = inr(net);
-    var senior = age === '60' || age === '80';
-    if (net < 10000) { msg.className = 'itx-pmsg good'; msg.innerHTML = '\u2713 <b>No advance tax needed.</b> Tax payable after TDS/TCS is below \u20b910,000 (Sec 404, formerly 208). Pay any balance as self-assessment tax before filing your return.'; }
-    else if (senior) { msg.className = 'itx-pmsg good'; msg.innerHTML = '\u2713 <b>Senior citizen:</b> a resident aged 60 or more with no business or professional income does not have to pay advance tax (Sec 403(3), formerly 207). Pay the balance as self-assessment tax before filing. The schedule below applies only if you have business income.'; }
-    else { msg.className = 'itx-pmsg'; msg.innerHTML = 'Pay <b>' + inr(net) + '</b> in four instalments on the income tax portal (e-Pay Tax \u2192 Advance Tax). Enter what you have paid to see any interest.'; }
+    if (!P.rg) P.rg = selReg();
+    if (!P.edited || P.tax === null) { var f = fromCalc(P.rg); P.tax = f.tax; P.tds = f.tds; }
+    var ae = document.activeElement, set = function (sel, v) { var el = $(sel, box); if (el && el !== ae) el.value = v; };
+    set('[data-pl="tax"]', Math.round(P.tax || 0).toLocaleString('en-IN')); set('[data-pl="tds"]', Math.round(P.tds || 0).toLocaleString('en-IN')); set('[data-pl="date"]', P.date);
+    P.inst.forEach(function (v, i) { set('[data-pi="' + i + '"]', fmt(v)); });
+    $$('[data-plrg]', box).forEach(function (b) { var on = b.getAttribute('data-plrg') === P.rg; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    var net = Math.max(0, P.tax - P.tds), age = ageNow(), senior = age === '60' || age === '80', need = net >= 10000 && !senior;
+    var cum = 0, i425 = 0, rows = '', tl = '', work = [];
     DUE.forEach(function (d, i) {
-      var req = net * d[1], inst = req - prevReq, paid = P.paid[i] || 0, short = Math.max(0, req - paid), safe = d[3] && paid >= net * d[3], intr = net >= 10000 && !senior && !safe ? short * d[2] : 0;
-      tot += intr; prevReq = req;
-      rows += '<tr><td><b>' + d[0] + '</b><small>' + Math.round(d[1] * 100) + '% of the year</small></td><td class="r">' + inr(req) + '</td><td class="r">' + inr(inst) + '</td><td class="r"><input data-pi="' + i + '" inputmode="numeric" type="text" value="' + fmt(paid) + '" placeholder="0" aria-label="Advance tax paid by ' + d[0] + '"></td><td class="r' + (intr ? ' due' : '') + '">' + (intr ? inr(intr) + '<small>' + Math.round(d[2] * 100) + '% on ' + inr(short) + '</small>' : (short && safe ? '<small>Nil \u2013 ' + Math.round(d[3] * 100) + '% paid</small>' : '\u2713 Nil')) + '</td></tr>';
+      cum += +P.inst[i] || 0; var req = net * d[2], diff = cum - req, safe = d[4] && cum >= net * d[4], short = Math.max(0, req - cum), intr = need && !safe ? Math.round(short * d[3] / 100) : 0;
+      i425 += intr; if (intr) work.push([d[0], short, d[3], intr]);
+      var st = diff >= 0 ? (diff > 0.5 ? badge('ex', '\u2191 Excess') : badge('ok', '\u2713 On track')) : safe ? badge('ok', '\u2713 Safe limit') : badge('sh', '\u26a0 Short');
+      rows += '<tr><td><b>' + ['1st', '2nd', '3rd', '4th'][i] + ' \u00b7 ' + d[0] + '</b><small>' + Math.round(d[2] * 100) + '% cumulative</small></td><td class="r">' + inr(req) + '</td><td class="r">' + inr(cum) + '</td><td class="r ' + (diff < 0 ? 'neg' : 'pos') + '">' + (diff < 0 ? '(' + inr(-diff) + ')' : inr(diff)) + '</td><td>' + st + '</td><td class="r' + (intr ? ' due' : '') + '">' + (intr ? inr(intr) + '<small>' + d[3] + '% \u00d7 ' + inr(short) + '</small>' : '\u2013') + '</td></tr>';
+      var pct = req ? Math.min(100, cum / req * 100) : 100;
+      tl += '<div class="itx-ts ' + (diff >= 0 || safe ? 'ok' : 'sh') + '"><div class="itx-td"><b>' + d[0] + '</b><span>' + Math.round(d[2] * 100) + '%</span></div><div class="itx-tb"><i style="width:' + pct.toFixed(1) + '%"></i></div><div class="itx-tv">' + inr(cum) + ' <small>of ' + inr(req) + '</small></div></div>';
     });
-    $('tbody', box).innerHTML = rows; var need = net >= 10000 && !senior; $('.itx-pt', box).closest('.tw').hidden = !need; $('.itx-pn', box).hidden = !need;
-    $('tfoot', box).innerHTML = '<tr><td colspan="4"><b>Estimated interest under Sec 425</b> (formerly 234C)</td><td class="r"><b>' + inr(tot) + '</b></td></tr>';
-    var paidAll = Math.max.apply(null, P.paid.map(function (x) { return +x || 0; })), short90 = net >= 10000 && !senior && paidAll < 0.9 * net ? net - paidAll : 0;
-    $('.itx-pn', box).innerHTML = short90 ? '<b>Sec 424</b> (formerly 234B): advance tax paid by 31 March 2027 (' + inr(paidAll) + ') is below 90% of ' + inr(net) + '. Interest of 1% a month runs on ' + inr(short90) + ' from 1 April 2027 \u2013 about <b>' + inr(short90 * 0.04) + '</b> if you pay with your return in July 2027 (4 months).' : 'Sec 424 (formerly 234B) interest does not apply once at least 90% of the tax is paid by 31 March 2027.';
+    var paid = cum, assessed = net, base424 = need && paid < 0.9 * assessed ? assessed - paid : 0, mths = monthsTo(P.date), i424 = Math.round(base424 * mths / 100);
+    var tiles = [['Tax for the year', inr(P.tax), ''], ['Less TDS / TCS', inr(P.tds), ''], ['Advance tax payable', inr(net), 'k'], ['Paid so far', inr(paid), paid >= net && net ? 'g' : ''], ['Interest Sec 425', inr(need ? i425 : 0), i425 && need ? 'r' : ''], ['Interest Sec 424', inr(need ? i424 : 0), i424 && need ? 'r' : ''], ['Total interest', inr(need ? i425 + i424 : 0), (i425 + i424) && need ? 'r k2' : 'k2']];
+    $('.itx-tiles', box).innerHTML = tiles.map(function (t) { return '<div class="itx-ti ' + t[2] + '"><span>' + t[0] + '</span><b>' + t[1] + '</b></div>'; }).join('');
+    var msg = $('.itx-pmsg', box);
+    if (net < 10000) { msg.className = 'itx-pmsg good'; msg.innerHTML = '\u2713 <b>No advance tax needed.</b> Tax payable after TDS/TCS is ' + inr(net) + ', below \u20b910,000 (Sec 404). Pay any balance as self-assessment tax before filing your return.'; }
+    else if (senior) { msg.className = 'itx-pmsg good'; msg.innerHTML = '\u2713 <b>Senior citizen:</b> a resident aged 60 or more with no business or professional income does not pay advance tax (Sec 403(3)). Pay ' + inr(net) + ' as self-assessment tax before filing. The schedule applies only if you have business income.'; }
+    else if (i425 + i424 === 0 && paid >= net) { msg.className = 'itx-pmsg good'; msg.innerHTML = '\u2713 <b>All instalments paid on time.</b> No interest under Sec 424 or Sec 425.'; }
+    else if (paid >= net) { msg.className = 'itx-pmsg'; msg.innerHTML = '\u2713 <b>Full advance tax paid</b>, but one or more instalments were late or short \u2013 interest under Sec 425 is <b>' + inr(i425) + '</b>. Pay it with your self-assessment tax before filing.'; }
+    else { msg.className = 'itx-pmsg'; msg.innerHTML = 'Pay <b>' + inr(net) + '</b> in four instalments on the income tax portal (e-Pay Tax \u2192 Advance Tax): ' + DUE.map(function (d, i) { return '<b>' + inr(net * d[2] - (i ? net * DUE[i - 1][2] : 0)) + '</b> by ' + d[0]; }).join(', ') + '.'; }
+    $('.itx-body', box).hidden = !need;
+    $('.itx-tl', box).innerHTML = tl;
+    $('tbody', box).innerHTML = rows;
+    $('tfoot', box).innerHTML = '<tr><td><b>Total</b></td><td class="r"><b>' + inr(net) + '</b></td><td class="r"><b>' + inr(paid) + '</b></td><td class="r ' + (paid < net ? 'neg' : 'pos') + '"><b>' + (paid < net ? '(' + inr(net - paid) + ')' : inr(paid - net)) + '</b></td><td></td><td class="r"><b>' + inr(i425) + '</b></td></tr>';
+    var c425 = '<div class="itx-ic"><div class="itx-ih"><span><b>Sec 425</b> \u2013 deferment of instalments</span><em>' + inr(i425) + '</em></div>' + (work.length ? '<ul>' + work.map(function (w) { return '<li><span>' + w[0] + '</span>' + w[2] + '% \u00d7 ' + inr(w[1]) + ' <b>' + inr(w[3]) + '</b></li>'; }).join('') + '</ul>' : '<p>\u2713 No instalment is short \u2013 no interest.</p>') + '</div>';
+    var months = '', y = 2027, m = 3; for (var k = 0; k < Math.min(mths, 36); k++) { months += '<i>' + MON[m] + ' ' + String(y).slice(2) + '</i>'; m++; if (m > 11) { m = 0; y++; } }
+    var c424 = '<div class="itx-ic"><div class="itx-ih"><span><b>Sec 424</b> \u2013 shortfall in advance tax</span><em>' + inr(i424) + '</em></div>' +
+      (base424 ? '<p>Advance tax paid ' + inr(paid) + ' is below 90% of the assessed tax (' + inr(0.9 * assessed) + '). Interest = 1% \u00d7 ' + inr(base424) + ' \u00d7 <b>' + mths + ' month' + (mths === 1 ? '' : 's') + '</b> (part month counts as full).</p>' + (mths ? '<div class="itx-mo">' + months + '</div>' : '<p>Choose the date you will pay the balance to work out the months.</p>') : '<p>\u2713 At least 90% of the assessed tax is paid by 31 March 2027 \u2013 no Sec 424 interest.</p>') + '</div>';
+    $('.itx-ints', box).innerHTML = c425 + c424;
+    P.summary = function () {
+      var L = ['*Advance tax plan \u2013 Tax Year 2026\u201327* (' + (P.rg === 'new' ? 'New' : 'Old') + ' regime)', 'Tax for the year: ' + inr(P.tax) + ' \u00b7 TDS/TCS: ' + inr(P.tds), 'Advance tax payable: *' + inr(net) + '*'];
+      if (need) { DUE.forEach(function (d, i) { L.push(d[0] + ': pay ' + inr(net * d[2] - (i ? net * DUE[i - 1][2] : 0)) + ' (cumulative ' + inr(net * d[2]) + ')'); }); if (paid) L.push('Paid so far: ' + inr(paid) + ' \u00b7 Interest Sec 425: ' + inr(i425) + ' \u00b7 Sec 424: ' + inr(i424)); }
+      else L.push(net < 10000 ? 'No advance tax needed (below \u20b910,000).' : 'Senior citizen without business income: no advance tax (Sec 403).');
+      L.push('', 'Estimate only. Plan yours: ' + PAGE + '#advance-tax'); return L.join('\n');
+    };
   }
   R.addEventListener('input', function (e) {
-    var t = e.target, k = t.getAttribute && (t.getAttribute('data-pl') || t.getAttribute('data-pi')); if (k === null || k === undefined) return;
-    var v = num(t.value);
-    if (t.hasAttribute('data-pi')) { var i = +t.getAttribute('data-pi'); P.paid[i] = v; for (var j = i + 1; j < 4; j++) if ((P.paid[j] || 0) < v) P.paid[j] = v; }
-    else { P[k] = v; P.edited = true; }
-    clearTimeout(P.t); P.t = setTimeout(function () { var a = document.activeElement, id = a && (a.getAttribute('data-pi') || a.getAttribute('data-pl')), pos = a && a.selectionStart; planner(); if (a && a.hasAttribute('data-pi')) { var n = $('#itc-advtax [data-pi="' + id + '"]'); if (n) { n.focus(); try { n.setSelectionRange(n.value.length, n.value.length); } catch (x) {} } } }, 350);
+    var t = e.target; if (!t.getAttribute) return; var k = t.getAttribute('data-pl'), pi = t.getAttribute('data-pi'); if (k === null && pi === null) return;
+    if (pi !== null) P.inst[+pi] = num(t.value); else if (k === 'date') P.date = t.value; else { P[k] = num(t.value); P.edited = true; }
+    clearTimeout(P.t); P.t = setTimeout(planner, 300);
   });
-  R.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-itx="plreset"]'); if (b) { P.edited = false; P.paid = [0, 0, 0, 0]; planner(); } });
+  R.addEventListener('change', function (e) { if (e.target.getAttribute && e.target.getAttribute('data-pl') === 'date') { P.date = e.target.value; planner(); } });
+  R.addEventListener('focusout', function (e) { var t = e.target; if (t.getAttribute && (t.hasAttribute('data-pi') || t.getAttribute('data-pl') === 'tax' || t.getAttribute('data-pl') === 'tds')) setTimeout(planner, 0); });
+  R.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-plrg],[data-itx="plreset"],[data-itx="plwa"],[data-itx="plcopy"]'); if (!b) return;
+    if (b.hasAttribute('data-plrg')) { P.rg = b.getAttribute('data-plrg'); P.edited = false; planner(); return; }
+    var a = b.getAttribute('data-itx');
+    if (a === 'plreset') { P.edited = false; P.rg = selReg(); P.inst = [0, 0, 0, 0]; P.date = '2027-07-31'; planner(); return; }
+    var s = P.summary ? P.summary() : ''; if (!s) return;
+    if (a === 'plwa') window.open('https://wa.me/?text=' + encodeURIComponent(s), '_blank', 'noopener');
+    else copyText(s, b.parentNode.querySelector('.itx-ok'), 'Plan copied to clipboard');
+  });
 
   /* ---------- deductions filter ---------- */
   R.addEventListener('click', function (e) {
