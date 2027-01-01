@@ -14,3 +14,6 @@ What changed (all other theme code untouched):
 ## Update 2 (2027-01-01, 17:50): faster menu, Portfolio button, no header search on mobile
 Live theme just before this update: `theme-live-2027-01-01b.xml` (restore it to undo only this update).
 Original theme before any menu change: `theme-backup-2027-01-01.xml`.
+
+## Update 3 (2027-01-01, 18:05): new menu topic mapping, Core Categories section removed, 10 perspectives in 5 collections
+Live theme just before this update: `theme-live-2027-01-01c.xml`.
