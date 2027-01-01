@@ -75,3 +75,17 @@
 }
 @media (max-width:380px){#explorer .dir-q{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#explorer .pl .pill,#explorer .ttg .tch{transition:none}#explorer .tpanel{animation:none!important}}
+/* Grid / List view switch */
+#explorer .dir-meta{align-items:center;margin:2px 0 14px}
+#explorer .view-tg{display:inline-flex;align-items:center;gap:4px;padding:4px;background:#fff;border:1px solid #D9E2EF;border-radius:12px;box-shadow:0 6px 16px -10px rgba(7,26,53,.35)}
+#explorer .view-tg .vlab{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5B6B86;padding:0 6px 0 8px}
+#explorer .view-tg button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#14233D;font:700 13.5px Inter,'Inter Fallback',sans-serif;cursor:pointer;transition:background .15s,color .15s}
+#explorer .view-tg button:hover{background:#F1F5FB}
+#explorer .view-tg button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#explorer .view-tg button.on{background:#F4B942;color:#071A35;box-shadow:0 4px 12px -4px rgba(244,185,66,.9)}
+#explorer .view-tg button:focus-visible{outline:3px solid #1677FF;outline-offset:2px}
+@media (max-width:420px){#explorer .view-tg .vlab{display:none}#explorer .view-tg button{padding:0 11px}}
+/* "In this article": two columns on every post */
+#toc ol{columns:2;column-gap:32px}
+#toc li{break-inside:avoid}
+@media (max-width:640px){#toc ol{columns:1}}
