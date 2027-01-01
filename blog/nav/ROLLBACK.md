@@ -64,3 +64,7 @@ Backup before: blog/itc/calc-page-live-2027-01-01g.html
 Page ID 5405234522286553618. Added to the page content: early feed fetch (window.__feed1) with a 6-hour browser copy,
 a loading placeholder that swaps into the real filter panel, and category pills that fit one row (tight mode, wrap only if needed).
 Original page content: blog/explore/explore-page-before-2027-01-01b.html (restore it to undo everything).
+
+## Update 14 – Mobile menu drawer scrolling (2027-01-01)
+Theme: drawer fixed to screen height (100dvh) with inner scrolling below 1200px, and opened sections scroll into view.
+Backup before: blog/nav/theme-live-2027-01-01g.xml (intermediate save: theme-new-2027-01-01h.xml; final: theme-new-2027-01-01i.xml).
