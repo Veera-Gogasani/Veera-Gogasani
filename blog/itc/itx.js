@@ -346,7 +346,7 @@
   }
 
   /* ---------- input checks: green = valid, amber = zero / worth a look, red = over the legal limit (cap applied) ---------- */
-  var VRAW = {}, RS2 = '\u20b9';
+  var VRAW = {}, VSKIP = 0, RS2 = '\u20b9';
   function vAge() { var b = R.querySelector('[data-seg=age] button.on'); return b ? b.getAttribute('data-v') : 'below'; }
   function vChk(k) { var e = R.querySelector('input[data-k=' + k + ']'); return !!(e && e.checked); }
   function vSeg(k) { var b = R.querySelector('[data-seg=' + k + '] button.on'); return b ? b.getAttribute('data-v') : ''; }
@@ -436,13 +436,19 @@
   function vPan() {
     var p = document.getElementById('itc-ppan'), n = document.getElementById('itc-pname');
     if (p) { var v = p.value.trim().toUpperCase(); vPaint(p, !v ? null : (/^[A-Z]{3}[PCHFATBLJG][A-Z][0-9]{4}[A-Z]$/.test(v) ? ['g', 'Valid PAN format'] : (v.length < 10 ? ['a', 'PAN has 10 characters \u2013 ' + v.length + ' entered'] : ['r', 'Not a valid PAN format (e.g. ABCDE1234F)']))); }
-    if (n) vPaint(n, n.value.trim() ? ['g', 'Shown on the PDF'] : ['a', 'Needed for the PDF']);
+    if (n) vPaint(n, n.value.trim() ? ['g', 'Shown on the PDF'] : null);
   }
   function vAll() {
     $$('input[data-k]', R).forEach(function (el) {
       if (el.type === 'checkbox' || el.type === 'range') return;
       var k = el.getAttribute('data-k'), v = num(el.value);
-      if (VRAW[k] != null) { var c = vCap(k); if (!c || v !== c[0]) delete VRAW[k]; }
+      if (el.closest('.hide,[hidden]')) { vPaint(el, null); return; }
+      if (VRAW[k] != null) {
+        var c = vCap(k);
+        /* a limit went up (age, senior parents, severe disability ticked): bring back what was typed, up to the new limit */
+        if (c && VRAW[k] > v && c[0] > v) { var nv = Math.min(VRAW[k], c[0]); VSKIP = 1; el.value = nv.toLocaleString('en-IN'); el.dispatchEvent(new Event('input', { bubbles: true })); VSKIP = 0; v = nv; }
+        if (!c || v !== c[0]) delete VRAW[k];
+      }
       vPaint(el, vRule(k, v, el));
     });
     vPan();
@@ -453,7 +459,7 @@
   function checks() {
     if (R.__itxv) return; R.__itxv = 1;
     /* remember what was typed before the calculator trims it to the legal limit */
-    R.addEventListener('input', function (e) { var el = e.target, k = el.getAttribute && el.getAttribute('data-k'); if (k && vCap(k)) VRAW[k] = num(el.value); vQueue(); }, true);
+    R.addEventListener('input', function (e) { var el = e.target, k = el.getAttribute && el.getAttribute('data-k'); if (VSKIP) return; if (k && vCap(k)) VRAW[k] = num(el.value); vQueue(); }, true);
     R.addEventListener('change', vQueue, true); R.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-seg],[data-act]')) vQueue(); }, true);
     R.addEventListener('focusout', vQueue, true);
     var od = document.getElementById('itc-olddet'), host = od ? od.querySelector('summary') : null;
@@ -464,6 +470,33 @@
     vAll();
   }
 
-  addShare(); addAct(); stair(); ttab(); slabs(); planner(); tabs(); checks();
-  var cm = document.getElementById('itc-cmp'); if (cm && window.MutationObserver) new MutationObserver(function () { stair(); ttab(); planner(); vQueue(); }).observe(cm, { childList: true });
+  /* ---------- mini results bar: while the inputs are on screen and the results are not, keep the answer in view ---------- */
+  function mbar() {
+    if (document.getElementById('itx-mbar') || !window.IntersectionObserver) return;
+    var res = $('.itc-res') || $('main'), ws = document.getElementById('itc-ws'); if (!res || !ws) return;
+    var b = document.createElement('div'); b.id = 'itx-mbar'; b.className = 'noprint'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Result summary');
+    b.innerHTML = '<div class="mb-c"><span>Total tax <i data-mb="rg"></i></span><b data-mb="tax">-</b></div><div class="mb-c"><span>Take-home a month</span><b data-mb="th">-</b></div><button type="button" class="mb-go"><span>See results</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>';
+    document.body.appendChild(b);
+    var resVis = true, wsVis = false;
+    function txt(sel) { var e = $(sel); return e ? e.textContent.replace(/\s+/g, ' ').trim() : '-'; }
+    function upd() {
+      b.querySelector('[data-mb=tax]').textContent = txt('.kpi.k4 .kv'); b.querySelector('[data-mb=th]').textContent = txt('.kpi.k1 .kv');
+      var rb = $('[data-seg=regime] button.on'); b.querySelector('[data-mb=rg]').textContent = rb && rb.getAttribute('data-v') === 'old' ? '(old regime)' : '(new regime)';
+      var show = curTab === 'calc' && wsVis && !resVis; b.classList.toggle('on', show); document.body.classList.toggle('itx-mbon', show);
+    }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.target === res) resVis = e.isIntersecting; else wsVis = e.isIntersecting; }); upd(); }, { threshold: [0, 0.12] });
+    io.observe(res); io.observe(ws);
+    b.querySelector('.mb-go').addEventListener('click', function () { var t = res.getBoundingClientRect().top + window.scrollY - 76; window.scrollTo({ top: t, behavior: 'smooth' }); });
+    R.addEventListener('input', function () { setTimeout(upd, 450); }); R.addEventListener('click', function () { setTimeout(upd, 450); });
+    window.__itxMb = upd; upd();
+  }
+  /* ---------- left sidebar: on wide screens keep it in view while the long calculator scrolls ---------- */
+  function sideStick() {
+    var ls = document.querySelector('.wrap > .lside'); if (!ls) return;
+    function set() { var top = Math.min(84, window.innerHeight - ls.offsetHeight - 16); ls.style.setProperty('--itx-lst', top + 'px'); }
+    set(); window.addEventListener('resize', set); if (window.ResizeObserver) new ResizeObserver(set).observe(ls); window.addEventListener('load', set);
+  }
+
+  addShare(); addAct(); stair(); ttab(); slabs(); planner(); tabs(); checks(); mbar(); sideStick();
+  var cm = document.getElementById('itc-cmp'); if (cm && window.MutationObserver) new MutationObserver(function () { stair(); ttab(); planner(); vQueue(); if (window.__itxMb) window.__itxMb(); }).observe(cm, { childList: true });
 })();

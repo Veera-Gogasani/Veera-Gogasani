@@ -285,3 +285,22 @@
 #itc .itx-vc span{padding:3px 9px;border-radius:999px;font-weight:700;font-size:11.5px}
 #itc .itx-vc .g{background:#DCFCE7;color:#166534}#itc .itx-vc .a{background:#FEF3C7;color:#92400E}#itc .itx-vc .r{background:#FEE2E2;color:#991B1B}
 @media print{#itc .itx-vn,#itc .itx-vleg{display:none!important}#itc .itx-v input,#itc input.itx-v{box-shadow:none!important}}
+
+/* ===== UI audit fixes (2027-01-01) ===== */
+/* hero: buttons never cover the title */
+#itc div.hero > h1{max-width:calc(100% - 470px)}
+@container itc (max-width:1100px){#itc div.hero > h1{max-width:none}#itc div.hero > .acts{position:static;margin-top:14px;flex-wrap:wrap}}
+@container itc (max-width:520px){#itc div.hero > .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}#itc .hero .acts .btn{justify-content:center;white-space:nowrap;min-height:42px;padding:9px 10px;font-size:13px}#itc .hero .acts .btn:first-child{grid-column:1/-1}#itc .hero .acts .btn *{writing-mode:horizontal-tb}}
+/* section tabs: one row wherever it fits, tidy rows elsewhere */
+@container itc (max-width:1000px){#itc .itx-tabs{display:flex;flex-wrap:nowrap;gap:6px;padding:6px}#itc .itx-tabs button{flex:1 1 0;min-width:0;flex-direction:column;gap:4px;min-height:64px;padding:8px 4px;font-size:12.5px;line-height:1.15;text-align:center}#itc .itx-tabs button.on::after{left:30%;right:30%}}
+@container itc (max-width:740px){#itc .itx-tabs{flex-wrap:wrap;justify-content:center}#itc .itx-tabs button{flex:0 0 calc(25% - 5px)}}
+@container itc (max-width:520px){#itc .itx-tabs button{flex:0 0 calc(50% - 3px);flex-direction:row;justify-content:flex-start;min-height:46px;padding:0 10px;font-size:13px;text-align:left}#itc .itx-tabs button:last-child{flex-basis:100%;justify-content:center}}
+/* inputs: calm neutral look; colour is kept for the checks (green / amber / red) */
+#itc input[type=text]:not(.itx-v),#itc select{border-color:#C7D3E3;background:#FBFDFF;box-shadow:inset 3px 0 0 #CBD5E1}
+#itc input[type=text]:not(.itx-v):hover,#itc select:hover{border-color:#94A3B8}
+#itc input[type=text]:not(.itx-v):focus,#itc select:focus{border-color:var(--tl);background:#fff;box-shadow:inset 3px 0 0 var(--tl),0 0 0 4px rgba(14,147,132,.14);outline:none}
+/* phones: a little more room for the fields */
+@container itc (max-width:520px){#itc .card{padding-left:14px;padding-right:14px}#itc .sub-card{padding-left:12px;padding-right:12px}}
+/* faster first paint: reference sections render when scrolled near */
+#itc #itc-guide > .card:not(#itc-faq):not(#itc-glance){content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media print{#itc #itc-guide > .card{content-visibility:visible}}

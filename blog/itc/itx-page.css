@@ -1,0 +1,19 @@
+
+/* ===== page-level (outside #itc): results bar + sidebar layout on this calculator page ===== */
+#itx-mbar{position:fixed;left:50%;bottom:12px;z-index:45;display:flex;align-items:center;gap:14px;width:min(620px,calc(100vw - 20px));padding:10px 10px 10px 18px;border-radius:16px;background:linear-gradient(135deg,#071629,#0B1F3A 60%,#14335E);color:#fff;box-shadow:0 18px 40px -12px rgba(7,22,41,.55),0 0 0 1px rgba(255,255,255,.08) inset;transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .2s ease;font-family:Inter,Arial,sans-serif}
+#itx-mbar.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#itx-mbar .mb-c{display:flex;flex-direction:column;min-width:0;flex:1 1 0}
+#itx-mbar .mb-c span{font-size:11px;font-weight:600;color:#9FB3CF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#itx-mbar .mb-c i{font-style:normal;color:#C9A24B}
+#itx-mbar .mb-c b{font-size:17px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#itx-mbar .mb-go{display:inline-flex;align-items:center;gap:6px;flex:none;border:0;border-radius:12px;padding:11px 14px;background:linear-gradient(135deg,#E3C06A,#C9A24B);color:#1A1405;font:700 13px Inter,Arial,sans-serif;cursor:pointer}
+#itx-mbar .mb-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:420px){#itx-mbar{gap:8px;padding-left:12px}#itx-mbar .mb-c b{font-size:15px}#itx-mbar .mb-go span{display:none}#itx-mbar .mb-go{padding:11px}}
+body.itx-mbon #totop{bottom:86px!important}
+@media print{#itx-mbar{display:none!important}}
+/* laptops (1025-1439px): give the calculator the full width and move the sidebar under it */
+@media (min-width:1025px) and (max-width:1439px){body:has(#itc) .wrap{grid-template-columns:minmax(0,1fr)!important}body:has(#itc) .wrap>main{grid-area:1/1!important}body:has(#itc) .wrap>.lside{grid-area:2/1!important}}
+/* whenever the sidebar sits under the calculator, lay its cards out side by side */
+@media (max-width:1439px){body:has(#itc) .wrap>.lside{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;align-items:start;margin-top:10px}body:has(#itc) .wrap>.lside .side-sec{display:contents}}
+/* wide screens: sidebar scrolls with the page, then stays in view (no empty column beside the long calculator) */
+@media (min-width:1440px){body:has(#itc) .wrap>.lside{position:sticky;top:var(--itx-lst,84px);align-self:start}}
