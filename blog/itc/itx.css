@@ -115,3 +115,15 @@
 @container itc (max-width:760px){#itc .itx-dd{grid-template-columns:1fr 1fr}#itc .itx-pg{grid-template-columns:1fr 1fr}#itc .itx-net{grid-column:1/-1}}
 @container itc (max-width:480px){#itc table.itx-tt th:nth-child(4),#itc table.itx-tt td:nth-child(4){display:none}#itc table.itx-tt{table-layout:fixed;min-width:0}#itc table.itx-tt th,#itc table.itx-tt td{padding:9px 8px;font-size:12.5px;white-space:normal}#itc table.itx-tt th:first-child{width:42%}#itc .itx-tf input{width:100%}#itc table.itx-tt td:first-child,#itc table.itx-pt td:first-child{min-width:0}#itc .itx-dd{grid-template-columns:1fr}#itc .itx-pg{grid-template-columns:1fr}#itc .itx-pt th:nth-child(3),#itc .itx-pt td:nth-child(3){display:none}#itc .itx-pt input{max-width:100px}#itc .itx-ded td:first-child{white-space:normal}}
 @media print{#itc .itx-tw{max-height:none;overflow:visible}#itc .itx-tt tr[hidden]{display:none}}
+/* tabs */
+#itc .itx-hide{display:none!important}
+#itc .itx-tabs{display:flex;gap:6px;margin:16px 0 18px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh1);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#itc .itx-tabs::-webkit-scrollbar{display:none}
+#itc .itx-tabs button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:11px;background:transparent;font:600 13.5px Inter,Arial,sans-serif;color:var(--mut);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+#itc .itx-tabs button:hover{background:var(--tly);color:var(--nv)}
+#itc .itx-tabs button.on{background:linear-gradient(135deg,var(--nv2),var(--nv));color:#fff;box-shadow:0 6px 14px -8px rgba(11,31,58,.6)}
+#itc .itx-tabs button.on .ti{filter:none}
+#itc .itx-tabs .ti{font-size:16px;line-height:1}
+#itc .itx-tabs button:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
+@container itc (max-width:760px){#itc .itx-tabs{margin:12px 0 14px;border-radius:14px}#itc .itx-tabs button{flex:0 0 auto;padding:0 12px;font-size:13px}}
+@media print{#itc .itx-tabs{display:none}}

@@ -116,7 +116,7 @@
   var showAll = false;
   function ttab() {
     var card = document.getElementById('itc-ttab');
-    if (!card) { var after = document.getElementById('itc-stat'); if (!after) return; card = document.createElement('section'); card.className = 'card'; card.id = 'itc-ttab'; after.parentNode.insertBefore(card, after.nextSibling);
+    if (!card) { var gd = document.getElementById('itc-guide'); if (!gd) return; card = document.createElement('div'); card.className = 'card'; card.id = 'itc-ttab'; gd.insertBefore(card, gd.firstChild);
       card.innerHTML = '<div class="h2">Tax table \u2013 Tax Year 2026\u201327</div><p class="sub">Total tax (incl. rebate, surcharge with marginal relief and 4% cess) for every \u20b91 lakh of <b>taxable income</b>, i.e. after deductions. Tap a row to copy it.</p>' +
         '<div class="itx-tf noprint"><label for="itx-find">Find your taxable income</label><input id="itx-find" type="text" inputmode="decimal" placeholder="e.g. 2500000 or 25" autocomplete="off"><span class="itx-fh" aria-live="polite"></span></div><div class="tw itx-tw"><table class="gt itx-tt"><thead><tr><th>Taxable income</th><th class="r">New regime</th><th class="r">Old regime</th><th class="r">Lower by</th></tr></thead><tbody></tbody></table></div><div class="itx-more noprint"><button class="btn" type="button" data-itx="ttmore">Show all up to \u20b91 crore</button></div><p class="itx-ok itx-ttok" aria-live="polite"></p>'; }
     var age = ageNow(), rows = [], mine = 0, tiEl = $('#itc-cmp .cmp .reg dl dd'); if (tiEl) mine = num(tiEl.textContent);
@@ -159,7 +159,7 @@
     var card = document.getElementById('itc-advtax'); if (!card) return;
     var box = $('.itx-pl', card);
     if (!box) { box = document.createElement('div'); box.className = 'itx-pl noprint'; var sub = $('.sub', card); card.insertBefore(box, sub ? sub.nextSibling : card.firstChild);
-      box.innerHTML = '<div class="itx-plh"><b>Advance tax planner</b><span>Filled in from your calculation above \u2013 change any amount</span></div>' +
+      box.innerHTML = '<div class="itx-plh"><b>Advance tax planner</b><span>Filled in from your Calculator tab results \u2013 change any amount</span></div>' +
         '<div class="itx-pg"><label>Total tax for the year<input data-pl="tax" inputmode="numeric" type="text"></label><label>TDS / TCS for the year<input data-pl="tds" inputmode="numeric" type="text"></label><div class="itx-net"><span>Advance tax payable</span><b data-pl="net"></b></div></div>' +
         '<div class="itx-pmsg"></div><div class="tw"><table class="gt itx-pt"><thead><tr><th>Due date</th><th class="r">Pay by then (cumulative)</th><th class="r">This instalment</th><th class="r">Paid so far <small>cumulative</small></th><th class="r">Sec 425 interest</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>' +
         '<p class="itx-pn"></p><div class="itx-pa"><button class="btn" type="button" data-itx="plreset">Refill from calculator</button></div>';
@@ -199,16 +199,40 @@
     $$('#itc-ded tbody tr').forEach(function (tr) { var r = tr.getAttribute('data-reg'); tr.hidden = !(f === 'all' || (f === 'new' && r === 'both') || (f === 'old' && r === 'old')); });
   });
 
-  /* ---------- section bar links ---------- */
-  function navLinks() {
-    var nav = document.getElementById('itc-snav'); if (!nav || nav.querySelector('[href="#itc-ttab"]')) return;
-    var mk = function (id, t) { var a = document.createElement('a'); a.href = '#' + id; a.textContent = t; return a; };
-    var tc = nav.querySelector('[href="#itc-taxc"]'); if (tc) tc.parentNode.insertBefore(mk('itc-ttab', 'Tax table'), tc.nextSibling);
-    var fq = nav.querySelector('[href="#itc-faq"]'), add = [['itc-advtax', 'Advance tax'], ['itc-ded', 'Deductions'], ['itc-due', 'Due dates']];
-    add.forEach(function (x) { if (document.getElementById(x[0])) nav.insertBefore(mk(x[0], x[1]), fq || null); });
-    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (!en.isIntersecting) return; [].forEach.call(nav.querySelectorAll('a'), function (l) { l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id); }); }); }, { rootMargin: '-80px 0px -60% 0px' }); ['itc-ttab', 'itc-advtax', 'itc-ded', 'itc-due'].forEach(function (id) { var t = document.getElementById(id); if (t) io.observe(t); }); }
+  /* ---------- tabs: calculator and reference sections shown one at a time ---------- */
+  var TABS = [['calc', 'calculator', '\ud83e\uddee', 'Calculator'], ['ttab', 'tax-table', '\ud83d\udccb', 'Tax Table'], ['adv', 'advance-tax', '\ud83d\udcb0', 'Advance Tax'], ['slab', 'tax-slabs', '\ud83c\udff7\ufe0f', 'Tax Slabs & Guide'], ['ded', 'deductions', '\ud83d\udcc2', 'Deductions'], ['due', 'due-dates', '\ud83d\udcc5', 'ITR Due Dates'], ['faq', 'faqs', '\u2753', 'FAQs']];
+  var curTab = 'calc';
+  function panelOf(el) {
+    var id = el.id;
+    if (id === 'itc-ttab') return 'ttab'; if (id === 'itc-advtax') return 'adv'; if (id === 'itc-ded') return 'ded'; if (id === 'itc-due') return 'due'; if (id === 'itc-faq' || id === 'itc-related') return 'faq';
+    return 'slab';
+  }
+  function setTab(k, scroll) {
+    curTab = k; var bar = document.getElementById('itx-tabs'); if (!bar) return;
+    $$('[data-itxt]', bar).forEach(function (b) { var on = b.getAttribute('data-itxt') === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    var calc = k === 'calc';
+    [$('.modes'), document.getElementById('itc-ws'), $('main.itc-res')].forEach(function (e) { if (e) e.classList.toggle('itx-hide', !calc); });
+    var gd = document.getElementById('itc-guide'); if (gd) { gd.classList.toggle('itx-hide', calc); [].forEach.call(gd.children, function (c) { c.classList.toggle('itx-hide', panelOf(c) !== k); }); }
+    var t = TABS.filter(function (x) { return x[0] === k; })[0];
+    if (scroll) try { history.replaceState(null, '', calc ? location.pathname + location.search : '#' + t[1]); } catch (x) {}
+    if (scroll) { var top = bar.getBoundingClientRect().top + window.scrollY - 76; if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' }); }
+    if (k === 'adv') planner(); if (k === 'ttab') ttab();
+  }
+  function tabs() {
+    if (document.getElementById('itx-tabs')) return; var hero = $('.hero'); if (!hero) return;
+    var bar = document.createElement('nav'); bar.id = 'itx-tabs'; bar.className = 'itx-tabs noprint'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Calculator and tax reference');
+    bar.innerHTML = TABS.map(function (t) { return '<button type="button" role="tab" data-itxt="' + t[0] + '" aria-selected="false"><span class="ti" aria-hidden="true">' + t[2] + '</span><span>' + t[3] + '</span></button>'; }).join('');
+    hero.parentNode.insertBefore(bar, hero.nextSibling);
+    bar.addEventListener('click', function (e) { var b = e.target.closest('[data-itxt]'); if (b) setTab(b.getAttribute('data-itxt'), true); });
+    bar.addEventListener('keydown', function (e) { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; var bs = $$('[data-itxt]', bar), i = bs.indexOf(document.activeElement); if (i < 0) return; var n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.focus(); n.click(); });
+    /* section bar inside the calculator: drop links to sections that now live in other tabs */
+    var nav = document.getElementById('itc-snav'); if (nav) $$('a', nav).forEach(function (a) { var h = a.getAttribute('href'); if (h === '#itc-guide' || h === '#itc-faq') a.remove(); });
+    /* buttons and links that point into the calculator switch back to it first */
+    R.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-act="gopdf"],[data-act="print"],a[href^="#itc-"]'); if (!a || curTab === 'calc') return; var h = a.getAttribute('href'); if (h) { var t = document.querySelector(h); if (t && document.getElementById('itc-guide').contains(t)) { setTab(panelOf(t.closest('#itc-guide > *') || t), true); return; } } setTab('calc', false); }, true);
+    var hsh = (location.hash || '').slice(1), start = TABS.filter(function (t) { return t[1] === hsh; })[0];
+    setTab(start ? start[0] : 'calc', false);
   }
 
-  addShare(); addAct(); stair(); ttab(); planner(); navLinks();
+  addShare(); addAct(); stair(); ttab(); planner(); tabs();
   var cm = document.getElementById('itc-cmp'); if (cm && window.MutationObserver) new MutationObserver(function () { stair(); ttab(); planner(); }).observe(cm, { childList: true });
 })();
