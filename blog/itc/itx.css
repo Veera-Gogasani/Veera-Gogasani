@@ -288,9 +288,9 @@
 
 /* ===== UI audit fixes (2027-01-01) ===== */
 /* hero: buttons never cover the title */
-#itc div.hero > h1{max-width:calc(100% - 470px)}
+#itc div.hero > h1{max-width:calc(100% - 380px)}
 @container itc (max-width:1100px){#itc div.hero > h1{max-width:none}#itc div.hero > .acts{position:static;margin-top:14px;flex-wrap:wrap}}
-@container itc (max-width:520px){#itc div.hero > .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}#itc .hero .acts .btn{justify-content:center;white-space:nowrap;min-height:42px;padding:9px 10px;font-size:13px}#itc .hero .acts .btn:first-child{grid-column:1/-1}#itc .hero .acts .btn *{writing-mode:horizontal-tb}}
+@container itc (max-width:520px){#itc div.hero > .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}#itc .hero .acts .btn{justify-content:center;white-space:nowrap;min-height:42px;padding:9px 10px;font-size:13px}#itc .hero .acts .btn *{writing-mode:horizontal-tb}}
 /* section tabs: one row wherever it fits, tidy rows elsewhere */
 @container itc (max-width:1000px){#itc .itx-tabs{display:flex;flex-wrap:nowrap;gap:6px;padding:6px}#itc .itx-tabs button{flex:1 1 0;min-width:0;flex-direction:column;gap:4px;min-height:64px;padding:8px 4px;font-size:12.5px;line-height:1.15;text-align:center}#itc .itx-tabs button.on::after{left:30%;right:30%}}
 @container itc (max-width:740px){#itc .itx-tabs{flex-wrap:wrap;justify-content:center}#itc .itx-tabs button{flex:0 0 calc(25% - 5px)}}
