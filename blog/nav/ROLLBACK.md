@@ -1,0 +1,12 @@
+# Blog menu rollback (published 2027-01-01)
+
+Full theme before the change: `theme-backup-2027-01-01.xml` (exact copy of the live theme).
+
+To roll back: Blogger > Theme > Edit HTML > select all > paste the backup file's contents > Save.
+
+What changed (all other theme code untouched):
+1. `<nav id="lnav">` replaced with the new menu (class `lnav vgm`).
+2. Pinterest `<symbol id="s-pi">` added after `s-gh` in the icon sprite.
+3. Pinterest link added after GitHub in the top header and in Stay Connected.
+4. CSS between `/* VGM-NAV CSS START */` and `/* VGM-NAV CSS END */` at the end of `<b:skin>`.
+5. Script between `<!-- VGM-NAV JS START -->` and `<!-- VGM-NAV JS END -->` before `</body>`.
