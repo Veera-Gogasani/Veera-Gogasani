@@ -34,3 +34,8 @@ rich Tax Table, Tax Slabs (all assessees), Advance Tax calculator (Sec 424/425),
 FAQs collapsed on the Calculator tab.
 Backup of the page before the change: blog/itc/calc-page-before-2027-01-01.html
 Rollback: open the page editor in HTML view, replace all content with the backup file, click Update.
+
+## Update 8 – Calculator input checks (2027-01-01)
+Added green / amber / red input checks with notes and a summary bar (itx.js checks(), itx.css "input checks").
+Backup before this change: blog/itc/calc-page-live-2027-01-01b.html (restore it to undo only the input checks;
+restore blog/itc/calc-page-before-2027-01-01.html to undo all of today's calculator changes).
