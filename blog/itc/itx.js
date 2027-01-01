@@ -118,23 +118,32 @@
     var card = document.getElementById('itc-ttab');
     if (!card) { var gd = document.getElementById('itc-guide'); if (!gd) return; card = document.createElement('div'); card.className = 'card'; card.id = 'itc-ttab'; gd.insertBefore(card, gd.firstChild);
       card.innerHTML = '<div class="h2">Tax table \u2013 Tax Year 2026\u201327</div><p class="sub">Total tax (incl. rebate, surcharge with marginal relief and 4% cess) for every \u20b91 lakh of <b>taxable income</b>, i.e. after deductions. Tap a row to copy it.</p>' +
-        '<div class="itx-tf noprint"><label for="itx-find">Find your taxable income</label><input id="itx-find" type="text" inputmode="decimal" placeholder="e.g. 2500000 or 25" autocomplete="off"><span class="itx-fh" aria-live="polite"></span></div><div class="tw itx-tw"><table class="gt itx-tt"><thead><tr><th>Taxable income</th><th class="r">New regime</th><th class="r">Old regime</th><th class="r">Lower by</th></tr></thead><tbody></tbody></table></div><div class="itx-more noprint"><button class="btn" type="button" data-itx="ttmore">Show all up to \u20b91 crore</button></div><p class="itx-ok itx-ttok" aria-live="polite"></p>'; }
+        '<div class="itx-tk"><div><b>\u20b912 lakh</b><span>Nil tax up to this taxable income (new regime)</span></div><div><b>\u20b95 lakh</b><span>Nil tax up to this in the old regime</span></div><div><b>30%</b><span>Top slab \u2013 above \u20b924 lakh (new) / \u20b910 lakh (old)</span></div><div><b>4% cess</b><span>On tax plus surcharge, in both regimes</span></div></div><div class="itx-tf noprint"><label for="itx-find">Find your taxable income</label><input id="itx-find" type="text" inputmode="decimal" placeholder="e.g. 2500000 or 25" autocomplete="off"><span class="itx-fh" aria-live="polite"></span></div><div class="tw itx-tw"><table class="gt itx-tt"><thead><tr><th>Taxable income</th><th class="r">New regime</th><th class="r">Old regime</th><th class="r">Which saves</th><th class="r">Monthly tax</th></tr></thead><tbody></tbody></table></div><div class="itx-more noprint"><button class="btn" type="button" data-itx="ttmore">Show all up to \u20b91 crore</button></div><p class="itx-ok itx-ttok" aria-live="polite"></p>'; }
     var age = ageNow(), rows = [], mine = 0, tiEl = $('#itc-cmp .cmp .reg dl dd'); if (tiEl) mine = num(tiEl.textContent);
     for (var l = 1; l <= 100; l++) rows.push(l * 100000);
     if (mine > 0 && rows.indexOf(mine) < 0) { rows.push(mine); rows.sort(function (a, b) { return a - b; }); }
-    var h = rows.map(function (ti) {
-      var n = ITC.taxOn(ti, 'new', age).total, o = ITC.taxOn(ti, 'old', age).total, d = o - n, far = ti > 3000000 && ti !== mine && !showAll;
-      return '<tr data-ti="' + ti + '" tabindex="0"' + (ti === mine ? ' class="mine"' : '') + (far ? ' hidden' : '') + '><td><b>' + inr(ti) + '</b>' + (ti === mine ? '<small>your taxable income (new regime)</small>' : '') + '</td><td class="r' + (d > 0 ? ' lo' : '') + '">' + inr(n) + '</td><td class="r' + (d < 0 ? ' lo' : '') + '">' + inr(o) + '</td><td class="r">' + (d === 0 ? 'Same' : (d > 0 ? 'New ' : 'Old ') + inr(Math.abs(d))) + '</td></tr>';
-    }).join('');
-    $('tbody', card).innerHTML = h; var mb = $('.itx-more', card); if (mb) mb.hidden = showAll;
+    var maxT = 1; rows.forEach(function (ti) { if (ti > 3000000 && !showAll && ti !== mine) return; maxT = Math.max(maxT, ITC.taxOn(ti, 'old', age).total, ITC.taxOn(ti, 'new', age).total); });
+    var band = function (t, cls) { return '<tr class="itx-band ' + cls + '"><td colspan="5">' + t + '</td></tr>'; }, h = '', b1 = 0, b2 = 0, b3 = 0;
+    rows.forEach(function (ti) {
+      var N = ITC.taxOn(ti, 'new', age), O = ITC.taxOn(ti, 'old', age), n = N.total, o = O.total, d = o - n, far = ti > 3000000 && ti !== mine && !showAll;
+      if (!far) {
+        if (!b1 && ti <= 1200000) { b1 = 1; h += band('\u2713 Nil tax under the new regime up to \u20b912,00,000 \u2013 Sec 156 rebate (formerly 87A)', 'z'); }
+        if (!b2 && ti > 1200000) { b2 = 1; h += band('Slab tax applies \u2013 marginal relief keeps tax low just above \u20b912,00,000', 's'); }
+        if (!b3 && ti > 5000000) { b3 = 1; h += band('Surcharge zone \u2013 10% above \u20b950 lakh, 15% above \u20b91 crore (with marginal relief)', 'c'); }
+      }
+      var top = function (T) { var r = T.rows.length ? T.rows[T.rows.length - 1].rate : 0; return Math.round(r * 100); };
+      var cell = function (T, lo, cls) { return '<td class="r' + (lo ? ' lo' : '') + '"><span class="itx-dv"><b>' + inr(T.total) + '</b><small>' + (T.taxable ? (T.total / T.taxable * 100).toFixed(1) : '0.0') + '% eff. \u00b7 ' + top(T) + '% slab</small></span><i class="itx-db ' + cls + '" style="width:' + (T.total / maxT * 100).toFixed(1) + '%"></i></td>'; };
+      h += '<tr data-ti="' + ti + '" tabindex="0"' + (ti === mine ? ' class="mine"' : '') + (far ? ' hidden' : '') + '><td><b>' + inr(ti) + '</b>' + (ti === mine ? '<small>your taxable income (new regime)</small>' : '<small>' + lakh(ti) + '</small>') + '</td>' + cell(N, d > 0, 'n') + cell(O, d < 0, 'o') + '<td class="r">' + (d === 0 ? '<span class="itx-eq">Same</span>' : '<span class="itx-sv ' + (d > 0 ? 'n' : 'o') + '">' + (d > 0 ? 'New' : 'Old') + ' saves ' + inr(Math.abs(d)) + '</span>') + '</td><td class="r itx-mo2">' + inr(n / 12) + '<small>a month (new)</small></td></tr>';
+    });
+    $('tbody', card).innerHTML = h; var vis = $$('thead th', card).filter(function (th) { return getComputedStyle(th).display !== 'none'; }).length || 5; $$('tr.itx-band td', card).forEach(function (td) { td.colSpan = vis; }); var mb = $('.itx-more', card); if (mb) mb.hidden = showAll;
   }
   function ttLine(tr) { var ti = +tr.getAttribute('data-ti'), age = ageNow(), n = ITC.taxOn(ti, 'new', age).total, o = ITC.taxOn(ti, 'old', age).total; return 'Taxable income ' + inr(ti) + ' \u2192 tax ' + inr(n) + ' (new regime) \u00b7 ' + inr(o) + ' (old regime), Tax Year 2026\u201327 \u2013 ' + PAGE; }
   function copyText(s, ok, lab) { var done = function () { if (ok) { ok.textContent = 'Copied \u2713 ' + (lab || s.split(' \u2013 ')[0]); setTimeout(function () { ok.textContent = ''; }, 3000); } }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done, function () { fallback(s); done(); }); else { fallback(s); done(); } }
   R.addEventListener('click', function (e) {
-    var tr = e.target.closest && e.target.closest('#itc-ttab tbody tr'); if (tr) { $$('#itc-ttab tr.sel').forEach(function (x) { x.classList.remove('sel'); }); tr.classList.add('sel'); copyText(ttLine(tr), $('#itc-ttab .itx-ttok')); return; }
+    var tr = e.target.closest && e.target.closest('#itc-ttab tbody tr[data-ti]'); if (tr) { $$('#itc-ttab tr.sel').forEach(function (x) { x.classList.remove('sel'); }); tr.classList.add('sel'); copyText(ttLine(tr), $('#itc-ttab .itx-ttok')); return; }
     var m = e.target.closest && e.target.closest('[data-itx="ttmore"]'); if (m) { showAll = true; ttab(); }
   });
-  R.addEventListener('keydown', function (e) { var tr = e.target.closest && e.target.closest('#itc-ttab tbody tr'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tr.click(); } });
+  R.addEventListener('keydown', function (e) { var tr = e.target.closest && e.target.closest('#itc-ttab tbody tr[data-ti]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tr.click(); } });
   R.addEventListener('input', function (e) {
     if (e.target.id !== 'itx-find') return; var raw = e.target.value.trim().toLowerCase(), v = parseFloat(raw.replace(/[^0-9.]/g, '')), hint = $('#itc-ttab .itx-fh');
     if (!v) { hint.textContent = ''; return; }
@@ -249,12 +258,57 @@
     $$('#itc-ded tbody tr').forEach(function (tr) { var r = tr.getAttribute('data-reg'); tr.hidden = !(f === 'all' || (f === 'new' && r === 'both') || (f === 'old' && r === 'old')); });
   });
 
+
+  /* ---------- tax slabs: all assessees ---------- */
+  function ladder(rows, max) { return '<div class="itx-ld">' + rows.map(function (r) { return '<div class="itx-lr"><span>' + r[0] + '</span><div class="itx-lt"><i style="width:' + Math.max(3, r[1] / (max || 35) * 100).toFixed(1) + '%;--h:' + Math.max(5, r[1] / (max || 35) * 100).toFixed(1) + '%"></i></div><b>' + (r[2] || (r[1] + '%')) + '</b></div>'; }).join('') + '</div>'; }
+  function slabs() {
+    if (document.getElementById('itc-slabs')) return; var gd = document.getElementById('itc-guide'); if (!gd) return;
+    var c = document.createElement('div'); c.className = 'card'; c.id = 'itc-slabs';
+    var card = function (cls, icon, t, sub, body, foot) { return '<div class="itx-sc2 ' + cls + '"><div class="itx-sch"><span class="itx-si">' + icon + '</span><div><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div></div>' + body + (foot ? '<p class="itx-sf">' + foot + '</p>' : '') + '</div>'; };
+    var rate = function (r, sub) { return '<div class="itx-big">' + r + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; };
+    var sur = function (rows) { return '<table class="itx-sur"><tbody>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>'; };
+    c.innerHTML = '<div class="h2">Tax slabs \u2013 all taxpayers, Tax Year 2026\u201327</div><p class="sub">Income-tax Act, 2025 and the Finance Act, 2026 (rates unchanged from last year). Health &amp; education cess of 4% is added on tax plus surcharge for everyone.</p>' +
+      '<div class="itx-jump">' + [['ind', '\ud83d\udc64 Individuals &amp; HUF'], ['biz', '\ud83c\udfe2 Firms &amp; companies'], ['coop', '\ud83e\udd1d Co-operatives'], ['cg', '\ud83d\udcc8 Capital gains'], ['sc', '\u2795 Surcharge']].map(function (j) { return '<a href="#itx-s-' + j[0] + '">' + j[1] + '</a>'; }).join('') + '</div>' +
+      '<h3 class="itx-sh3" id="itx-s-ind">\ud83d\udc64 Individuals, HUF, AOP, BOI</h3><div class="itx-sg g1">' +
+      card('n', '\u2605', 'New regime \u2013 Sec 202', 'Default for everyone \u00b7 formerly 115BAC', ladder([['Up to \u20b94 lakh', 0, 'Nil'], ['\u20b94 \u2013 8 lakh', 5], ['\u20b98 \u2013 12 lakh', 10], ['\u20b912 \u2013 16 lakh', 15], ['\u20b916 \u2013 20 lakh', 20], ['\u20b920 \u2013 24 lakh', 25], ['Above \u20b924 lakh', 30]], 30), 'Rebate Sec 156: tax nil up to \u20b912 lakh taxable income (up to \u20b960,000), with marginal relief just above. Standard deduction \u20b975,000 for salary.') +
+      '</div><div class="itx-sg g3" style="margin-top:12px">' +
+      card('o', '60\u2212', 'Old regime \u2013 below 60', 'And HUF, AOP, BOI', ladder([['Up to \u20b92.5 lakh', 0, 'Nil'], ['\u20b92.5 \u2013 5 lakh', 5], ['\u20b95 \u2013 10 lakh', 20], ['Above \u20b910 lakh', 30]], 30)) +
+      card('o', '60+', 'Senior citizen', 'Resident, 60 to 79', ladder([['Up to \u20b93 lakh', 0, 'Nil'], ['\u20b93 \u2013 5 lakh', 5], ['\u20b95 \u2013 10 lakh', 20], ['Above \u20b910 lakh', 30]], 30)) +
+      card('o', '80+', 'Super senior', 'Resident, 80 and above', ladder([['Up to \u20b95 lakh', 0, 'Nil'], ['\u20b95 \u2013 10 lakh', 20], ['Above \u20b910 lakh', 30]], 30)) +
+      '<p class="itx-sf wide">Old regime rebate Sec 156: up to \u20b912,500 if taxable income is \u20b95 lakh or less (residents). Standard deduction \u20b950,000.</p></div>' +
+      '<h3 class="itx-sh3" id="itx-s-biz">\ud83c\udfe2 Firms, LLPs and companies</h3><div class="itx-sg g4">' +
+      card('b', '\ud83e\udd1d', 'Firm / LLP', 'Partnership firms and LLPs', rate('30%', 'flat'), 'Surcharge 12% above \u20b91 crore.') +
+      card('b', '\ud83c\udfdb', 'Local authority', '', rate('30%', 'flat'), 'Surcharge 12% above \u20b91 crore.') +
+      card('b', '\ud83c\udfe2', 'Domestic company', 'Normal provisions', ladder([['Turnover up to \u20b9400 cr (TY 2024\u201325)', 25], ['Any other domestic company', 30]], 35), 'Surcharge 7% above \u20b91 crore, 12% above \u20b910 crore.') +
+      card('b', '22', 'Domestic company \u2013 Sec 200', 'Optional \u00b7 formerly 115BAA', rate('22%', 'no deductions or incentives'), 'Surcharge flat 10%. Effective rate 25.17% with cess.') +
+      card('b', '15', 'New manufacturing company \u2013 Sec 201', 'Optional \u00b7 formerly 115BAB', rate('15%', 'on manufacturing income'), 'Surcharge flat 10%. Other income taxed at 22%; conditions apply.') +
+      card('b', '25', 'Manufacturing company \u2013 Sec 199', 'Optional \u00b7 formerly 115BA', rate('25%', 'set up on or after 1 Mar 2016'), 'Surcharge 7% above \u20b91 crore, 12% above \u20b910 crore.') +
+      card('b', '\ud83c\udf10', 'Foreign company', '', rate('35%', 'flat'), 'Surcharge 2% above \u20b91 crore, 5% above \u20b910 crore.') +
+      '</div>' +
+      '<h3 class="itx-sh3" id="itx-s-coop">\ud83e\udd1d Co-operative societies</h3><div class="itx-sg g3">' +
+      card('c', '\ud83e\udd1d', 'Co-operative society', 'Normal provisions', ladder([['Up to \u20b910,000', 10], ['\u20b910,001 \u2013 20,000', 20], ['Above \u20b920,000', 30]], 30), 'Surcharge 7% above \u20b91 crore, 12% above \u20b910 crore.') +
+      card('c', '22', 'Co-operative \u2013 Sec 203', 'Optional \u00b7 formerly 115BAD', rate('22%', 'no deductions'), 'Surcharge flat 10%.') +
+      card('c', '15', 'New manufacturing co-operative \u2013 Sec 204', 'Optional \u00b7 formerly 115BAE', rate('15%', 'set up on or after 1 Apr 2023'), 'Surcharge flat 10%. Conditions apply.') +
+      '</div>' +
+      '<h3 class="itx-sh3" id="itx-s-cg">\ud83d\udcc8 Capital gains on shares and funds</h3><div class="itx-sg g3">' +
+      card('g', 'ST', 'Short-term \u2013 Sec 196', 'Listed equity, equity funds, business trust units (STT paid) \u00b7 formerly 111A', rate('20%'), '') +
+      card('g', 'LT', 'Long-term \u2013 Sec 198', 'Listed equity and equity funds (STT paid) \u00b7 formerly 112A', rate('12.5%', 'on gains above \u20b91.25 lakh a year'), '') +
+      card('g', 'LT', 'Other long-term gains \u2013 Sec 197', 'Property, gold, unlisted shares \u00b7 formerly 112', rate('12.5%', 'without indexation'), 'Land or building bought before 23 July 2024: resident individuals/HUF pay the lower of 12.5% without or 20% with indexation.') +
+      '</div><p class="itx-sf wide">Other short-term gains are added to income and taxed at slab rates. Rebate under Sec 156 does not apply to these special-rate gains.</p>' +
+      '<h3 class="itx-sh3" id="itx-s-sc">\u2795 Surcharge on tax \u2013 individuals, HUF, AOP, BOI</h3><div class="itx-sg g2">' +
+      card('s', '%', 'Surcharge by total income', '', sur([['Up to \u20b950 lakh', 'Nil'], ['\u20b950 lakh \u2013 1 crore', '10%'], ['\u20b91 \u2013 2 crore', '15%'], ['\u20b92 \u2013 5 crore', '25%'], ['Above \u20b95 crore', '37% (old regime) \u00b7 25% (new regime)']]), 'Marginal relief: the extra tax and surcharge cannot exceed the income above each threshold.') +
+      card('s', '!', 'Caps and cess', '', sur([['New regime', 'Surcharge capped at 25%'], ['Capital gains on shares (Sec 196/198), other LTCG (Sec 197) and dividends', 'Surcharge capped at 15%'], ['AOP with only companies as members', 'Surcharge capped at 15%'], ['Health &amp; education cess', '4% of tax + surcharge']]), '') +
+      '</div><p class="note" style="font-size:12.5px;color:var(--mut);margin-top:12px">Slab and special rates from the Income-tax Act, 2025 (Secs 156, 196\u2013204); firm, company and co-operative rates and surcharge from the Finance Act, 2026, First Schedule. Verify for your facts with a tax adviser.</p>';
+    var ded = document.getElementById('itc-ttab'); gd.insertBefore(c, ded ? ded.nextSibling : gd.firstChild);
+    c.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.itx-jump a'); if (!a) return; e.preventDefault(); e.stopPropagation(); var t = document.querySelector(a.getAttribute('href')); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); });
+  }
+
   /* ---------- tabs: calculator and reference sections shown one at a time ---------- */
-  var TABS = [['calc', 'calculator', '\ud83e\uddee', 'Calculator'], ['ttab', 'tax-table', '\ud83d\udccb', 'Tax Table'], ['adv', 'advance-tax', '\ud83d\udcb0', 'Advance Tax'], ['slab', 'tax-guide', '\ud83d\udcd6', 'Tax Guide'], ['ded', 'deductions', '\ud83d\udcc2', 'Deductions'], ['due', 'due-dates', '\ud83d\udcc5', 'ITR Due Dates'], ['faq', 'faqs', '\u2753', 'FAQs']];
+  var TABS = [['calc', 'calculator', '\ud83e\uddee', 'Calculator'], ['ttab', 'tax-table', '\ud83d\udccb', 'Tax Table'], ['slabs', 'tax-slabs', '\ud83c\udff7\ufe0f', 'Tax Slabs'], ['adv', 'advance-tax', '\ud83d\udcb0', 'Advance Tax'], ['slab', 'tax-guide', '\ud83d\udcd6', 'Tax Guide'], ['ded', 'deductions', '\ud83d\udcc2', 'Deductions'], ['due', 'due-dates', '\ud83d\udcc5', 'ITR Due Dates'], ['faq', 'faqs', '\u2753', 'FAQs']];
   var curTab = 'calc';
   function panelOf(el) {
     var id = el.id;
-    if (id === 'itc-ttab') return 'ttab'; if (id === 'itc-advtax') return 'adv'; if (id === 'itc-ded') return 'ded'; if (id === 'itc-due') return 'due'; if (id === 'itc-faq' || id === 'itc-related') return 'faq';
+    if (id === 'itc-ttab') return 'ttab'; if (id === 'itc-slabs') return 'slabs'; if (id === 'itc-advtax') return 'adv'; if (id === 'itc-ded') return 'ded'; if (id === 'itc-due') return 'due'; if (id === 'itc-faq' || id === 'itc-related') return 'faq';
     if (id === 'itc-glance') return 'calc';
     var h = el.querySelector('.h2'); if (h && /does not cover/i.test(h.textContent)) return 'calc';
     return 'slab';
@@ -285,6 +339,6 @@
     setTab(start ? start[0] : 'calc', false);
   }
 
-  addShare(); addAct(); stair(); ttab(); planner(); tabs();
+  addShare(); addAct(); stair(); ttab(); slabs(); planner(); tabs();
   var cm = document.getElementById('itc-cmp'); if (cm && window.MutationObserver) new MutationObserver(function () { stair(); ttab(); planner(); }).observe(cm, { childList: true });
 })();
