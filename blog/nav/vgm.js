@@ -7,30 +7,48 @@ var red=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
 function fdate(d){var p=(d||'').split('-');return p.length<3?'':(+p[2])+' '+MON[+p[1]-1]+' '+p[0]}
-function thumb(u){return u?u.replace(/\/s72-[^\/]*\//,'/w400-h225-p-k-no-nu/').replace(/=s72-c$/,'=w400-h225-p-k-no-nu'):''}
-var cache={};
-function feed(l){if(cache[l])return cache[l];
- if(DATA&&DATA.feat)return cache[l]=Promise.resolve(DATA.feat[l]||[]);
- return cache[l]=fetch('/feeds/posts/summary/-/'+encodeURIComponent(l)+'?alt=json&max-results=3').then(function(r){return r.json()}).then(function(j){
-  return (j.feed.entry||[]).map(function(e){return{t:e.title.$t,u:(e.link.filter(function(x){return x.rel==='alternate'})[0]||{}).href,d:e.published.$t.slice(0,10),th:e.media$thumbnail?e.media$thumbnail.url:''}})})}
-function count(l){if(DATA&&DATA.cnt)return Promise.resolve(DATA.cnt[l]);
- return fetch('/feeds/posts/summary/-/'+encodeURIComponent(l)+'?alt=json&max-results=0').then(function(r){return r.json()}).then(function(j){return +j.feed.openSearch$totalResults.$t})}
-function fill(li){if(li._f)return;li._f=1;var box=li.querySelector('.vgm-cards');
- [].forEach.call(li.querySelectorAll('.vgm-topics a[data-l]'),function(a){count(a.getAttribute('data-l')).then(function(n){if(n)a.querySelector('.vgm-n').textContent=n}).catch(function(){})});
- if(!box)return;var l=box.getAttribute('data-label'),more=box.querySelector('.vgm-more'),ico=(li.querySelector('.vgm-badge use')||{getAttribute:function(){return ''}}).getAttribute('href');
- var all=li.querySelector('.vgm-all');count(l).then(function(n){if(n&&all)all.firstChild.nodeValue='Explore all '+n+' articles '}).catch(function(){});
+function thumb(u){return u?u.replace(/\/s72-[^\/]*\//,'/w240-h135-p-k-no-nu/').replace(/=s72-c$/,'=w240-h135-p-k-no-nu'):''}
+/* data layer: few requests, cached in localStorage, prefetched before the first hover */
+var LS='vgm:v2:',FT=30*60e3,CT=12*36e5;
+function lget(k,ttl){try{var o=JSON.parse(localStorage.getItem(LS+k)||'null');if(o&&o.v!=null)return{v:o.v,fresh:Date.now()-o.t<ttl}}catch(e){}return null}
+function lset(k,v){try{localStorage.setItem(LS+k,JSON.stringify({t:Date.now(),v:v}))}catch(e){}}
+function J(u){return fetch(u,{credentials:'omit'}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+function post(e){return{t:e.title.$t,u:(e.link.filter(function(x){return x.rel==='alternate'})[0]||{}).href,d:e.published.$t.slice(0,10),th:thumb(e.media$thumbnail?e.media$thumbnail.url:'')}}
+var FEAT={},CNT=null,pend={},started=false;
+function labels(){return cats.map(function(li){var b=li.querySelector('.vgm-cards');return b&&b.getAttribute('data-label')}).filter(Boolean)}
+function getFeat(l){if(DATA&&DATA.feat)return Promise.resolve(DATA.feat[l]||[]);
+ if(pend[l])return pend[l];var c=lget('f:'+l,FT);if(c){FEAT[l]=c.v;if(c.fresh)return pend[l]=Promise.resolve(c.v)}
+ var p=J('/feeds/posts/summary/-/'+encodeURIComponent(l)+'?alt=json&orderby=published&max-results=3').then(function(j){var v=(j.feed.entry||[]).map(post);FEAT[l]=v;lset('f:'+l,v);return v});
+ return pend[l]=c?Promise.resolve(c.v).then(function(v){p.then(function(nv){if(JSON.stringify(nv)!==JSON.stringify(v))render(l,nv,true)}).catch(function(){});return v}):p}
+function getCounts(){if(DATA&&DATA.cnt)return Promise.resolve(DATA.cnt);if(pend._c)return pend._c;
+ var c=lget('cnt',CT);if(c&&c.fresh)return pend._c=Promise.resolve(c.v);
+ var out={};function page(s){return J('/feeds/posts/summary?alt=json&max-results=150&start-index='+s).then(function(j){var es=j.feed.entry||[];es.forEach(function(e){(e.category||[]).forEach(function(k){out[k.term]=(out[k.term]||0)+1})});var tot=+j.feed.openSearch$totalResults.$t;return s+es.length<=tot&&es.length?page(s+es.length):out})}
+ var p=page(1).then(function(v){lset('cnt',v);return v});return pend._c=c?Promise.resolve(c.v):p}
+function card(p,i,ico){return '<a class="vgm-card'+(i?' vgm-side':' vgm-lead')+'" href="'+esc(p.u)+'"><span class="vgm-th">'+(p.th?'<img alt="" decoding="async" fetchpriority="low" width="240" height="135" src="'+esc(p.th)+'"/>':'<svg class="vgm-i" aria-hidden="true"><use href="'+ico+'"/></svg>')+'</span><span class="vgm-ct">'+(i?'':'<em>Latest</em>')+'<b title="'+esc(p.t)+'">'+esc(p.t)+'</b><small>'+fdate(p.d)+'</small></span></a>'}
+function render(l,ps,force){cats.forEach(function(li){var box=li.querySelector('.vgm-cards');if(!box||box.getAttribute('data-label')!==l)return;if(li._r&&!force)return;li._r=1;
+ var ico=(li.querySelector('.vgm-badge use')||{getAttribute:function(){return ''}}).getAttribute('href');
+ [].forEach.call(box.querySelectorAll('.vgm-sk,.vgm-card'),function(s){s.remove()});
+ box.insertAdjacentHTML('afterbegin',ps.slice(0,3).map(function(p,i){return card(p,i,ico)}).join(''))})}
+function counts(c){cats.forEach(function(li){[].forEach.call(li.querySelectorAll('.vgm-topics a[data-l]'),function(a){var n=c[a.getAttribute('data-l')];if(n)a.querySelector('.vgm-n').textContent=n});
+ var b=li.querySelector('.vgm-cards'),all=li.querySelector('.vgm-all');if(b&&all){var n=c[b.getAttribute('data-label')];if(n)all.firstChild.nodeValue='Explore all '+n+' articles '}})}
+function prefetch(){if(started)return;started=true;
+ labels().forEach(function(l){getFeat(l).then(function(v){render(l,v)}).catch(function(){})});
+ var go=function(){getCounts().then(counts).catch(function(){})};(window.requestIdleCallback||function(f){setTimeout(f,300)})(go,{timeout:3000})}
+/* paint any cached data instantly, then warm the rest */
+labels().forEach(function(l){var c=lget('f:'+l,1e12);if(c)render(l,c.v)});var cc=lget('cnt',1e12);if(cc)counts(cc.v);
+['pointerover','focusin','touchstart'].forEach(function(ev){N.addEventListener(ev,prefetch,{once:true,passive:true})});
+var tg=document.getElementById('navToggle');if(tg)tg.addEventListener('pointerdown',prefetch,{once:true,passive:true});
+if(document.readyState==='complete')(window.requestIdleCallback||setTimeout)(prefetch,{timeout:1500});else window.addEventListener('load',function(){(window.requestIdleCallback||function(f){setTimeout(f,200)})(prefetch,{timeout:1500})});
+function fill(li){if(li._f)return;li._f=1;prefetch();var box=li.querySelector('.vgm-cards');if(!box||li._r)return;var l=box.getAttribute('data-label');
  box.insertAdjacentHTML('afterbegin','<i class="vgm-sk vgm-lead"></i><i class="vgm-sk"></i><i class="vgm-sk"></i>');
- feed(l).then(function(ps){[].forEach.call(box.querySelectorAll('.vgm-sk'),function(s){s.remove()});
-  box.insertAdjacentHTML('afterbegin',ps.slice(0,3).map(function(p,i){var t=thumb(p.th);
-   return '<a class="vgm-card'+(i?' vgm-side':' vgm-lead')+'" href="'+esc(p.u)+'"><span class="vgm-th">'+(t?'<img alt="" loading="lazy" decoding="async" width="400" height="225" src="'+esc(t)+'"/>':'<svg class="vgm-i" aria-hidden="true"><use href="'+ico+'"/></svg>')+'</span><span class="vgm-ct">'+(i?'':'<em>Latest</em>')+'<b title="'+esc(p.t)+'">'+esc(p.t)+'</b><small>'+fdate(p.d)+'</small></span></a>'}).join(''))
- }).catch(function(){[].forEach.call(box.querySelectorAll('.vgm-sk'),function(s){s.remove()})})}
+ getFeat(l).then(function(v){render(l,v)}).catch(function(){[].forEach.call(box.querySelectorAll('.vgm-sk'),function(s){s.remove()})})}
 function closeAll(ex){cats.forEach(function(li){var d=li.querySelector('details');if(li!==ex&&d.open){d.open=false}})}
 function caret(li){var p=li.querySelector('.vgm-panel'),s=li.querySelector('summary');if(!p||!mq.matches)return;var pr=p.getBoundingClientRect(),sr=s.getBoundingClientRect();p.style.setProperty('--cx',Math.max(18,Math.min(pr.width-30,sr.left+sr.width/2-pr.left-6))+'px')}
 function setOpen(li,on){var d=li.querySelector('details');if(on){closeAll(li);fill(li);d.open=true;caret(li)}else d.open=false}
 /* desktop: hover intent + click + keyboard */
 var ht=null;
 cats.forEach(function(li){var d=li.querySelector('details'),s=d.querySelector('summary'),p=d.querySelector('.vgm-panel');
- li.addEventListener('mouseenter',function(){if(!mq.matches)return;clearTimeout(ht);ht=setTimeout(function(){setOpen(li,true)},110)});
+ li.addEventListener('mouseenter',function(){if(!mq.matches)return;clearTimeout(ht);ht=setTimeout(function(){setOpen(li,true)},70)});
  li.addEventListener('mouseleave',function(){if(!mq.matches)return;clearTimeout(ht);ht=setTimeout(function(){setOpen(li,false)},180)});
  s.addEventListener('click',function(e){
   if(mq.matches){e.preventDefault();clearTimeout(ht);setOpen(li,!d.open);return}
