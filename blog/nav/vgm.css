@@ -111,7 +111,7 @@
 
 /* ---------- tablet & mobile drawer ---------- */
 @media (max-width:1199px){
-#lnav.vgm{width:min(360px,90vw)!important;padding:14px 12px 22px!important;background:linear-gradient(180deg,#0E2C55,#0B2545 40%,#081E3B)!important}
+#lnav.vgm{box-sizing:border-box;width:min(360px,90vw)!important;padding:14px 12px 22px!important;background:linear-gradient(180deg,#0E2C55,#0B2545 40%,#081E3B)!important}
 #lnav.vgm .vgm-short,#lnav.vgm .vgm-lnk{display:none!important}
 #lnav.vgm .vgm-sf{display:flex;align-items:center;gap:8px;margin:0 2px 14px;padding:4px 4px 4px 12px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
 #lnav.vgm .vgm-sf:focus-within{border-color:var(--vg)}
