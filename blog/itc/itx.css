@@ -262,9 +262,9 @@
 
 /* input checks */
 #itc .money.itx-v input,#itc input.itx-v{transition:box-shadow .15s,border-color .15s}
-#itc .money.itx-vg input,#itc .ded input.itx-vg,#itc input#itc-ppan.itx-vg,#itc input#itc-pname.itx-vg{border-color:#86D0A9;box-shadow:inset 4px 0 0 #16A34A;background:#fff}
-#itc .money.itx-va input,#itc .ded input.itx-va,#itc input#itc-ppan.itx-va,#itc input#itc-pname.itx-va{border-color:#F3C77A;box-shadow:inset 4px 0 0 #F59E0B;background:#FFFCF5}
-#itc .money.itx-vr input,#itc .ded input.itx-vr,#itc input#itc-ppan.itx-vr,#itc input#itc-pname.itx-vr{border-color:#F19A9A;box-shadow:inset 4px 0 0 #DC2626;background:#FFF6F6}
+#itc .money.itx-vg input,#itc .ded input.itx-vg,#itc .range input.itx-vg,#itc input#itc-ppan.itx-vg,#itc input#itc-pname.itx-vg{border-color:#86D0A9;box-shadow:inset 4px 0 0 #16A34A;background:#fff}
+#itc .money.itx-va input,#itc .ded input.itx-va,#itc .range input.itx-va,#itc input#itc-ppan.itx-va,#itc input#itc-pname.itx-va{border-color:#F3C77A;box-shadow:inset 4px 0 0 #F59E0B;background:#FFFCF5}
+#itc .money.itx-vr input,#itc .ded input.itx-vr,#itc .range input.itx-vr,#itc input#itc-ppan.itx-vr,#itc input#itc-pname.itx-vr{border-color:#F19A9A;box-shadow:inset 4px 0 0 #DC2626;background:#FFF6F6}
 #itc .money.itx-v input:focus,#itc input.itx-v:focus{outline:none}
 #itc .money.itx-vg input:focus,#itc .ded input.itx-vg:focus{box-shadow:inset 4px 0 0 #16A34A,0 0 0 4px rgba(22,163,74,.14)}
 #itc .money.itx-va input:focus,#itc .ded input.itx-va:focus{box-shadow:inset 4px 0 0 #F59E0B,0 0 0 4px rgba(245,158,11,.16)}

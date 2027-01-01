@@ -367,6 +367,7 @@
       case 'd80EEB': return [150000, 'Sec 132'];
       case 'intSav': return sr ? [50000, 'Sec 154'] : [10000, 'Sec 153'];
       case 'intFD': return sr ? [Math.max(0, 50000 - vVal('intSav')), 'Sec 154'] : [0, 'Sec 154'];
+      case 'otherAllow': var oR = window.__itcOR; return oR != null && oR >= 0 ? [oR, 'special allowance'] : null;
       case 'oldTotal': var gA = window.__itcGA || 0; return gA > 0 ? [gA, 'gross salary'] : null;
     }
     return null;
@@ -375,13 +376,16 @@
   function vRule(k, v, el) {
     var c = vCap(k), raw = VRAW[k];
     if (c) {
+      if (k === 'otherAllow' && !v && !(raw > 0)) return null;
       if (raw != null && raw > c[0] && v === c[0]) {
-        if (k === 'intFD' && vAge() === 'below') return ['r', 'Allowed only at age 60+ (Sec 154). You entered ' + inr(raw) + '; ' + RS2 + '0 applied'];
-        if (k === 'oldTotal') return ['r', 'Over the limit: you entered ' + inr(raw) + '. Total deductions cannot exceed your gross salary of ' + inr(c[0]) + ', so ' + inr(c[0]) + ' is applied'];
-        return ['r', 'Over the limit: you entered ' + inr(raw) + '; ' + c[1] + ' cap of ' + inr(c[0]) + ' applied'];
+        if (k === 'otherAllow') return ['r', 'Over the limit: other allowances cannot exceed ' + inr(c[0]) + ' a month (the special allowance left after basic and HRA), so ' + inr(c[0]) + ' is applied'];
+        if (k === 'intFD' && vAge() === 'below') return ['r', 'Allowed only at age 60+ (Sec 154), so ' + RS2 + '0 is applied'];
+        if (k === 'oldTotal') return ['r', 'Over the limit: total deductions cannot exceed your gross salary of ' + inr(c[0]) + ', so ' + inr(c[0]) + ' is applied'];
+        return ['r', 'Over the limit: the ' + c[1] + ' cap of ' + inr(c[0]) + ' applied'];
       }
-      if (v > c[0]) return ['r', k === 'oldTotal' ? 'More than your gross salary of ' + inr(c[0]) + '; only ' + inr(c[0]) + ' is used in the calculation' : 'Above the ' + c[1] + ' limit of ' + inr(c[0]) + '; only ' + inr(c[0]) + ' is used'];
+      if (v > c[0]) return ['r', k === 'oldTotal' ? 'More than your gross salary of ' + inr(c[0]) + '; only ' + inr(c[0]) + ' is used in the calculation' : 'Above the ' + c[1] + ' limit of ' + inr(c[0]) + (k === 'otherAllow' ? ' a month' : '') + '; only ' + inr(c[0]) + ' is used'];
       if (k === 'oldTotal' && v) return ['g', 'Within your gross salary of ' + inr(c[0])];
+      if (k === 'otherAllow') return v > c[0] ? ['r', 'More than the ' + inr(c[0]) + ' a month left after basic and HRA; only ' + inr(c[0]) + ' is used'] : ['g', 'Within the ' + inr(c[0]) + ' a month available \u2013 reduces the special allowance; gross stays the same'];
       if (!v) return ['a', RS2 + '0 \u2013 not claimed. Leave it if it does not apply'];
       if (c[2]) return ['g', 'Fixed deduction of ' + inr(c[0]) + ' allowed (' + c[1] + ')'];
       if (v >= c[0]) return ['g', 'At the full ' + c[1] + ' limit of ' + inr(c[0])];
@@ -423,7 +427,7 @@
     var host = vHost(el), inDed = el.parentNode && el.parentNode.classList.contains('ded'), note;
     host.classList.remove('itx-vg', 'itx-va', 'itx-vr'); if (host !== el) el.classList.remove('itx-vg', 'itx-va', 'itx-vr');
     if (inDed) { var lb = el.previousElementSibling; note = lb && lb.querySelector('.itx-vn'); if (!note && lb) { note = document.createElement('span'); note.className = 'itx-vn'; lb.appendChild(note); } }
-    else { note = el.__vn; if (!note) { note = document.createElement('div'); note.className = 'itx-vn'; host.parentNode.insertBefore(note, host.nextSibling); el.__vn = note; } }
+    else { note = el.__vn; if (!note) { note = document.createElement('div'); note.className = 'itx-vn'; var an = el.closest('.range') || host; if (an !== host && an.nextElementSibling && an.nextElementSibling.classList.contains('hint')) an = an.nextElementSibling; an.parentNode.insertBefore(note, an.nextSibling); el.__vn = note; } }
     if (!res) { if (note) { note.className = 'itx-vn'; note.textContent = ''; } return; }
     var cls = { g: 'itx-vg', a: 'itx-va', r: 'itx-vr' }[res[0]];
     host.classList.add('itx-v', cls); el.classList.add('itx-v', cls);

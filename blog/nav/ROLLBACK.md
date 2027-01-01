@@ -43,3 +43,7 @@ restore blog/itc/calc-page-before-2027-01-01.html to undo all of today's calcula
 ## Update 9 – Single total capped at gross salary (2027-01-01)
 Old-regime "Single total" can no longer exceed gross annual salary (UI cap + engine cap + red input note).
 Backup before this change: blog/itc/calc-page-live-2027-01-01c.html
+
+## Update 10 – Other allowances cap + note alignment (2027-01-01)
+"Other taxable allowances (monthly)" can no longer exceed the special allowance left after basic and HRA (UI cap,
+engine cap, input note). Basic-salary check note now sits below the field. Backup before: blog/itc/calc-page-live-2027-01-01d.html
