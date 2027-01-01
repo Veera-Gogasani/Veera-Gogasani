@@ -1,0 +1,40 @@
+/* itx: slab staircase, WhatsApp share, Income-tax Act PDF card */
+#itc .btn.wa{background:#25D366;border-color:#25D366;color:#fff;box-shadow:0 4px 12px rgba(37,211,102,.3)}
+#itc .btn.wa:hover{background:#1EBE5A;border-color:#1EBE5A;color:#fff}
+#itc .btn.wa svg,#itc .btn.cp svg{width:17px;height:17px}
+#itc .itx-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+#itc .itx-share p{margin:0;flex:1 1 220px;font-size:13.5px;color:var(--mut)}
+#itc .itx-ok{font-size:12.5px;color:var(--tl2);font-weight:600}
+#itc .itx-st{margin-top:18px;padding:18px 18px 14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#FBFCFE,#F4F7FB)}
+#itc .itx-sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+#itc .itx-sh b{font-family:"Playfair Display",Georgia,serif;font-size:18px;color:var(--nv)}
+#itc .itx-sh span{font-size:12px;color:var(--mut)}
+#itc .itx-sh span i{font-style:normal;color:var(--g2);font-weight:600}
+#itc .itx-sc{overflow-x:auto;scrollbar-width:thin;padding:22px 10px 2px 0}
+#itc .itx-row{display:flex;align-items:flex-end;gap:10px;min-width:420px;height:270px;border-bottom:2px solid var(--line)}
+#itc .itx-c{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:44px}
+#itc .itx-rt{font-size:12.5px;font-weight:700;color:var(--nv);margin-bottom:12px}
+#itc .itx-b{position:relative;width:74%;max-width:66px;background:#EEF2F7;border:1px solid #DDE4EE;border-bottom:0;--tp:#F7F9FC;--sd:#D3DCE8}
+#itc .itx-b::before{content:"";position:absolute;left:-1px;right:-1px;top:-9px;height:9px;background:var(--tp);border:1px solid rgba(11,31,58,.06);transform:skewX(-45deg);transform-origin:0 100%}
+#itc .itx-b::after{content:"";position:absolute;top:-1px;right:-10px;width:9px;bottom:0;background:var(--sd);transform:skewY(-45deg);transform-origin:0 0}
+#itc .itx-f{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#16A596,#0B7466)}
+#itc .itx-c.full .itx-b{--tp:#4CC3B5;--sd:#095E53;border-color:#0B7466}
+#itc .itx-c.part .itx-f{background:linear-gradient(90deg,#E8C064,#C9A24B)}
+#itc .itx-c.part .itx-b{--sd:#D9CBA6}
+#itc .itx-c.cur .itx-rt{color:var(--g2)}
+#itc .itx-lb{display:flex;gap:10px;min-width:420px;padding-top:7px}
+#itc .itx-lb div{flex:1 1 0;min-width:44px;text-align:center;font-size:11px;line-height:1.35;color:var(--mut)}
+#itc .itx-lb b{display:block;font-size:12px;color:var(--ink)}
+#itc .itx-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12px;color:var(--mut)}
+#itc .itx-lg span{display:inline-flex;align-items:center;gap:6px}
+#itc .itx-lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+#itc .itx-note{margin:10px 0 0;font-size:13px;color:var(--ink)}
+#itc .itx-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;background:linear-gradient(135deg,var(--gx),#fff 60%)}
+#itc .itx-ai{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--nv);color:var(--g)}
+#itc .itx-ai svg{width:26px;height:26px}
+#itc .itx-at{flex:1 1 260px;min-width:0}
+#itc .itx-at .h2{font-size:20px}
+#itc .itx-at p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+#itc .itx-ab{display:flex;flex-wrap:wrap;gap:8px}
+@container itc (max-width:620px){#itc .itx-st{padding:14px 10px 12px}#itc .itx-row{height:220px;gap:6px}#itc .itx-lb{gap:6px}#itc .itx-rt{font-size:11.5px}#itc .itx-lb div{font-size:10px}#itc .itx-ab{width:100%}#itc .itx-ab .btn{flex:1 1 0}}
+@media print{#itc .itx-share,#itc .itx-act{display:none!important}#itc .itx-st{break-inside:avoid}}
