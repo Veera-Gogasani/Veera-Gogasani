@@ -111,6 +111,104 @@
     pc.parentNode.insertBefore(s, pc.nextSibling);
   }
 
-  addShare(); addAct(); stair();
-  var cm = document.getElementById('itc-cmp'); if (cm && window.MutationObserver) new MutationObserver(function () { stair(); }).observe(cm, { childList: true });
+  /* ---------- tax table: tax at every Rs 1 lakh of taxable income ---------- */
+  var ageNow = function () { var b = $('[data-seg="age"] button.on'); return b ? b.getAttribute('data-v') : 'below'; };
+  var showAll = false;
+  function ttab() {
+    var card = document.getElementById('itc-ttab');
+    if (!card) { var after = document.getElementById('itc-stat'); if (!after) return; card = document.createElement('section'); card.className = 'card'; card.id = 'itc-ttab'; after.parentNode.insertBefore(card, after.nextSibling);
+      card.innerHTML = '<div class="h2">Tax table \u2013 Tax Year 2026\u201327</div><p class="sub">Total tax (incl. rebate, surcharge with marginal relief and 4% cess) for every \u20b91 lakh of <b>taxable income</b>, i.e. after deductions. Tap a row to copy it.</p>' +
+        '<div class="itx-tf noprint"><label for="itx-find">Find your taxable income</label><input id="itx-find" type="text" inputmode="decimal" placeholder="e.g. 2500000 or 25" autocomplete="off"><span class="itx-fh" aria-live="polite"></span></div><div class="tw itx-tw"><table class="gt itx-tt"><thead><tr><th>Taxable income</th><th class="r">New regime</th><th class="r">Old regime</th><th class="r">Lower by</th></tr></thead><tbody></tbody></table></div><div class="itx-more noprint"><button class="btn" type="button" data-itx="ttmore">Show all up to \u20b91 crore</button></div><p class="itx-ok itx-ttok" aria-live="polite"></p>'; }
+    var age = ageNow(), rows = [], mine = 0, tiEl = $('#itc-cmp .cmp .reg dl dd'); if (tiEl) mine = num(tiEl.textContent);
+    for (var l = 1; l <= 100; l++) rows.push(l * 100000);
+    if (mine > 0 && rows.indexOf(mine) < 0) { rows.push(mine); rows.sort(function (a, b) { return a - b; }); }
+    var h = rows.map(function (ti) {
+      var n = ITC.taxOn(ti, 'new', age).total, o = ITC.taxOn(ti, 'old', age).total, d = o - n, far = ti > 3000000 && ti !== mine && !showAll;
+      return '<tr data-ti="' + ti + '" tabindex="0"' + (ti === mine ? ' class="mine"' : '') + (far ? ' hidden' : '') + '><td><b>' + inr(ti) + '</b>' + (ti === mine ? '<small>your taxable income (new regime)</small>' : '') + '</td><td class="r' + (d > 0 ? ' lo' : '') + '">' + inr(n) + '</td><td class="r' + (d < 0 ? ' lo' : '') + '">' + inr(o) + '</td><td class="r">' + (d === 0 ? 'Same' : (d > 0 ? 'New ' : 'Old ') + inr(Math.abs(d))) + '</td></tr>';
+    }).join('');
+    $('tbody', card).innerHTML = h; var mb = $('.itx-more', card); if (mb) mb.hidden = showAll;
+  }
+  function ttLine(tr) { var ti = +tr.getAttribute('data-ti'), age = ageNow(), n = ITC.taxOn(ti, 'new', age).total, o = ITC.taxOn(ti, 'old', age).total; return 'Taxable income ' + inr(ti) + ' \u2192 tax ' + inr(n) + ' (new regime) \u00b7 ' + inr(o) + ' (old regime), Tax Year 2026\u201327 \u2013 ' + PAGE; }
+  function copyText(s, ok) { var done = function () { if (ok) { ok.textContent = 'Copied \u2713 ' + s.split(' \u2013 ')[0]; setTimeout(function () { ok.textContent = ''; }, 3000); } }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done, function () { fallback(s); done(); }); else { fallback(s); done(); } }
+  R.addEventListener('click', function (e) {
+    var tr = e.target.closest && e.target.closest('#itc-ttab tbody tr'); if (tr) { $$('#itc-ttab tr.sel').forEach(function (x) { x.classList.remove('sel'); }); tr.classList.add('sel'); copyText(ttLine(tr), $('#itc-ttab .itx-ttok')); return; }
+    var m = e.target.closest && e.target.closest('[data-itx="ttmore"]'); if (m) { showAll = true; ttab(); }
+  });
+  R.addEventListener('keydown', function (e) { var tr = e.target.closest && e.target.closest('#itc-ttab tbody tr'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tr.click(); } });
+  R.addEventListener('input', function (e) {
+    if (e.target.id !== 'itx-find') return; var raw = e.target.value.trim().toLowerCase(), v = parseFloat(raw.replace(/[^0-9.]/g, '')), hint = $('#itc-ttab .itx-fh');
+    if (!v) { hint.textContent = ''; return; }
+    if (/cr/.test(raw)) v *= 1e7; else if (/l|lakh|lac/.test(raw) || v <= 100) v *= 1e5;
+    var near = Math.max(100000, Math.min(1e7, Math.round(v / 100000) * 100000));
+    if (near > 3000000 && !showAll) { showAll = true; ttab(); }
+    var tr = $('#itc-ttab tr[data-ti="' + near + '"]'); if (!tr) return;
+    $$('#itc-ttab tr.sel').forEach(function (x) { x.classList.remove('sel'); }); tr.classList.add('sel');
+    var age = ageNow(); hint.textContent = inr(near) + ': new ' + inr(ITC.taxOn(near, 'new', age).total) + ' \u00b7 old ' + inr(ITC.taxOn(near, 'old', age).total);
+    var tw = $('#itc-ttab .itx-tw'); tw.scrollTop = tr.offsetTop - tw.clientHeight / 2;
+  });
+
+  /* ---------- advance tax planner ---------- */
+  var P = { tax: null, tds: null, paid: [0, 0, 0, 0], edited: false };
+  var DUE = [['15 June 2026', 0.15, 0.03, 0.12], ['15 September 2026', 0.45, 0.03, 0.36], ['15 December 2026', 0.75, 0.03, 0], ['15 March 2027', 1, 0.01, 0]];
+  function fromCalc() {
+    var t = num(kv('k4')), k3 = $('.kpi.k3 .kc'), tds = k3 ? num((k3.textContent.match(/\u20b9[\d,]+/) || [''])[0]) : 0;
+    return { tax: t, tds: Math.min(tds, t) };
+  }
+  function fmt(x) { return x ? Math.round(x).toLocaleString('en-IN') : ''; }
+  function planner() {
+    var card = document.getElementById('itc-advtax'); if (!card) return;
+    var box = $('.itx-pl', card);
+    if (!box) { box = document.createElement('div'); box.className = 'itx-pl noprint'; var sub = $('.sub', card); card.insertBefore(box, sub ? sub.nextSibling : card.firstChild);
+      box.innerHTML = '<div class="itx-plh"><b>Advance tax planner</b><span>Filled in from your calculation above \u2013 change any amount</span></div>' +
+        '<div class="itx-pg"><label>Total tax for the year<input data-pl="tax" inputmode="numeric" type="text"></label><label>TDS / TCS for the year<input data-pl="tds" inputmode="numeric" type="text"></label><div class="itx-net"><span>Advance tax payable</span><b data-pl="net"></b></div></div>' +
+        '<div class="itx-pmsg"></div><div class="tw"><table class="gt itx-pt"><thead><tr><th>Due date</th><th class="r">Pay by then (cumulative)</th><th class="r">This instalment</th><th class="r">Paid so far <small>cumulative</small></th><th class="r">Sec 425 interest</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>' +
+        '<p class="itx-pn"></p><div class="itx-pa"><button class="btn" type="button" data-itx="plreset">Refill from calculator</button></div>';
+    }
+    if (!P.edited || P.tax === null) { var f = fromCalc(); P.tax = f.tax; P.tds = f.tds; }
+    var tIn = $('[data-pl="tax"]', box), dIn = $('[data-pl="tds"]', box);
+    if (document.activeElement !== tIn) tIn.value = fmt(P.tax); if (document.activeElement !== dIn) dIn.value = fmt(P.tds);
+    var net = Math.max(0, P.tax - P.tds), msg = $('.itx-pmsg', box), age = ageNow(), rows = '', tot = 0, prevReq = 0;
+    $('[data-pl="net"]', box).textContent = inr(net);
+    var senior = age === '60' || age === '80';
+    if (net < 10000) { msg.className = 'itx-pmsg good'; msg.innerHTML = '\u2713 <b>No advance tax needed.</b> Tax payable after TDS/TCS is below \u20b910,000 (Sec 404, formerly 208). Pay any balance as self-assessment tax before filing your return.'; }
+    else if (senior) { msg.className = 'itx-pmsg good'; msg.innerHTML = '\u2713 <b>Senior citizen:</b> a resident aged 60 or more with no business or professional income does not have to pay advance tax (Sec 403(3), formerly 207). Pay the balance as self-assessment tax before filing. The schedule below applies only if you have business income.'; }
+    else { msg.className = 'itx-pmsg'; msg.innerHTML = 'Pay <b>' + inr(net) + '</b> in four instalments on the income tax portal (e-Pay Tax \u2192 Advance Tax). Enter what you have paid to see any interest.'; }
+    DUE.forEach(function (d, i) {
+      var req = net * d[1], inst = req - prevReq, paid = P.paid[i] || 0, short = Math.max(0, req - paid), safe = d[3] && paid >= net * d[3], intr = net >= 10000 && !senior && !safe ? short * d[2] : 0;
+      tot += intr; prevReq = req;
+      rows += '<tr><td><b>' + d[0] + '</b><small>' + Math.round(d[1] * 100) + '% of the year</small></td><td class="r">' + inr(req) + '</td><td class="r">' + inr(inst) + '</td><td class="r"><input data-pi="' + i + '" inputmode="numeric" type="text" value="' + fmt(paid) + '" placeholder="0" aria-label="Advance tax paid by ' + d[0] + '"></td><td class="r' + (intr ? ' due' : '') + '">' + (intr ? inr(intr) + '<small>' + Math.round(d[2] * 100) + '% on ' + inr(short) + '</small>' : (short && safe ? '<small>Nil \u2013 ' + Math.round(d[3] * 100) + '% paid</small>' : '\u2713 Nil')) + '</td></tr>';
+    });
+    $('tbody', box).innerHTML = rows; var need = net >= 10000 && !senior; $('.itx-pt', box).closest('.tw').hidden = !need; $('.itx-pn', box).hidden = !need;
+    $('tfoot', box).innerHTML = '<tr><td colspan="4"><b>Estimated interest under Sec 425</b> (formerly 234C)</td><td class="r"><b>' + inr(tot) + '</b></td></tr>';
+    var paidAll = Math.max.apply(null, P.paid.map(function (x) { return +x || 0; })), short90 = net >= 10000 && !senior && paidAll < 0.9 * net ? net - paidAll : 0;
+    $('.itx-pn', box).innerHTML = short90 ? '<b>Sec 424</b> (formerly 234B): advance tax paid by 31 March 2027 (' + inr(paidAll) + ') is below 90% of ' + inr(net) + '. Interest of 1% a month runs on ' + inr(short90) + ' from 1 April 2027 \u2013 about <b>' + inr(short90 * 0.04) + '</b> if you pay with your return in July 2027 (4 months).' : 'Sec 424 (formerly 234B) interest does not apply once at least 90% of the tax is paid by 31 March 2027.';
+  }
+  R.addEventListener('input', function (e) {
+    var t = e.target, k = t.getAttribute && (t.getAttribute('data-pl') || t.getAttribute('data-pi')); if (k === null || k === undefined) return;
+    var v = num(t.value);
+    if (t.hasAttribute('data-pi')) { var i = +t.getAttribute('data-pi'); P.paid[i] = v; for (var j = i + 1; j < 4; j++) if ((P.paid[j] || 0) < v) P.paid[j] = v; }
+    else { P[k] = v; P.edited = true; }
+    clearTimeout(P.t); P.t = setTimeout(function () { var a = document.activeElement, id = a && (a.getAttribute('data-pi') || a.getAttribute('data-pl')), pos = a && a.selectionStart; planner(); if (a && a.hasAttribute('data-pi')) { var n = $('#itc-advtax [data-pi="' + id + '"]'); if (n) { n.focus(); try { n.setSelectionRange(n.value.length, n.value.length); } catch (x) {} } } }, 350);
+  });
+  R.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-itx="plreset"]'); if (b) { P.edited = false; P.paid = [0, 0, 0, 0]; planner(); } });
+
+  /* ---------- deductions filter ---------- */
+  R.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-dedf]'); if (!b) return; var f = b.getAttribute('data-dedf');
+    $$('#itc-ded [data-dedf]').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    $$('#itc-ded tbody tr').forEach(function (tr) { var r = tr.getAttribute('data-reg'); tr.hidden = !(f === 'all' || (f === 'new' && r === 'both') || (f === 'old' && r === 'old')); });
+  });
+
+  /* ---------- section bar links ---------- */
+  function navLinks() {
+    var nav = document.getElementById('itc-snav'); if (!nav || nav.querySelector('[href="#itc-ttab"]')) return;
+    var mk = function (id, t) { var a = document.createElement('a'); a.href = '#' + id; a.textContent = t; return a; };
+    var tc = nav.querySelector('[href="#itc-taxc"]'); if (tc) tc.parentNode.insertBefore(mk('itc-ttab', 'Tax table'), tc.nextSibling);
+    var fq = nav.querySelector('[href="#itc-faq"]'), add = [['itc-advtax', 'Advance tax'], ['itc-ded', 'Deductions'], ['itc-due', 'Due dates']];
+    add.forEach(function (x) { if (document.getElementById(x[0])) nav.insertBefore(mk(x[0], x[1]), fq || null); });
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (!en.isIntersecting) return; [].forEach.call(nav.querySelectorAll('a'), function (l) { l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id); }); }); }, { rootMargin: '-80px 0px -60% 0px' }); ['itc-ttab', 'itc-advtax', 'itc-ded', 'itc-due'].forEach(function (id) { var t = document.getElementById(id); if (t) io.observe(t); }); }
+  }
+
+  addShare(); addAct(); stair(); ttab(); planner(); navLinks();
+  var cm = document.getElementById('itc-cmp'); if (cm && window.MutationObserver) new MutationObserver(function () { stair(); ttab(); planner(); }).observe(cm, { childList: true });
 })();

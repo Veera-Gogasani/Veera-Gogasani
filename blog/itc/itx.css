@@ -57,3 +57,61 @@
 #itc .itx-ab{display:flex;flex-wrap:wrap;gap:8px}
 @container itc (max-width:620px){#itc .itx-ab{width:100%}#itc .itx-ab .btn{flex:1 1 0}}
 @media print{#itc .itx-share,#itc .itx-act{display:none!important}#itc .itx-st{break-inside:avoid}}
+/* tax table */
+#itc .itx-tf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 12px}
+#itc .itx-tf label{font-size:13px;font-weight:700;color:var(--nv)}
+#itc .itx-tf input{width:220px;max-width:100%;height:40px;padding:0 12px;border:1px solid #D5DCE7;border-radius:10px;font:500 14px Inter,Arial,sans-serif}
+#itc .itx-tf input:focus{outline:none;border-color:var(--tl);box-shadow:0 0 0 3px rgba(14,147,132,.15)}
+#itc .itx-fh{font-size:13px;font-weight:600;color:var(--tl2)}
+#itc .itx-tw{max-height:430px;overflow:auto;border-radius:12px}
+#itc .itx-tt thead th{position:sticky;top:0;z-index:1}
+#itc .itx-tt tbody tr{cursor:pointer}
+#itc .itx-tt tbody tr:hover td{background:var(--tly)}
+#itc .itx-tt td small{display:block;font-size:11px;color:var(--g2);font-weight:600}
+#itc .itx-tt td.lo{color:var(--tl2);font-weight:700}
+#itc .itx-tt tr.mine td{background:var(--gx)}
+#itc .itx-tt tr.sel td{background:#DDF3EF!important}
+#itc .itx-more{margin-top:10px}
+#itc .itx-ttok{margin:8px 0 0}
+/* advance tax planner */
+#itc .itx-pl{margin:6px 0 18px;padding:16px;border:1px solid #CFE8E3;border-radius:16px;background:linear-gradient(180deg,var(--tly),#fff)}
+#itc .itx-plh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+#itc .itx-plh b{font-size:16px;color:var(--nv)}
+#itc .itx-plh span{font-size:12.5px;color:var(--mut)}
+#itc .itx-pg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end}
+#itc .itx-pg label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--nv)}
+#itc .itx-pg label small{font-weight:500;color:var(--mut)}
+#itc .itx-pg input,#itc .itx-pt input{height:40px;padding:0 12px;border:1px solid #D5DCE7;border-radius:10px;font:600 14px Inter,Arial,sans-serif;text-align:right;font-variant-numeric:tabular-nums;width:100%}
+#itc .itx-pt input{height:34px;max-width:130px;font-weight:500}
+#itc .itx-pg input:focus,#itc .itx-pt input:focus{outline:none;border-color:var(--tl);box-shadow:0 0 0 3px rgba(14,147,132,.15)}
+#itc .itx-net{padding:8px 14px;border-radius:12px;background:var(--nv);color:#fff}
+#itc .itx-net span{display:block;font-size:11.5px;opacity:.8}
+#itc .itx-net b{font-size:20px;font-variant-numeric:tabular-nums}
+#itc .itx-pmsg{display:block;margin:12px 0;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13.5px}
+#itc .itx-pmsg.good{background:var(--tlx);border-color:#BFE3DC;color:#0B5247}
+#itc .itx-pt td small,#itc .itx-pt th small{display:block;font-size:11px;font-weight:500;color:var(--mut)}
+#itc .itx-pt td.due{color:var(--red);font-weight:700}
+#itc .itx-pt tfoot td{background:var(--bg)}
+#itc .itx-pn{font-size:13px;color:var(--ink);margin:10px 0 0}
+#itc .itx-pa{margin-top:10px}
+/* deductions */
+#itc .itx-fl{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+#itc .itx-fl button{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #D5DCE7;background:#fff;font:600 13px Inter,Arial,sans-serif;color:var(--ink);cursor:pointer}
+#itc .itx-fl button em{font-style:normal;min-width:22px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;background:#EEF2F7;color:var(--mut);font-size:11px}
+#itc .itx-fl button.on{background:var(--nv);border-color:var(--nv);color:#fff}
+#itc .itx-fl button.on em{background:rgba(255,255,255,.2);color:#fff}
+#itc .itx-ded td small{display:block;font-size:11px;color:var(--mut)}
+#itc .itx-ded td:first-child{white-space:nowrap}
+#itc .rg{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+#itc .rg.b{background:var(--tlx);color:var(--tl2)}
+#itc .rg.o{background:var(--gx);color:var(--g2)}
+/* due dates */
+#itc .itx-dd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#itc .itx-dc{display:flex;flex-direction:column;gap:5px;padding:14px;border:1px solid var(--line);border-top:3px solid var(--nv3);border-radius:14px;background:#fff}
+#itc .itx-dc.k{border-top-color:var(--g);background:linear-gradient(180deg,var(--gx),#fff)}
+#itc .itx-dc b{font-size:16px;color:var(--nv)}
+#itc .itx-dc span{font-size:13px;line-height:1.45;color:var(--ink)}
+#itc .itx-dc small{margin-top:auto;font-size:11.5px;color:var(--mut)}
+@container itc (max-width:760px){#itc .itx-dd{grid-template-columns:1fr 1fr}#itc .itx-pg{grid-template-columns:1fr 1fr}#itc .itx-net{grid-column:1/-1}}
+@container itc (max-width:480px){#itc table.itx-tt th:nth-child(4),#itc table.itx-tt td:nth-child(4){display:none}#itc table.itx-tt{table-layout:fixed;min-width:0}#itc table.itx-tt th,#itc table.itx-tt td{padding:9px 8px;font-size:12.5px;white-space:normal}#itc table.itx-tt th:first-child{width:42%}#itc .itx-tf input{width:100%}#itc table.itx-tt td:first-child,#itc table.itx-pt td:first-child{min-width:0}#itc .itx-dd{grid-template-columns:1fr}#itc .itx-pg{grid-template-columns:1fr}#itc .itx-pt th:nth-child(3),#itc .itx-pt td:nth-child(3){display:none}#itc .itx-pt input{max-width:100px}#itc .itx-ded td:first-child{white-space:normal}}
+@media print{#itc .itx-tw{max-height:none;overflow:visible}#itc .itx-tt tr[hidden]{display:none}}
