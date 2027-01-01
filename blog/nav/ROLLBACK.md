@@ -20,3 +20,6 @@ Live theme just before this update: `theme-live-2027-01-01c.xml`.
 
 ## Update 4 (2027-01-01, 18:15): Explore All Articles filter panel (one-row categories, collapsible topics)
 Live theme just before this update: `theme-live-2027-01-01d.xml`. The added CSS/JS sit inside the VGM-NAV CSS and JS blocks (search for `#explorer` / `vx-open`).
+
+## Update 5 (2027-01-01, 18:20): Explore page Refine row (topics + date) and one-line intro
+Live theme just before this update: `theme-live-2027-01-01e.xml`. Intro text was changed in the Explore All Articles page (ID 5405234522286553618); old page HTML saved as `explore-page-before-2027-01-01.html`.
