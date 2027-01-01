@@ -100,8 +100,6 @@
 @keyframes vgmIn2{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 #lnav.vgm .vgm-small .vgm-topics:last-child{border-right:0}
 #lnav.vgm .slam{border:0!important;background:rgba(255,255,255,.08)!important}
-/* header: calmer, balanced — three social icons on desktop (all seven stay in the sidebar and drawer) */
-.topbar .soc a[href*="youtube"],.topbar .soc a[href*="twitter"],.topbar .soc a[href*="facebook"],.topbar .soc a[href*="instagram"]{display:none!important}
 }
 @media (min-width:1200px) and (max-width:1360px){
 #lnav.vgm .vgm-top{padding:0 10px!important;font-size:13.5px!important;gap:7px}
@@ -159,10 +157,10 @@
 #lnav.vgm .vgm-q a{display:flex!important;align-items:center;gap:8px;padding:11px 12px!important;border-radius:12px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1);color:#fff!important;font-size:13.5px!important;font-weight:600!important;min-height:44px;box-sizing:border-box}
 #lnav.vgm .vgm-q a:hover{border-color:var(--vg)}
 #lnav.vgm .vgm-q .vgm-i{width:17px;height:17px;color:var(--vg)}
-#lnav.vgm .vgm-soc{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:14px}
-#lnav.vgm .vgm-soc a{display:grid!important;place-items:center;width:38px;height:38px;padding:0!important;border-radius:11px!important;color:#fff!important}
+#lnav.vgm .vgm-soc{display:grid;grid-template-columns:repeat(8,1fr);justify-items:center;gap:4px;margin-top:14px}
+#lnav.vgm .vgm-soc a{display:grid!important;place-items:center;width:36px;height:36px;padding:0!important;border-radius:11px!important;color:#fff!important}
 #lnav.vgm .vgm-soc .i{width:17px;height:17px}
-#lnav.vgm .vs-in{background:#0A66C2!important}#lnav.vgm .vs-yt{background:#E62117!important}#lnav.vgm .vs-x{background:#111!important}#lnav.vgm .vs-fb{background:#1877F2!important}#lnav.vgm .vs-ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)!important}#lnav.vgm .vs-wa{background:#25D366!important}#lnav.vgm .vs-gh{background:#24292F!important}
+#lnav.vgm .vs-in{background:#0A66C2!important}#lnav.vgm .vs-yt{background:#E62117!important}#lnav.vgm .vs-x{background:#111!important}#lnav.vgm .vs-fb{background:#1877F2!important}#lnav.vgm .vs-ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)!important}#lnav.vgm .vs-wa{background:#25D366!important}#lnav.vgm .vs-gh{background:#24292F!important}#lnav.vgm .vs-pi{background:#E60023!important}
 }
 @media (min-width:700px) and (max-width:1199px){#lnav.vgm{width:400px!important}#lnav.vgm .vgm-card:nth-child(3){display:flex}}
 @media (prefers-reduced-motion:reduce){#lnav.vgm *{animation:none!important;transition:none!important}}
